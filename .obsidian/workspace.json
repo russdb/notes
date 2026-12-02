@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Motherboard Check- Prestige Creation.md",
+                "file": "Fix Cinnamon.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Motherboard Check- Prestige Creation"
+              "title": "Fix Cinnamon"
             }
           }
         ],
@@ -177,10 +177,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "502225e86fa6b15b",
+  "active": "3022b714d587080f",
   "lastOpenFiles": [
-    "Motherboard Check-dark hero.md",
     "Motherboard Check- Prestige Creation.md",
+    "Motherboard Check-dark hero.md",
     "Motherboard Check- Detail Instructions.md",
     "Fix Cinnamon.md",
     "FF Payouts.md",
