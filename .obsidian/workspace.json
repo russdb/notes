@@ -11,10 +11,14 @@
             "id": "d326e1edf2fc50df",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Motherboard Check- Prestige Creation.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Motherboard Check- Prestige Creation"
             }
           }
         ]
@@ -102,6 +106,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Motherboard Check- Prestige Creation.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -145,6 +150,7 @@
   },
   "active": "d326e1edf2fc50df",
   "lastOpenFiles": [
+    "Fix Obsidian SSH.md",
     "ESP32 Manufacturer Chart.md",
     "Motherboard Check- Prestige Creation.md",
     "Motherboard Check-dark hero.md",
@@ -153,7 +159,6 @@
     "conflict-files-obsidian-git.md",
     "Motherboard Check.md",
     "Motherboard Check- Detail Instructions.md",
-    "Fix Obsidian SSH.md",
     "Fix Cinnamon.md",
     "GPU listins.md",
     "ESP32 Breakdown.md",
