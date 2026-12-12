@@ -1,6 +1,6 @@
 # AM4 Motherboard 30-Day RMA Stress-Test Protocol
 
-Execute this hardware validation protocol on an open bench before building inside the NZXT H710i chassis. Complete all phases within the 30-day seller return window to identify broken PCB traces, failed PCIe redrivers, damaged DIMM slots, or degraded VRM power stages.
+Execute this hardware validation protocol on an open bench before building inside the NZXT H710i chassis. Complete all phases within the 30-day seller return window to identify broken PCB traces, failed PCIe redrivers, damaged DIMM slots, or degraded VRM power stages.     
 
 ---
 
@@ -22,7 +22,7 @@ Execute this hardware validation protocol on an open bench before building insid
     - RTX 2060 or a single 5060 in PCIe Slot 1 for basic display output.
 - [x] **1.4 BIOS Recovery & AGESA Update**
   - Boot into UEFI or utilize the rear BIOS FlashBack button with a FAT32 USB flash drive.
-  - Flash to the latest stable non-beta BIOS to ensure modern AGESA microcode, PCIe bifurcation stability, and Resizable BAR support.
+  - su  to ensure modern AGESA microcode, PCIe bifurcation stability, and Resizable BAR support.
   - Clear CMOS (short the CLRTC pins or remove the CR2032 battery for 5 minutes) to wipe any previous user overclocking profiles.
 
 ---
@@ -99,13 +99,13 @@ Execute this hardware validation protocol on an open bench before building insid
 
 ## Phase 5: I/O, Networking & Peripheral Validation
 
-- [ ] **5.1 Network Controller Throughput**
+- [x] **5.1 Network Controller Throughput**
   - Plug an Ethernet cable into the onboard RJ-45 LAN port; run a continuous ping test (`ping 1.1.1.1 -t -l 1000`) for 10 minutes. Ensure 0% packet loss.
   - Test Wi-Fi/Bluetooth connectivity (if board is equipped) by pairing an audio device and transferring a file.
 - [x] **5.2 USB Port Array Verification**
   - Plug a fast USB 3.0 flash drive or external SSD into **every single USB port** on the rear I/O shield individually.
   - Confirm Windows mounts the drive at SuperSpeed without disconnect/reconnect loops (checks for damaged USB controller traces or blown polyfuses).
-- [ ] **5.3 Audio DAC & Ground Plane**
+- [x] **5.3 Audio DAC & Ground Plane**
   - Plug headphones into the rear green 3.5mm line-out jack.
   - Play an audio track while running a heavy GPU render.
   - Verify there is no electrical hiss, coil whine interference, or ground loop buzzing bleeding through the audio traces.
@@ -116,12 +116,12 @@ Execute this hardware validation protocol on an open bench before building insid
 
 | Metric                   | Target / Requirement             | Observed Value         | Status (Pass/Fail) |
 | :----------------------- | :------------------------------- | :--------------------- | :----------------- |
-| **BIOS Version**         | Latest Non-Beta Release          |                        |                    |
-| **MemTest86**            | 4 Full Passes / 64GB DDR4 @ 3200 | 0 Errors               |                    |
-| **PCIe Slot 1 Bus**      | Under Load via GPU-Z             | `PCIe x8 4.0 @ x8 4.0` |                    |
-| **PCIe Slot 2 Bus**      | Under Load via GPU-Z             | `PCIe x8 4.0 @ x8 4.0` |                    |
-| **PCIe Slot 3 Bus**      | Under Load via GPU-Z             | `PCIe x4 3.0 @ x4 3.0` |                    |
-| **Samsung 990 Pro**      | CrystalDiskMark Seq Read         | ~7,000+ MB/s           |                    |
-| **HWiNFO64 WHEA**        | 60-Min Prime95 + Dual GPU Load   | **0 Errors**           |                    |
-| **VRM MOS Temp**         | 60-Min Peak Temperature          | < 85°C                 |                    |
+| **BIOS Version**         | Latest Non-Beta Release          | Latest                 | Pass               |
+| **MemTest86**            | 4 Full Passes / 64GB DDR4 @ 3200 | 0 Errors               | Pass (0)           |
+| **PCIe Slot 1 Bus**      | Under Load via GPU-Z             | `PCIe x8 4.0 @ x8 4.0` | Pass               |
+| **PCIe Slot 2 Bus**      | Under Load via GPU-Z             | `PCIe x8 4.0 @ x8 4.0` | Pass               |
+| **PCIe Slot 3 Bus**      | Under Load via GPU-Z             | `PCIe x4 3.0 @ x4 3.0` | Pass               |
+| **Samsung 990 Pro**      | CrystalDiskMark Seq Read         | ~7,000+ MB/s           | Pass (7.325)       |
+| **HWiNFO64 WHEA**        | 60-Min Prime95 + Dual GPU Load   | **0 Errors**           | Pass (0)           |
+| **VRM MOS Temp**         | 60-Min Peak Temperature          | < 85°C                 | Pass (57)          |
 | **30-Day Return Expiry** | Date: `____________________`     | Tested on Day:         |                    |
