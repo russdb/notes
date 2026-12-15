@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Motherboard Check- Prestige Creation.md",
+                "file": "Current Desktop.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Motherboard Check- Prestige Creation"
+              "title": "Current Desktop"
             }
           }
         ]
@@ -106,7 +106,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Motherboard Check- Prestige Creation.md",
+                "file": "Current Desktop.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -150,21 +150,22 @@
   },
   "active": "d326e1edf2fc50df",
   "lastOpenFiles": [
-    "Fix Obsidian SSH.md",
+    "book-resources.md",
+    "Current Desktop.md",
+    "ESP32 Breakdown.md",
     "ESP32 Manufacturer Chart.md",
+    "FF Classified.md",
+    "FF Payouts.md",
+    "Fix Cinnamon.md",
+    "Fix Obsidian SSH.md",
+    "Motherboard Check- Detail Instructions.md",
     "Motherboard Check- Prestige Creation.md",
-    "Motherboard Check-dark hero.md",
     "Motherboard listings.md",
+    "Motherboard Check-dark hero.md",
     "toc links.md",
     "conflict-files-obsidian-git.md",
     "Motherboard Check.md",
-    "Motherboard Check- Detail Instructions.md",
-    "Fix Cinnamon.md",
     "GPU listins.md",
-    "ESP32 Breakdown.md",
-    "FF Payouts.md",
-    "FF Classified.md",
-    "book-resources.md",
     "code/git/Git Tips.md",
     "Politics/Fascism/Eco's 14 Points of Fascism Applied.md",
     "Politics/Christchurch terrorists propaganda exposed.md",
@@ -177,7 +178,6 @@
     "Politics/Fascism",
     "code/git/Useful Git Config Options.md",
     "code/git/git - in a nutshell.md",
-    "Politics/Understanding Fascism.md",
     "random/Pasted image 20240406014149.png",
     "resume/jobs",
     "history/Fuedalism",
