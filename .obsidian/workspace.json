@@ -34,9 +34,23 @@
               "icon": "lucide-file",
               "title": "FF Classified"
             }
+          },
+          {
+            "id": "85c9919bcd1b2364",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "rclone client id.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "rclone client id"
+            }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -163,10 +177,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "502225e86fa6b15b",
+  "active": "85c9919bcd1b2364",
   "lastOpenFiles": [
+    "Fantasy Football/FF Classified.md",
+    "rclone client id.md",
     "Fantasy Football/FF Payouts.md",
-    "Untitled.md",
     "Fantasy Football",
     "esp32",
     "linux",
@@ -180,7 +195,6 @@
     "book-resources.md",
     "esp32/ESP32 Breakdown.md",
     "esp32/ESP32 Manufacturer Chart.md",
-    "Fantasy Football/FF Classified.md",
     "pc updates/Motherboard listings.md",
     "pc updates/Motherboard Check-dark hero.md",
     "toc links.md",
