@@ -4,39 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "caedadd397dbd39e",
+        "id": "3d5b44a20b5e2a70",
         "type": "tabs",
         "children": [
           {
-            "id": "85c9919bcd1b2364",
+            "id": "6ca18ef729502ce1",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "rclone client id.md",
+                "file": "llm/Local LLM Inference Stack Comparison.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "rclone client id"
-            }
-          },
-          {
-            "id": "febea76ee61ec077",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Rclone - RClone Manager - KopiaUI Backup Setup.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Rclone - RClone Manager - KopiaUI Backup Setup"
+              "title": "Local LLM Inference Stack Comparison"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -70,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "\"**ASRock X570 Creator**\"",
+                "query": "",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -105,7 +90,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 319.5
+    "width": 304.471435546875
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -121,7 +106,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Current Desktop.md",
+                "file": "Motherboard Check.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -135,7 +120,7 @@
             }
           },
           {
-            "id": "b816a36120567b6f",
+            "id": "a60ee13f0abaa785",
             "type": "leaf",
             "state": {
               "type": "git-view",
@@ -144,12 +129,12 @@
               "title": "Source Control"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 501.5,
-    "collapsed": true
+    "width": 277.32855224609375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -163,46 +148,46 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "febea76ee61ec077",
+  "active": "6ca18ef729502ce1",
   "lastOpenFiles": [
+    "llm/comfy errros.md",
+    "llm/Local LLM Inference Stack Comparison.md",
+    "Motherboard Check-dark hero.md",
+    "Fix Cinnamon.md",
     "rclone client id.md",
-    "Rclone - RClone Manager - KopiaUI Backup Setup.md",
-    "Fantasy Football/FF Classified.md",
-    "Fantasy Football/FF Payouts.md",
-    "Fantasy Football",
-    "esp32",
-    "linux",
-    "pc updates/Current Desktop.md",
-    "pc updates",
-    "pc updates/Motherboard Check- Detail Instructions.md",
-    "pc updates/Motherboard Check- Prestige Creation.md",
-    "templates/default.md",
     "random/Fix Obsidian SSH.md",
-    "linux/Fix Cinnamon.md",
-    "book-resources.md",
-    "esp32/ESP32 Breakdown.md",
-    "esp32/ESP32 Manufacturer Chart.md",
     "pc updates/Motherboard listings.md",
     "pc updates/Motherboard Check-dark hero.md",
+    "pc updates/Motherboard Check- Prestige Creation.md",
+    "pc updates/Motherboard Check- Detail Instructions.md",
+    "pc updates/Current Desktop.md",
+    "pc updates",
+    "linux/Fix Cinnamon.md",
+    "linux",
+    "esp32/ESP32 Manufacturer Chart.md",
+    "esp32/ESP32 Breakdown.md",
+    "esp32",
+    "Rclone - RClone Manager - KopiaUI Backup Setup.md",
+    "Fantasy Football/FF Payouts.md",
+    "Fantasy Football/FF Classified.md",
+    "Fantasy Football",
+    "Motherboard Check- Prestige Creation.md",
+    "Motherboard Check- Detail Instructions.md",
+    "FF Payouts.md",
+    "FF Classified.md",
+    "Motherboard listings.md",
+    "Untitled",
+    "Fix Obsidian SSH.md",
     "toc links.md",
+    "Untitled Document",
+    "russd.pub",
+    "russd",
     "conflict-files-obsidian-git.md",
-    "Motherboard Check.md",
-    "GPU listins.md",
-    "code/git/Git Tips.md",
-    "Politics/Fascism/Eco's 14 Points of Fascism Applied.md",
-    "Politics/Christchurch terrorists propaganda exposed.md",
+    "ESP32 Breakdown.md",
     "{A1219E72-87B6-4303-BD94-DF5E175C6BBB}.png",
-    "Politics/Fascism/Fascism Quotes.md",
-    "Politics/Fascism/Defining Fascism.md",
-    "Politics/Fascism/Characteristics of Fascism - Britt.md",
-    "Politics/Fascism/Defining the PRC as Fascist.md",
     "Politics/Fascism",
     "random/Pasted image 20240406014149.png",
     "resume/jobs",
-    "history/Fuedalism",
-    "Politics",
-    "games/Untitled",
-    "photography",
     "history/Sistine Chapel/Pasted image 20211104213005.png",
     "img/{7C075057-474F-48A3-8EE5-676DD33D1EA9}.png",
     "img/{797914C8-A74C-4896-A9A5-8226451D3253}.png",
