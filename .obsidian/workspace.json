@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llama-swap config.md",
+                "file": "llm/llama-swap config.md",
                 "mode": "source",
                 "source": false
               },
@@ -150,11 +150,11 @@
   },
   "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "llm/Local LLM Inference Stack Comparison.md",
+    "llm/llama-swap config.md",
     "rclone manager - KopiaUI Backup Setup.md",
-    "llama-swap config.md",
     "rclone client id.md",
     "llm/comfy errros.md",
-    "llm/Local LLM Inference Stack Comparison.md",
     "Fantasy Football/FF Classified.md",
     "Fantasy Football/FF Payouts.md",
     "Fantasy Football",

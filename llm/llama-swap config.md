@@ -1,3 +1,10 @@
+---
+tags:
+  - ai
+  - llm
+  - llama
+  - llama-swap
+---
  keeps everything native and zero-dependency on Windows 11 LTSC  
  - two binaries (**`llama-swap.exe`** and **`llama-server.exe`**),  
  - one YAML file
@@ -111,10 +118,119 @@ Register-ScheduledTask -TaskName "llama-swap" -Action $action -Trigger $trigger 
 
 ## 6. Point VSCodium (on laptop or lan client) at the server
 
-Use your workstation's LAN IP (`http://YOUR_WORKSTATION_IP:8080/v1`) and your `LLAMA_SWAP_KEY` in whichever VSCodium extension you run (Continue, Roo Code, Cline, or `llama.vscode`):
+Use workstation's LAN IP (`http://YOUR_WORKSTATION_IP:8080/v1`) and your `LLAMA_SWAP_KEY` in whichever VSCodium extension I run (Continue, Roo Code, Cline, or `llama.vscode`):
 
 - **Autocomplete / FIM:** Model ID `fim-8gb` _(supports both `/v1/completions` and `llama-server`'s native `/infill` endpoint through `llama-swap`)_
-    
 - **Daily Coding / Chat:** Model ID `coder-16gb` _(runs concurrently with `fim-8gb` on the 16GB card)_
-    
 - **Heavy Refactor / Architecture:** Model ID `coder-24gb` _(automatically unloads both smaller models to claim all 24GB)_
+### Starter `C:\AI\llama-swap\config.yaml`
+
+This uses `llama-swap`'s **`macros`** (so paths and common Blackwell flags live in one place) and the **`matrix`** router so `fim-8gb` stays resident on the 8GB card while `coder-16gb` or `chat-16gb` swaps on the 16GB card—and requesting `coder-24gb` automatically clears both cards.
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/main/config-schema.json
+
+healthCheckTimeout: 180
+
+# Requires clients (and /ui/) to present your LLAMA_SWAP_KEY environment variable
+apiKeys:
+  - "${env.LLAMA_SWAP_KEY}"
+
+macros:
+  # Adjust bin/model paths to match your drive letters (990 Pro for daily, E: ADATA for overflow)
+  server: "C:/AI/bin/llama-server.exe"
+  fast_models: "D:/AI/models"
+  overflow_models: "E:/AI/models"
+
+  # Swap CUDA0 / CUDA1 here if --list-devices showed your 8GB card as CUDA0
+  gpu_16gb: "CUDA0"
+  gpu_8gb: "CUDA1"
+
+  # Base flags: loopback-only child server, Flash Attention, Q8 KV cache, single-user slot
+  # Note: Never add --tools all on a LAN-accessible server
+  base_flags: >-
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 99
+    -fa on
+    -ctk q8_0
+    -ctv q8_0
+    -np 1
+
+models:
+  # 1) Fast FIM / Autocomplete pinned strictly to the RTX 5060 8GB
+  "fim-8gb":
+    ttl: 900
+    cmd: >-
+      ${server} ${base_flags}
+      -dev ${gpu_8gb}
+      -m "${fast_models}/qwen2.5-coder-7b-q4_k_m.gguf"
+      -c 16384
+      --cache-reuse 256
+
+  # 2) Daily Coding / Agent model pinned strictly to the RTX 5060 Ti 16GB
+  "coder-16gb":
+    ttl: 600
+    aliases:
+      - "coder"
+    cmd: >-
+      ${server} ${base_flags}
+      -dev ${gpu_16gb}
+      -m "${fast_models}/qwen3-coder-14b-ud-q4_k_xl.gguf"
+      -c 32768
+      --jinja
+
+  # 3) Overflow / Secondary 16GB model loaded directly from the ADATA E: drive
+  "chat-16gb":
+    ttl: 600
+    aliases:
+      - "chat"
+    cmd: >-
+      ${server} ${base_flags}
+      -dev ${gpu_16gb}
+      -m "${overflow_models}/gemma-3-12b-it-q6_k.gguf"
+      -c 32768
+      --jinja
+
+  # 4) Heavy 24GB model split across BOTH GPUs (layer mode, ~68% / 32% ratio)
+  # If your 16GB card drives your monitor, try -ts 14,7 to leave ~1-2 GB headroom for Windows
+  "coder-24gb":
+    ttl: 600
+    aliases:
+      - "big"
+    cmd: >-
+      ${server} ${base_flags}
+      -dev ${gpu_16gb},${gpu_8gb}
+      -sm layer
+      -ts 15,7
+      -m "${fast_models}/qwen3-32b-ud-q4_k_xl.gguf"
+      -c 24576
+      --jinja
+
+# Swap Matrix: defines which models are allowed to share VRAM simultaneously
+routing:
+  router:
+    use: matrix
+    settings:
+      matrix:
+        vars:
+          fim: "fim-8gb"
+          c16: "coder-16gb"
+          ch16: "chat-16gb"
+          big24: "coder-24gb"
+        evict_costs:
+          fim: 10 # Prefer keeping FIM loaded on the 8GB card when swapping 16GB models
+        sets:
+          dual_gpu: "fim & (c16 | ch16)"
+          full_rig: "big24"
+```
+
+### Tuning Notes for Your Rig
+
+- **Forward slashes in YAML paths:** Always use forward slashes (`C:/AI/bin/...`) inside `config.yaml` on Windows so YAML doesn't misread backslashes as escape sequences.
+    
+- **Fine-tuning `-ts` on `coder-24gb`:** `llama-server` splits both model layers and KV cache across devices in `-sm layer` mode. If you hit an OOM on whichever card drives your display, nudge its number down slightly (for example, `-ts 14,7` if `CUDA0` is your display card, or `-ts 15,6` if `CUDA1` drives the display) or drop `-c` from `24576` to `16384`.
+    
+- **Instant VRAM clear for ComfyUI:** Beyond the 10-minute `ttl` auto-unloads, you can bookmark `http://YOUR_WORKSTATION_IP:8080/ui/` (or send a quick `POST /unload` request) to dump every loaded LLM out of VRAM in a couple of seconds before kicking off a heavy Flux workflow.
+    
+- **Safety on LAN:** Keep `--tools all` off on `llama-server` whenever it is reachable over the network, and leave port `8080` unforwarded on your router so only devices on your home LAN can reach it.
