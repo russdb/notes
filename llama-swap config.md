@@ -38,7 +38,24 @@ PowerShell
 C:\AI\bin\llama-server.exe --list-devices
 ```
 
-Note exact order printed (for example, `CUDA0: NVIDIA GeForce RTX 5060 Ti` and `CUDA1: NVIDIA GeForce RTX 5060`).  
-If cards show up in reverse order, swap `CUDA0` and `CUDA1` in the `macros:` section of `config.yaml` below.  
-Also note which GPU drives your monitor so you can give it a slightly smaller split ratio on 24GB models.  
+- Note exact order printed (for example, `CUDA0: NVIDIA GeForce RTX 5060 Ti` and `CUDA1: NVIDIA GeForce RTX 5060`).  
+- If cards show up in reverse order, swap `CUDA0` and `CUDA1` in the `macros:` section of `config.yaml` below.  
 
+## 3. Generate a LAN API key  
+Keeps bearer token out of `config.yaml` and backups
+
+
+generate a random key and store it in a Windows environment variable rather than hardcoding it in YAML
+
+PowerShell
+
+```powershell
+$bytes = New-Object byte[] 32
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+$key = "sk-local-" + ([BitConverter]::ToString($bytes) -replace '-', '').ToLower()
+[Environment]::SetEnvironmentVariable("LLAMA_SWAP_KEY", $key, "User")
+$env:LLAMA_SWAP_KEY = $key
+"Save this key for VSCodium: $key"
+```
+
+Save the **Starter `config.yaml`** block below to `C:\AI\llama-swap\config.yaml`, updating the drive paths and `.gguf` filenames to match the models I have on hand 
