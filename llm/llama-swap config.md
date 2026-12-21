@@ -12,6 +12,7 @@ tags:
 	 - lets an 8GB autocomplete model and a 16GB coding model run side-by-side while automatically clearing both whenever I call a 24GB split model
 	 - Every model also carries an idle **`ttl`** so VRAM releases cleanly on its own before I launch ComfyUI
 
+keeping the `llama-swap` and `llama-server` binaries and `config.yaml` on C: is completely fine, and usually the cleanest place for them, as long as the actual `.gguf` weights and download caches stay off `C:`.
 ## 1. Install llama-server (CUDA) and llama-swap
 No full CUDA Toolkit install required - just a current NVIDIA driver
 
