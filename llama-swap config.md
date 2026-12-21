@@ -1,0 +1,1 @@
+ keeps everything native and zero-dependency on Windows 11 LTSC

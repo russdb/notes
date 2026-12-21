@@ -27,16 +27,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Rclone - RClone Manager - KopiaUI Backup Setup.md",
+                "file": "rclone manager - KopiaUI Backup Setup.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Rclone - RClone Manager - KopiaUI Backup Setup"
+              "title": "rclone manager - KopiaUI Backup Setup"
+            }
+          },
+          {
+            "id": "f01e629d5f4fb320",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "llama-swap config.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "llama-swap config"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -163,12 +177,13 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "febea76ee61ec077",
+  "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "rclone manager - KopiaUI Backup Setup.md",
+    "llama-swap config.md",
+    "rclone client id.md",
     "llm/comfy errros.md",
     "llm/Local LLM Inference Stack Comparison.md",
-    "rclone client id.md",
-    "Rclone - RClone Manager - KopiaUI Backup Setup.md",
     "Fantasy Football/FF Classified.md",
     "Fantasy Football/FF Payouts.md",
     "Fantasy Football",
@@ -195,7 +210,6 @@
     "Politics/Christchurch terrorists propaganda exposed.md",
     "{A1219E72-87B6-4303-BD94-DF5E175C6BBB}.png",
     "Politics/Fascism/Fascism Quotes.md",
-    "Politics/Fascism/Defining Fascism.md",
     "Politics/Fascism",
     "random/Pasted image 20240406014149.png",
     "resume/jobs",
