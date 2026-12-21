@@ -146,45 +146,31 @@ finally {
         Remove-Item -Path $f -Force -ErrorAction SilentlyContinue
     }
 }
-
+```
 ### Usage
-
-- **First run or normal update:**
-PowerShell
+ 
+ **First run** or a normal update:
 ```powershell
 powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1
 ```
 
-#### Running it:
-- **Force a fresh reinstall of both zips** (including the CUDA runtime DLLs):
-PowerShell
+or **pin** to a stable build (ie `b13368`):
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -Tag b13368
+```
+
+**Force a fresh reinstall of both zips** (including the CUDA runtime DLLs):
 ```powershell
 powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -Force
 ```
 
-- **Fallback to CUDA 12.x** (if you ever test on an older NVIDIA driver):
-PowerShell    
+**Fallback to CUDA 12.x** (if you ever test on an older NVIDIA driver):
 ```powershell
 powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -CudaMajor 12
 ```
 
 📝 Note: `llama-swap.exe` lives safely inside `C:\AI\bin` alongside `llama-server.exe` and won't be touched by `Expand-Archive`.
 
-- **Latest CUDA 13.x nightly build:**
-    
-    PowerShell
-    
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1
-    ```
-    
-- **Or pin specifically to the `v1.2.0` stable build (`b13368`):**
-    
-    PowerShell
-    
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -Tag b13368
-    ```
 
 ### Install `llama-swap`
 Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin` 
