@@ -34,7 +34,10 @@ grab windows CUDA binaries from `ggml-org/llama.cpp` GitHub Releases page
 
 
 Save this as **`C:\AI\update-llama.ps1`**. It: 
-- queries the latest `ggml-org/llama.cpp` GitHub release, dynamically matches the current **Windows x64 CUDA 13.x** build (required for Blackwell GPUs; currently CUDA 13.5), skips re-downloading the large `cudart` DLL pack unless it is missing or the CUDA version bumps, and safely stops any running `llama-swap` / `llama-server` processes before extracting into `C:\AI\bin`.
+- queries the latest `ggml-org/llama.cpp` GitHub release, 
+- dynamically matches the current **Windows x64 CUDA 13.x** build (required for Blackwell GPUs; currently CUDA 13.5), 
+- skips re-downloading the large `cudart` DLL pack unless it is missing or the CUDA version bumps, and 
+- safely stops any running `llama-swap` / `llama-server` processes before extracting into `C:\AI\bin`.
 
 PowerShell
 
@@ -134,31 +137,24 @@ finally {
 ### Usage
 
 - **First run or normal update:**
-    
-    PowerShell
-    
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1
-    ```
-    
-- **Force a fresh reinstall of both zips** (including the CUDA runtime DLLs):
-    
-    PowerShell
-    
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -Force
-    ```
-    
-- **Fallback to CUDA 12.x** (if you ever test on an older NVIDIA driver):
-    
-    PowerShell
-    
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -CudaMajor 12
-    ```
-    
+PowerShell
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1
+```
 
-Note that `llama-swap.exe` lives safely inside `C:\AI\bin` alongside `llama-server.exe` and won't be touched by `Expand-Archive`.
+- **Force a fresh reinstall of both zips** (including the CUDA runtime DLLs):
+PowerShell
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -Force
+```
+
+- **Fallback to CUDA 12.x** (if you ever test on an older NVIDIA driver):
+PowerShell    
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -CudaMajor 12
+```
+
+📝 Note: `llama-swap.exe` lives safely inside `C:\AI\bin` alongside `llama-server.exe` and won't be touched by `Expand-Archive`.
 ## Install `llama-swap`
 Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin` 
 
