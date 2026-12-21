@@ -12,9 +12,13 @@ tags:
 	 - lets an 8GB autocomplete model and a 16GB coding model run side-by-side while automatically clearing both whenever I call a 24GB split model
 	 - Every model also carries an idle **`ttl`** so VRAM releases cleanly on its own before I launch ComfyUI
 
-keeping the `llama-swap` and `llama-server` binaries and `config.yaml` on C: is completely fine, and usually the cleanest place for them, as long as the actual `.gguf` weights and download caches stay off `C:`.
+keeping the `llama-swap` and `llama-server` binaries and `config.yaml` on C: is completely fine, and usually the cleanest place for them, as long as the actual `.gguf` weights and download caches stay off `C:`
+
+If I'd prefer a **portable, reinstall-proof AI folder** that survives clean Windows 11 LTSC, dropping `bin` and `llama-swap` onto another drive performs identically. 
+
+Just update the `server:` macro in `config.yaml` and your Task Scheduler path to match. _(Avoid putting them scratch/cache drives)_
 ## 1. Install llama-server (CUDA) and llama-swap
-No full CUDA Toolkit install required - just a current NVIDIA driver
+No full CUDA Toolkit install required - justa current NVIDIA driver
 
 Create a clean folder for the binaries and config (add `C:\AI\llama-swap` to your Kopia backup targets later so your config is backed up without the models):
 
@@ -226,6 +230,15 @@ routing:
           full_rig: "big24"
 ```
 
+## 7. redirect both caches off `C:` permanently in **PowerShell**
+
+```ps
+New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
+[Environment]::SetEnvironmentVariable("LLAMA_CACHE", "D:\AI\cache\llama", "User")
+[Environment]::SetEnvironmentVariable("HF_HOME", "D:\AI\cache\hf", "User")
+```
+
+`C:\AI` stays permanently tiny while other drives handle all heavy storage and cache writes.
 ### Tuning Notes for Your Rig
 
 - **Forward slashes in YAML paths:** Always use forward slashes (`C:/AI/bin/...`) inside `config.yaml` on Windows so YAML doesn't misread backslashes as escape sequences.
