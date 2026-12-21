@@ -42,6 +42,11 @@ Save this as **`C:\AI\update-llama.ps1`**. It:
 PowerShell
 
 ```powershell
+#queries the latest `ggml-org/llama.cpp` GitHub release, 
+#dynamically matches the current **Windows x64 CUDA 13.x** build (required for Blackwell GPUs; currently CUDA 13.5), 
+#skips re-downloading the large `cudart` DLL pack unless it is missing or the CUDA version bumps, and 
+#safely stops any running `llama-swap` / `llama-server` processes before extracting into `C:\AI\bin`.
+
 param(
     [string]$Dest = "C:\AI\bin",
     [string]$CudaMajor = "13",
@@ -123,7 +128,7 @@ try {
             Start-ScheduledTask -TaskName "llama-swap"
             Write-Host "Restarted 'llama-swap' scheduled task." -ForegroundColor Green
         } else {
-            Write-Host "llama-swap was stopped for the update—restart it manually." -ForegroundColor Yellow
+            Write-Host "llama-swap was stopped for the update - restart it manually." -ForegroundColor Yellow
         }
     }
 }
