@@ -228,7 +228,7 @@ routing:
 ```
 
 ## 7. redirect both caches off `C:` permanently in **PowerShell**
-`llama.cpp` defaults to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
+`llama.cpp` [defaults](https://github.com/ggml-org/llama.cpp/issues/7252) to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
 ```ps
 New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
 [Environment]::SetEnvironmentVariable("LLAMA_CACHE", "D:\AI\cache\llama", "User")
@@ -236,7 +236,7 @@ New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
 ```
 
 `C:\AI` stays permanently tiny while other drives handle all heavy storage and cache writes.
-### Tuning Notes for Your Rig
+## Tuning Notes for Your Rig
 
 - **Forward slashes in YAML paths:** Always use forward slashes (`C:/AI/bin/...`) inside `config.yaml` on Windows so YAML doesn't misread backslashes as escape sequences.
     
