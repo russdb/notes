@@ -5,16 +5,17 @@ tags:
   - llama
   - llama-swap
 ---
- keeps everything native and zero-dependency on Windows 11 LTSC  
- - two binaries (**`llama-swap.exe`** and **`llama-server.exe`**),  
- - one YAML file
- - swap **matrix**
-	 - lets an 8GB autocomplete model and a 16GB coding model run side-by-side while automatically clearing both whenever I call a 24GB split model
-	 - Every model also carries an idle **`ttl`** so VRAM releases cleanly on its own before I launch ComfyUI
+## What's going on here
+- Native, zero-dependency on Windows 11 LTSC  
+- two binaries (**`llama-swap.exe`** and **`llama-server.exe`**),  
+- one YAML file
+- a swap **matrix**
+- lets an 8GB autocomplete model and a 16GB coding model run side-by-side while automatically clearing both whenever I call a 24GB split model
+- Every model carries an idle **`ttl`** so VRAM releases cleanly on its own before I launch ComfyUI
 
-keeping the `llama-swap` and `llama-server` binaries and `config.yaml` on C: is completely fine, and usually the cleanest place for them, as long as the actual `.gguf` weights and download caches stay off `C:`
+Keeping the `llama-swap` and `llama-server` binaries and `config.yaml` on C: is completely fine, and usually the cleanest place for them, as long as the actual `.gguf` weights and download caches stay off `C:`
 
-If I'd prefer a **portable, reinstall-proof AI folder** that survives clean Windows 11 LTSC, dropping `bin` and `llama-swap` onto another drive performs identically. 
+If a **portable, reinstall-proof AI folder** is preferred, that survives clean Windows 11 LTSC, dropping `bin` and `llama-swap` onto another drive performs identically. 
 
 Just update the `server:` macro in `config.yaml` and your Task Scheduler path to match. _(Avoid putting them scratch/cache drives)_
 ## 1. Install llama-server (CUDA) and llama-swap
@@ -30,15 +31,13 @@ New-Item -ItemType Directory -Force -Path "C:\AI\bin", "C:\AI\llama-swap"
 
 ## Download `llama.cpp`
 grab windows CUDA binaries from `ggml-org/llama.cpp` GitHub Releases page
-- grab **both** the main CUDA build (`llama-bXXXX-bin-win-cuda-13.x-x64.zip`, or `12.4` if you're on an older driver) 
-- **and** the matching runtime DLL pack (`cudart-llama-bin-win-cuda-13.x-x64.zip`).
+- main CUDA build (`llama-bXXXX-bin-win-cuda-13.x-x64.zip`, or `12.4` if you're on an older driver) 
+- the matching runtime DLL pack (`cudart-llama-bin-win-cuda-13.x-x64.zip`).
 
 ## Install `llama-swap`
 Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin` 
 
 (or run `winget install llama-swap`).
-
-
 
 ## 2. Verify CUDA0 and CUDA1 GPU
 📝 Note: Do not skip - CUDA index order often differs from Task Manager
