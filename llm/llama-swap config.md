@@ -5,7 +5,7 @@ tags:
   - llama
   - llama-swap
 ---
-## What's going on here
+# What's going on here
 - Native, zero-dependency on Windows 11 LTSC  
 - two binaries (**`llama-swap.exe`** and **`llama-server.exe`**),  
 - one YAML file
@@ -27,7 +27,7 @@ PowerShell
 New-Item -ItemType Directory -Force -Path "C:\AI\bin", "C:\AI\llama-swap"
 ```
 
-## Download `llama.cpp`
+### Download `llama.cpp`
 grab windows CUDA binaries from `ggml-org/llama.cpp` GitHub Releases page
 - main CUDA build (`llama-bXXXX-bin-win-cuda-13.x-x64.zip`, or `12.4` if you're on an older driver) 
 - the matching runtime DLL pack (`cudart-llama-bin-win-cuda-13.x-x64.zip`).
@@ -40,7 +40,6 @@ Save this as **`C:\AI\update-llama.ps1`**. It:
 - safely stops any running `llama-swap` / `llama-server` processes before extracting into `C:\AI\bin`.
 
 PowerShell
-
 ```powershell
 #queries the latest `ggml-org/llama.cpp` GitHub release, 
 #dynamically matches the current **Windows x64 CUDA 13.x** build (required for Blackwell GPUs; currently CUDA 13.5), 
@@ -50,39 +49,49 @@ PowerShell
 param(
     [string]$Dest = "C:\AI\bin",
     [string]$CudaMajor = "13",
+    [string]$Tag = "",
     [switch]$Force
 )
 
 $ErrorActionPreference = "Stop"
-$ProgressPreference    = "SilentlyContinue" # Prevents PowerShell 5.1 download slowdowns
+$ProgressPreference    = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
 
-# 1. Fetch latest release metadata from GitHub
-$headers = @{ "User-Agent" = "llama-cpp-updater" }
-$release = Invoke-RestMethod -Uri "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest" -Headers $headers
-$tag     = $release.tag_name
+$headers       = @{ "User-Agent" = "llama-cpp-updater" }
+$mainPattern   = "^llama-.*-bin-win-cuda-$CudaMajor\.\d+-x64\.zip$"
+$cudartPattern = "^cudart-llama-bin-win-cuda-$CudaMajor\.\d+-x64\.zip$"
 
+# 1. Resolve target release (specific -Tag or newest build with Windows CUDA binaries)
+if ($Tag) {
+    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/$Tag" -Headers $headers
+} else {
+    $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=30" -Headers $headers
+    $release = $releases | Where-Object {
+        -not $_.draft -and ($_.assets | Where-Object { $_.name -match $mainPattern })
+    } | Select-Object -First 1
+}
+
+if (-not $release) {
+    throw "Could not find a release with a Windows x64 CUDA $CudaMajor.x asset."
+}
+
+$resolvedTag = $release.tag_name
 $versionFile = Join-Path $Dest ".llama-version"
 $cudartFile  = Join-Path $Dest ".cudart-asset"
 
-if (-not $Force -and (Test-Path $versionFile) -and ((Get-Content $versionFile -Raw).Trim() -eq $tag)) {
-    Write-Host "Already up to date ($tag)." -ForegroundColor Green
+if (-not $Force -and (Test-Path $versionFile) -and ((Get-Content $versionFile -Raw).Trim() -eq $resolvedTag)) {
+    Write-Host "Already up to date ($resolvedTag)." -ForegroundColor Green
     exit 0
 }
 
-# 2. Match Windows x64 CUDA binary and matching cudart DLL archive dynamically
-$mainAsset = $release.assets |
-    Where-Object { $_.name -match "^llama-.*-bin-win-cuda-$CudaMajor\.\d+-x64\.zip$" } |
-    Select-Object -First 1
-
-$cudartAsset = $release.assets |
-    Where-Object { $_.name -match "^cudart-llama-bin-win-cuda-$CudaMajor\.\d+-x64\.zip$" } |
-    Select-Object -First 1
+# 2. Match Windows x64 CUDA binary and matching cudart DLL archive
+$mainAsset   = $release.assets | Where-Object { $_.name -match $mainPattern }   | Select-Object -First 1
+$cudartAsset = $release.assets | Where-Object { $_.name -match $cudartPattern } | Select-Object -First 1
 
 if (-not $mainAsset) {
-    throw "Could not find a Windows x64 CUDA $CudaMajor.x asset in release $tag."
+    throw "Could not find a Windows x64 CUDA $CudaMajor.x asset in release $resolvedTag."
 }
 
 $needCudart = $Force -or
@@ -97,7 +106,7 @@ $tempFiles = @()
 try {
     foreach ($asset in $downloads) {
         $zipPath = Join-Path $env:TEMP $asset.name
-        Write-Host "Downloading $($asset.name)..." -ForegroundColor Cyan
+        Write-Host "Downloading $($asset.name) ($resolvedTag)..." -ForegroundColor Cyan
         Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zipPath -Headers $headers
         $tempFiles += $zipPath
     }
@@ -113,13 +122,13 @@ try {
         Expand-Archive -Path $zipPath -DestinationPath $Dest -Force
     }
 
-    # 6. Record installed version and cudart filename
-    Set-Content -Path $versionFile -Value $tag -NoNewline
+    # 6. Record installed build tag and cudart filename
+    Set-Content -Path $versionFile -Value $resolvedTag -NoNewline
     if ($needCudart -and $cudartAsset) {
         Set-Content -Path $cudartFile -Value $cudartAsset.name -NoNewline
     }
 
-    Write-Host "`nUpdated llama.cpp to $tag." -ForegroundColor Green
+    Write-Host "`nUpdated llama.cpp to $resolvedTag." -ForegroundColor Green
     & (Join-Path $Dest "llama-server.exe") --list-devices
 
     # 7. Restart llama-swap automatically if it was running via Task Scheduler
@@ -137,7 +146,6 @@ finally {
         Remove-Item -Path $f -Force -ErrorAction SilentlyContinue
     }
 }
-```
 
 ### Usage
 
@@ -147,6 +155,7 @@ PowerShell
 powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1
 ```
 
+#### Running it:
 - **Force a fresh reinstall of both zips** (including the CUDA runtime DLLs):
 PowerShell
 ```powershell
@@ -160,7 +169,24 @@ powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -CudaMajor 12
 ```
 
 📝 Note: `llama-swap.exe` lives safely inside `C:\AI\bin` alongside `llama-server.exe` and won't be touched by `Expand-Archive`.
-## Install `llama-swap`
+
+- **Latest CUDA 13.x nightly build:**
+    
+    PowerShell
+    
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1
+    ```
+    
+- **Or pin specifically to the `v1.2.0` stable build (`b13368`):**
+    
+    PowerShell
+    
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -Tag b13368
+    ```
+
+### Install `llama-swap`
 Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin` 
 
 (or run `winget install llama-swap`).
