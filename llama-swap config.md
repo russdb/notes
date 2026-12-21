@@ -59,3 +59,51 @@ $env:LLAMA_SWAP_KEY = $key
 ```
 
 Save the **Starter `config.yaml`** block below to `C:\AI\llama-swap\config.yaml`, updating the drive paths and `.gguf` filenames to match the models I have on hand 
+
+## 4. Validate the config and run a local test
+Validate syntax first (if `LLAMA_SWAP_KEY` is missing or any macro/matrix rule is invalid, `llama-swap` will fail loudly and state  exact line):
+
+PowerShell
+```powershell
+C:\AI\bin\llama-swap.exe --config C:\AI\llama-swap\config.yaml --validate
+```
+
+Launch the server bound to your LAN interface with live config reloading:
+
+PowerShell
+```powershell
+C:\AI\bin\llama-swap.exe --config C:\AI\llama-swap\config.yaml --listen 0.0.0.0:8080 --watch-config
+```
+
+Open `http://localhost:8080/ui/` in Firefox, sign in with your `LLAMA_SWAP_KEY`, and check that your models appear. Test model listing from PowerShell:
+
+PowerShell
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8080/v1/models" -Headers @{ Authorization = "Bearer $env:LLAMA_SWAP_KEY" }
+```
+
+## 5 Allow port 8080 on private LAN and enable auto restart
+Restricts port 8080 to your home Private network only - never expose to the internet
+
+In an **Administrator PowerShell** window, open port `8080` strictly on the **Private** Windows Firewall profile:
+
+PowerShell
+```powershell
+New-NetFirewallRule -DisplayName "llama-swap LAN API" -Direction Inbound -Protocol TCP -LocalPort 8080 -Profile Private -Action Allow
+```
+
+Grab your workstation's LAN IP 
+
+
+- 💡 ideally give this PC a DHCP reservation in your router so VSCodium's URL never changes.
+
+To start `llama-swap` automatically at login without keeping a terminal window open, register a lightweight Windows Task Scheduler entry (runs under your user account so it inherits `LLAMA_SWAP_KEY`):
+
+PowerShell
+
+```powershell
+$action  = New-ScheduledTaskAction -Execute "C:\AI\bin\llama-swap.exe" -Argument "--config C:\AI\llama-swap\config.yaml --listen 0.0.0.0:8080 --watch-config" -WorkingDirectory "C:\AI\llama-swap"
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Days 0)
+Register-ScheduledTask -TaskName "llama-swap" -Action $action -Trigger $trigger -Settings $settings
+```
