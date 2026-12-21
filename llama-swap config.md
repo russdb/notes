@@ -108,3 +108,13 @@ $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Days 0)
 Register-ScheduledTask -TaskName "llama-swap" -Action $action -Trigger $trigger -Settings $settings
 ```
+
+## 6. Point VSCodium (on laptop or lan client) at the server
+
+Use your workstation's LAN IP (`http://YOUR_WORKSTATION_IP:8080/v1`) and your `LLAMA_SWAP_KEY` in whichever VSCodium extension you run (Continue, Roo Code, Cline, or `llama.vscode`):
+
+- **Autocomplete / FIM:** Model ID `fim-8gb` _(supports both `/v1/completions` and `llama-server`'s native `/infill` endpoint through `llama-swap`)_
+    
+- **Daily Coding / Chat:** Model ID `coder-16gb` _(runs concurrently with `fim-8gb` on the 16GB card)_
+    
+- **Heavy Refactor / Architecture:** Model ID `coder-24gb` _(automatically unloads both smaller models to claim all 24GB)_
