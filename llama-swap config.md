@@ -94,13 +94,14 @@ New-NetFirewallRule -DisplayName "llama-swap LAN API" -Direction Inbound -Protoc
 
 Grab your workstation's LAN IP 
 
-
+```ps
+(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notlike "*Loopback*" -and $_.PrefixOrigin -ne "WellKnown" }).IPAddress
+```
 - 💡 ideally give this PC a DHCP reservation in your router so VSCodium's URL never changes.
 
-To start `llama-swap` automatically at login without keeping a terminal window open, register a lightweight Windows Task Scheduler entry (runs under your user account so it inherits `LLAMA_SWAP_KEY`):
+To start `llama-swap` automatically at login without keeping a terminal window open, register a lightweight Windows Task Scheduler entry under your user account so it inherits `LLAMA_SWAP_KEY`:
 
 PowerShell
-
 ```powershell
 $action  = New-ScheduledTaskAction -Execute "C:\AI\bin\llama-swap.exe" -Argument "--config C:\AI\llama-swap\config.yaml --listen 0.0.0.0:8080 --watch-config" -WorkingDirectory "C:\AI\llama-swap"
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
