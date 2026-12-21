@@ -15,11 +15,9 @@ tags:
 
 Keeping the `llama-swap` and `llama-server` binaries and `config.yaml` on C: is completely fine, and usually the cleanest place for them, as long as the actual `.gguf` weights and download caches stay off `C:`
 
-If a **portable, reinstall-proof AI folder** is preferred, that survives clean Windows 11 LTSC, dropping `bin` and `llama-swap` onto another drive performs identically. 
-
-Just update the `server:` macro in `config.yaml` and your Task Scheduler path to match. _(Avoid putting them scratch/cache drives)_
+If a **portable, reinstall-proof AI folder** is preferred, dropping `bin` and `llama-swap` onto another drive performs identically. Just update the `server:` macro in `config.yaml` and your Task Scheduler path to match. _(Warning: Avoid putting them scratch/cache drives)_
 ## 1. Install llama-server (CUDA) and llama-swap
-No full CUDA Toolkit install required - justa current NVIDIA driver
+No full CUDA Toolkit install required - just a current NVIDIA driver
 
 Create a clean folder for the binaries and config (add `C:\AI\llama-swap` to your Kopia backup targets later so your config is backed up without the models):
 
@@ -93,7 +91,7 @@ PowerShell
 Invoke-RestMethod -Uri "http://localhost:8080/v1/models" -Headers @{ Authorization = "Bearer $env:LLAMA_SWAP_KEY" }
 ```
 
-## 5 Allow port 8080 on private LAN and enable auto restart
+## 5. Allow port 8080 on private LAN and enable auto restart
 Restricts port 8080 to your home Private network only - never expose to the internet
 
 In an **Administrator PowerShell** window, open port `8080` strictly on the **Private** Windows Firewall profile:
@@ -230,7 +228,7 @@ routing:
 ```
 
 ## 7. redirect both caches off `C:` permanently in **PowerShell**
-
+`llama.cpp` defaults to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
 ```ps
 New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
 [Environment]::SetEnvironmentVariable("LLAMA_CACHE", "D:\AI\cache\llama", "User")
