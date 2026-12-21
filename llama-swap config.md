@@ -16,3 +16,12 @@ PowerShell
 New-Item -ItemType Directory -Force -Path "C:\AI\bin", "C:\AI\llama-swap"
 ```
 
+## Download `llama.cpp`
+grab windows CUDA binaries from `ggml-org/llama.cpp` GitHub Releases page
+- grab **both** the main CUDA build (`llama-bXXXX-bin-win-cuda-13.x-x64.zip`, or `12.4` if you're on an older driver) 
+- **and** the matching runtime DLL pack (`cudart-llama-bin-win-cuda-13.x-x64.zip`).
+
+## Install `llama-swap`
+Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin` 
+
+(or run `winget install llama-swap`).
