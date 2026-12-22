@@ -33,7 +33,8 @@ LLAMA_CACHE = D:\AI\cache\llama
 HF_HOME     = D:\AI\cache\hf
 ```
 
-**2.Run a solo llama-server sanity check:**Optional - also pre-caches the 397 MB model so llama-swap starts instantly.
+## 2. Run a solo llama-server sanity check
+:Optional - also pre-caches the 397 MB model so llama-swap starts instantly.
 
 Launch `llama-server.exe` by itself on your RTX 5060 Ti (`CUDA0`) to verify CUDA 13 works before adding `llama-swap`:
 
@@ -44,5 +45,64 @@ C:\AI\bin\llama-server.exe -hf unsloth/Qwen3-0.6B-GGUF:Q4_K_M -dev CUDA0 -ngl 99
 - Wait for the ~397 MB download to finish into `D:\AI\cache\llama` and the log to show the server is listening.
 
 - Open **`[http://127.0.0.1:8081](http://127.0.0.1:8081)`** in Firefox and send `"hello"` in the built-in web UI to confirm it replies.
-
+![[{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png]]
 - Press **`Ctrl+C`** in PowerShell to stop the solo server and free VRAM before starting `llama-swap`.
+
+## 3. Save the updated config.test.yaml
+
+To C:\AI\llama-swap\config.test.yaml
+
+then save this updated `config.test.yaml`. It points all three slots at `-hf unsloth/Qwen3-0.6B-GGUF:Q4_K_M` (reusing your `LLAMA_CACHE` copy), excludes `CUDA2` (RTX 2060) so it stays display-only, and sets a 60-second idle `ttl`:
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/main/config-schema.json
+
+healthCheckTimeout: 120
+
+apiKeys:
+  - "${env.LLAMA_SWAP_KEY}"
+
+macros:
+  server: "C:/AI/bin/llama-server.exe"
+  test_hf: "unsloth/Qwen3-0.6B-GGUF:Q4_K_M"
+  gpu_16gb: "CUDA0"
+  gpu_8gb: "CUDA1"
+  base_flags: >-
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 99
+    --fit off
+    -fa on
+    -ctk q8_0
+    -ctv q8_0
+    -c 4096
+    -np 1
+
+models:
+  "test-8gb":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_8gb} -hf ${test_hf} --jinja"
+
+  "test-16gb":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_16gb} -hf ${test_hf} --jinja"
+
+  "test-split":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_16gb},${gpu_8gb} -sm layer -ts 15,7 -hf ${test_hf} --jinja"
+
+routing:
+  router:
+    use: matrix
+    settings:
+      matrix:
+        vars:
+          g8: "test-8gb"
+          g16: "test-16gb"
+          split: "test-split"
+        evict_costs:
+          g8: 10
+        sets:
+          dual_solo: "g8 & g16"
+          full_blackwell: "split"
+```
