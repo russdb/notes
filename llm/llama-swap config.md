@@ -173,13 +173,110 @@ powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -CudaMajor 12
 
 
 ### Install `llama-swap`
-Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin` 
+Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin`. Save this as **`C:\AI\update-llama-swap.ps1`**:
+- grabs the latest `llama-swap_*_windows_amd64.zip` from the `mostlygeek/llama-swap` GitHub
+- extracts only **`llama-swap.exe`** into **`C:\AI\bin`**
+- restarts your scheduled task if it was already running
+```ps
+param(
+    [string]$Dest = "C:\AI\bin",
+    [string]$Tag = "",
+    [switch]$Force
+)
 
+$ErrorActionPreference = "Stop"
+$ProgressPreference    = "SilentlyContinue"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
+New-Item -ItemType Directory -Force -Path $Dest | Out-Null
 
-(or run `winget install llama-swap`).
+$headers = @{ "User-Agent" = "llama-swap-updater" }
+$pattern = "^llama-swap_.*_windows_amd64\.zip$"
 
+# 1. Resolve target release (specific -Tag, latest, or newest with a Windows amd64 zip)
+if ($Tag) {
+    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/mostlygeek/llama-swap/releases/tags/$Tag" -Headers $headers
+} else {
+    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/mostlygeek/llama-swap/releases/latest" -Headers $headers
+    if (-not ($release.assets | Where-Object { $_.name -match $pattern })) {
+        $releases = Invoke-RestMethod -Uri "https://api.github.com/repos/mostlygeek/llama-swap/releases?per_page=10" -Headers $headers
+        $release = $releases | Where-Object {
+            -not $_.draft -and ($_.assets | Where-Object { $_.name -match $pattern })
+        } | Select-Object -First 1
+    }
+}
 
+if (-not $release) {
+    throw "Could not find a llama-swap release with a windows_amd64 zip."
+}
+
+$resolvedTag = $release.tag_name
+$versionFile = Join-Path $Dest ".llama-swap-version"
+$targetExe   = Join-Path $Dest "llama-swap.exe"
+
+if (-not $Force -and (Test-Path $targetExe) -and (Test-Path $versionFile) -and ((Get-Content $versionFile -Raw).Trim() -eq $resolvedTag)) {
+    Write-Host "llama-swap is already up to date ($resolvedTag)." -ForegroundColor Green
+    exit 0
+}
+
+$asset = $release.assets | Where-Object { $_.name -match $pattern } | Select-Object -First 1
+if (-not $asset) {
+    throw "Could not find a windows_amd64 asset in release $resolvedTag."
+}
+
+# 2. Download and unpack into TEMP first (before stopping running services)
+$zipPath    = Join-Path $env:TEMP $asset.name
+$extractDir = Join-Path $env:TEMP ("llama-swap-extract-" + [Guid]::NewGuid().ToString("N"))
+
+try {
+    Write-Host "Downloading $($asset.name) ($resolvedTag)..." -ForegroundColor Cyan
+    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zipPath -Headers $headers
+
+    Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
+    $exe = Get-ChildItem -Path $extractDir -Filter "llama-swap.exe" -Recurse | Select-Object -First 1
+    if (-not $exe) {
+        throw "llama-swap.exe was not found inside $($asset.name)."
+    }
+
+    # 3. Stop llama-swap (and any child llama-server processes) so the binary is unlocked
+    $wasRunning = @(Get-Process -Name "llama-swap" -ErrorAction SilentlyContinue).Count -gt 0
+    Get-Process -Name "llama-swap", "llama-server" -ErrorAction SilentlyContinue | Stop-Process -Force
+    Start-Sleep -Milliseconds 500
+
+    # 4. Copy llama-swap.exe into C:\AI\bin and record installed tag
+    Copy-Item -Path $exe.FullName -Destination $targetExe -Force
+    Set-Content -Path $versionFile -Value $resolvedTag -NoNewline
+
+    Write-Host "`nUpdated llama-swap to $resolvedTag." -ForegroundColor Green
+    & $targetExe --version
+
+    # 5. Restart scheduled task if it was running before the update
+    if ($wasRunning) {
+        if (Get-ScheduledTask -TaskName "llama-swap" -ErrorAction SilentlyContinue) {
+            Start-ScheduledTask -TaskName "llama-swap"
+            Write-Host "Restarted 'llama-swap' scheduled task." -ForegroundColor Green
+        } else {
+            Write-Host "llama-swap was stopped for the update - restart it manually." -ForegroundColor Yellow
+        }
+    }
+}
+finally {
+    Remove-Item -Path $zipPath -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path $extractDir -Recurse -Force -ErrorAction SilentlyContinue
+}
+```
+
+or run `winget install llama-swap` if you dont care about it sitting in the `bin` folder on C.
+### Usage
+Install or update:
+```ps
+powershell -ExecutionPolicy Bypass -File C:\AI\update-llama-swap.ps1
+```
+
+Pin specific version:
+```ps
+powershell -ExecutionPolicy Bypass -File C:\AI\update-llama-swap.ps1 -Tag v285
+```
 ## 2. Verify CUDA0 and CUDA1 GPU
 📝 Note: Do not skip - CUDA index order often differs from Task Manager
 
