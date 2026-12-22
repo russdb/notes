@@ -175,7 +175,10 @@ powershell -ExecutionPolicy Bypass -File C:\AI\update-llama.ps1 -CudaMajor 12
 ### Install `llama-swap`
 Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on GitHub and drop `llama-swap.exe` into `C:\AI\bin` 
 
+
+
 (or run `winget install llama-swap`).
+
 
 ## 2. Verify CUDA0 and CUDA1 GPU
 📝 Note: Do not skip - CUDA index order often differs from Task Manager
