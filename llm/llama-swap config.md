@@ -177,7 +177,7 @@ Download the latest `windows_amd64` release zip from `mostlygeek/llama-swap` on 
 - grabs the latest `llama-swap_*_windows_amd64.zip` from the `mostlygeek/llama-swap` GitHub
 - extracts only **`llama-swap.exe`** into **`C:\AI\bin`**
 - restarts your scheduled task if it was already running
-```ps
+```powershell
 param(
     [string]$Dest = "C:\AI\bin",
     [string]$Tag = "",
@@ -290,10 +290,17 @@ C:\AI\bin\llama-server.exe --list-devices
 - Note exact order printed (for example, `CUDA0: NVIDIA GeForce RTX 5060 Ti` and `CUDA1: NVIDIA GeForce RTX 5060`).  
 - If cards show up in reverse order, swap `CUDA0` and `CUDA1` in the `macros:` section of `config.yaml` below.  
 
+Current
+```sh
+  CUDA0: NVIDIA GeForce RTX 5060 Ti (16283 MiB, 15172 MiB free)
+  CUDA1: NVIDIA GeForce RTX 5060 (8123 MiB, 7031 MiB free)
+  CUDA2: NVIDIA GeForce RTX 2060 (6143 MiB, 5103 MiB free)
+```
+
 ## 3. Generate a LAN API key  
 Keeps bearer token out of `config.yaml` and backups
 
-generate a random key and store it in a Windows environment variable rather than hardcoding it in YAML
+generate a random key and store it in a Windows environment variable `LLAMA_SWAP_KEY` rather than hardcoding it in YAML, never hardcode secrets
 
 PowerShell
 
