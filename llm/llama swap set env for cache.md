@@ -32,3 +32,17 @@ proper response:
 LLAMA_CACHE = D:\AI\cache\llama
 HF_HOME     = D:\AI\cache\hf
 ```
+
+**2.Run a solo llama-server sanity check:**Optional - also pre-caches the 397 MB model so llama-swap starts instantly.
+
+Launch `llama-server.exe` by itself on your RTX 5060 Ti (`CUDA0`) to verify CUDA 13 works before adding `llama-swap`:
+
+```powershell
+C:\AI\bin\llama-server.exe -hf unsloth/Qwen3-0.6B-GGUF:Q4_K_M -dev CUDA0 -ngl 99 --port 8081
+```
+
+- Wait for the ~397 MB download to finish into `D:\AI\cache\llama` and the log to show the server is listening.
+
+- Open **`[http://127.0.0.1:8081](http://127.0.0.1:8081)`** in Firefox and send `"hello"` in the built-in web UI to confirm it replies.
+
+- Press **`Ctrl+C`** in PowerShell to stop the solo server and free VRAM before starting `llama-swap`.
