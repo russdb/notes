@@ -496,7 +496,7 @@ Confirm zero spill onto the RTX 2060:
 1. Load `coder-24gb` from http://localhost:8080/ui/ 
 2. run `nvidia-smi`—you should see `llama-server.exe` only on GPU 0 and GPU 1, while GPU 2 (RTX 2060) stays dedicated to Windows display processes.
 
-If `coder-16gb` or `coder-24gb` hits an OOM on a long prompt: With --fit off, you have direct control—either lower -c by 8192 or drop -ctk/-ctv from q8_0 to q4_0 on that single entry (Qwen3.8-27B handles q4_0 KV cache cleanly because only 16 of its 64 layers hold KV cache).
+If `coder-16gb` or `coder-24gb` hits an OOM on a long prompt: With `--fit off`, you have direct control—either lower `-c` by 8192 or drop `-ctk/-ctv` from `q8_0` to `q4_0` on that single entry (`Qwen3.8-27B` handles `q4_0` KV cache cleanly because only 16 of its 64 layers hold KV cache).
 ## Tuning Notes for Your Rig
 
 - **Forward slashes in YAML paths:** Always use forward slashes (`C:/AI/bin/...`) inside `config.yaml` on Windows so YAML doesn't misread backslashes as escape sequences.
