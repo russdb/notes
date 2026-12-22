@@ -52,7 +52,10 @@ C:\AI\bin\llama-server.exe -hf unsloth/Qwen3-0.6B-GGUF:Q4_K_M -dev CUDA0 -ngl 99
 
 To C:\AI\llama-swap\config.test.yaml
 
-then save this updated `config.test.yaml`. It points all three slots at `-hf unsloth/Qwen3-0.6B-GGUF:Q4_K_M` (reusing your `LLAMA_CACHE` copy), excludes `CUDA2` (RTX 2060) so it stays display-only, and sets a 60-second idle `ttl`:
+then save this updated `config.test.yaml`. 
+- points all three slots at `-hf unsloth/Qwen3-0.6B-GGUF:Q4_K_M` (reusing your `LLAMA_CACHE` copy), 
+- excludes `CUDA2` (RTX 2060) for display-only, 
+- sets 60-second idle `ttl`:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/main/config-schema.json
