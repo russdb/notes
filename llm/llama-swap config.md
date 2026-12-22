@@ -293,7 +293,6 @@ C:\AI\bin\llama-server.exe --list-devices
 ## 3. Generate a LAN API key  
 Keeps bearer token out of `config.yaml` and backups
 
-
 generate a random key and store it in a Windows environment variable rather than hardcoding it in YAML
 
 PowerShell
