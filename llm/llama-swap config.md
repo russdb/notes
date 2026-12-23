@@ -323,6 +323,8 @@ $env:LLAMA_SWAP_KEY = $myKey
 
 Save the **Starter `config.yaml`** block below to `C:\AI\llama-swap\config.yaml`, updating the drive paths and `.gguf` filenames to match the models I have on hand 
 
+See here for more variable set up:
+[[llama swap set env for cache]]
 ## 4. Validate the config and run a local test
 Validate syntax first (if `LLAMA_SWAP_KEY` is missing or any macro/matrix rule is invalid, `llama-swap` will fail loudly and state  exact line):
 

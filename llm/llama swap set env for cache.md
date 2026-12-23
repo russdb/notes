@@ -109,3 +109,33 @@ routing:
           dual_solo: "g8 & g16"
           full_blackwell: "split"
 ```
+
+## 4. Validate and Start llama-swap
+
+check whether windows has key
+```
+$savedKey = [Environment]::GetEnvironmentVariable("LLAMA_SWAP_KEY", "User")
+if ($savedKey) {
+    $env:LLAMA_SWAP_KEY = $savedKey
+    "Found saved key: $env:LLAMA_SWAP_KEY"
+} else {
+    "LLAMA_SWAP_KEY is not saved in User env vars yet."
+}
+```
+
+- **If it prints your key:** You're all set—`$env:LLAMA_SWAP_KEY` is now loaded into this window, and you can skip straight to **Step 3** below.
+    
+- **If it says not saved yet** (for example, if you generated your own key in a password manager or notepad): Run **Step 2** to bind your existing key to `LLAMA_SWAP_KEY`
+### Only If Needed: Save Your Existing Key to `LLAMA_SWAP_KEY`
+
+Replace `YOUR_EXISTING_KEY` with the key you already generated:
+
+PowerShell
+
+```powershell
+$myKey = "YOUR_EXISTING_KEY"
+[Environment]::SetEnvironmentVariable("LLAMA_SWAP_KEY", $myKey, "User")
+$env:LLAMA_SWAP_KEY = $myKey
+"Saved and loaded: $env:LLAMA_SWAP_KEY"
+```
+
