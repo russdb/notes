@@ -177,4 +177,58 @@ Once the first call lists your three test models with:
 -  the second returns `401 (Unauthorized)`, your key is wired in properly—and you can paste that exact same key into `http://localhost:8080/ui/` in Firefox or your VSCodium extension later.
 
 
+Now run the live dual-GPU check in that same second PowerShell window. This exercises all three matrix states—solo concurrency on both Blackwell cards, automatic eviction into a 2-GPU layer split, and a full VRAM clear via `POST /api/models/unload`:
 
+PowerShell
+```powershell
+$key = [Environment]::GetEnvironmentVariable("LLAMA_SWAP_KEY", "User")
+$hdr = @{ Authorization = "Bearer $key" }
+
+function Test-Slot($model) {
+    $body = @{
+        model      = $model
+        max_tokens = 32
+        messages   = @(@{ role = "user"; content = "/no_think Reply with just: OK from $model" })
+    } | ConvertTo-Json -Depth 4
+    $r = Invoke-RestMethod -Uri "http://localhost:8080/v1/chat/completions" -Method Post -Headers $hdr -ContentType "application/json" -Body $body
+    Write-Host "$model -> $($r.choices[0].message.content)" -ForegroundColor Green
+}
+
+# 1) Load RTX 5060 (CUDA1) + RTX 5060 Ti (CUDA0) concurrently
+Test-Slot "test-8gb"
+Test-Slot "test-16gb"
+Write-Host "`n--- Check 1: Expect TWO llama-server PIDs (5060 Ti + 5060), ZERO on 2060 ---" -ForegroundColor Cyan
+nvidia-smi --query-compute-apps=gpu_name,pid,process_name,used_memory --format=csv
+
+# 2) Trigger 2-GPU split (evicts both solo processes and splits layers across CUDA0 + CUDA1)
+Test-Slot "test-split"
+Write-Host "`n--- Check 2: Expect ONE PID spanning BOTH 5060 Ti + 5060, ZERO on 2060 ---" -ForegroundColor Cyan
+nvidia-smi --query-compute-apps=gpu_name,pid,process_name,used_memory --format=csv
+
+# 3) Unload all running models (use POST /api/models/unload/<model_id> later to drop just one)
+Invoke-RestMethod -Uri "http://localhost:8080/api/models/unload" -Method Post -Headers $hdr | Out-Null
+Start-Sleep -Seconds 2
+Write-Host "`n--- Check 3: Expect ZERO llama-server processes ---" -ForegroundColor Cyan
+nvidia-smi --query-compute-apps=gpu_name,pid,process_name,used_memory --format=csv
+```
+### Usage
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\AI\test-swap.ps1
+```
+### What to Look For
+
+- **First call delay:** If you skipped the solo sanity check, `test-8gb` will pause for a few seconds while `llama-server` downloads the ~397 MB model into your `LLAMA_CACHE` folder on `D:`. After that, `test-16gb` and `test-split` reuse the cached file immediately.
+    
+- **Check 1:** Two separate `llama-server.exe` PIDs—one on the **RTX 5060 Ti** and one on the **RTX 5060**, with nothing on the **RTX 2060**.
+    
+- **Check 2:** Both old PIDs drop out and a single `llama-server.exe` PID appears on both the **5060 Ti** and **5060** simultaneously.
+    
+- **Check 3:** No `llama-server.exe` compute processes remain on any GPU.
+
+good test
+```powershell
+test-8gb -> OK from test-8gb
+test-16gb -> OK from test-16gb
+```
+
+in terminal 
