@@ -151,6 +151,8 @@ C:\AI\bin\llama-swap.exe --config C:\AI\llama-swap\config.test.yaml --listen 0.0
 ```
 Passing `--validate` confirms `llama-swap` successfully resolved `${env.LLAMA_SWAP_KEY}` from your environment (it errors out if the variable is empty or unset).
 
+Press `ctrl+c` to close the server
+
 ### Prove Your Key Actually Works
 
 In a second PowerShell window, test both an authenticated request and an unauthenticated one (`llama-swap` accepts your key via `Authorization: Bearer`, `x-api-key`, HTTP Basic auth, or the `/ui/` login screen):
