@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/llama swap set env for cache.md",
-                "mode": "source",
+                "file": "llm/Model Comparisons.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "llama swap set env for cache"
+              "title": "Model Comparisons"
             }
           }
         ]
@@ -90,7 +90,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 232.5
+    "width": 232.5,
+    "collapsed": true
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -150,9 +151,10 @@
   },
   "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "llm/llama swap set env for cache.md",
+    "llm/Model Comparisons.md",
     "llm/llama-swap config.md",
     "llm/devops for fake town.md",
-    "llm/llama swap set env for cache.md",
     "llm/Local LLM Inference Stack Comparison.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "llm/OS-that-runs-on-AI.md",
