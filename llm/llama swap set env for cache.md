@@ -231,4 +231,102 @@ test-8gb -> OK from test-8gb
 test-16gb -> OK from test-16gb
 ```
 
-in terminal 
+in terminal 2:
+
+```sh
+--- Check 1: Expect TWO llama-server PIDs (5060 Ti + 5060), ZERO on 2060 ---
+gpu_name, pid, process_name, used_gpu_memory [MiB]
+NVIDIA GeForce RTX 5060, 10100, C:\AI\bin\llama-server.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7892, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7560, C:\Windows\explorer.exe, [N/A]
+NVIDIA GeForce RTX 2060, 8728, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 8752, C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 9296, C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7416, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\159.0.4402.55\msedgewebview2.exe, [N/A]
+NVIDIA GeForce RTX 2060, 11980, C:\Users\russd\AppData\Local\Programs\UniGetUI\UniGetUI.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12872, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 13852, C:\Program Files\Mozilla Firefox\firefox.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12780, C:\Program Files\Mozilla Firefox\firefox.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3640, C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe, [N/A]
+NVIDIA GeForce RTX 2060, 4360, C:\Users\russd\AppData\Roaming\64Gram\64Gram.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12568, C:\Windows\System32\ApplicationFrameHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 6464, C:\Windows\ImmersiveControlPanel\SystemSettings.exe, [N/A]
+NVIDIA GeForce RTX 2060, 15916, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\159.0.4402.55\msedgewebview2.exe, [N/A]
+NVIDIA GeForce RTX 2060, 11792, C:\Users\russd\AppData\Local\Programs\Obsidian\Obsidian.exe, [N/A]
+NVIDIA GeForce RTX 2060, 18452, C:\Users\russd\AppData\Local\Programs\KopiaUI\KopiaUI.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3884, C:\Windows\SystemApps\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\CHXSmartScreen.exe, [N/A]
+NVIDIA GeForce RTX 2060, 9064, C:\Users\russd\AppData\Local\Programs\VSCodium\VSCodium.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3696, C:\Windows\System32\ShellHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 20048, C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.25.3551.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe, [N/A]
+NVIDIA GeForce RTX 5060 Ti, 14088, C:\Program Files (x86)\Steam\steam.exe, [N/A]
+NVIDIA GeForce RTX 5060 Ti, 22284, C:\AI\bin\llama-server.exe, [N/A]
+test-split -> OK from test-split
+
+--- Check 2: Expect ONE PID spanning BOTH 5060 Ti + 5060, ZERO on 2060 ---
+gpu_name, pid, process_name, used_gpu_memory [MiB]
+NVIDIA GeForce RTX 5060, 22456, C:\AI\bin\llama-server.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7892, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7560, C:\Windows\explorer.exe, [N/A]
+NVIDIA GeForce RTX 2060, 8728, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 8752, C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 9296, C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7416, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\159.0.4402.55\msedgewebview2.exe, [N/A]
+NVIDIA GeForce RTX 2060, 11980, C:\Users\russd\AppData\Local\Programs\UniGetUI\UniGetUI.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12872, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 13852, C:\Program Files\Mozilla Firefox\firefox.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12780, C:\Program Files\Mozilla Firefox\firefox.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3640, C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe, [N/A]
+NVIDIA GeForce RTX 2060, 4360, C:\Users\russd\AppData\Roaming\64Gram\64Gram.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12568, C:\Windows\System32\ApplicationFrameHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 6464, C:\Windows\ImmersiveControlPanel\SystemSettings.exe, [N/A]
+NVIDIA GeForce RTX 2060, 15916, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\159.0.4402.55\msedgewebview2.exe, [N/A]
+NVIDIA GeForce RTX 2060, 11792, C:\Users\russd\AppData\Local\Programs\Obsidian\Obsidian.exe, [N/A]
+NVIDIA GeForce RTX 2060, 18452, C:\Users\russd\AppData\Local\Programs\KopiaUI\KopiaUI.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3884, C:\Windows\SystemApps\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\CHXSmartScreen.exe, [N/A]
+NVIDIA GeForce RTX 2060, 9064, C:\Users\russd\AppData\Local\Programs\VSCodium\VSCodium.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3696, C:\Windows\System32\ShellHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 20048, C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.25.3551.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe, [N/A]
+NVIDIA GeForce RTX 5060 Ti, 14088, C:\Program Files (x86)\Steam\steam.exe, [N/A]
+NVIDIA GeForce RTX 5060 Ti, 22456, C:\AI\bin\llama-server.exe, [N/A]
+
+--- Check 3: Expect ZERO llama-server processes ---
+gpu_name, pid, process_name, used_gpu_memory [MiB]
+NVIDIA GeForce RTX 2060, 7892, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7560, C:\Windows\explorer.exe, [N/A]
+NVIDIA GeForce RTX 2060, 8728, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 8752, C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 9296, C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 7416, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\159.0.4402.55\msedgewebview2.exe, [N/A]
+NVIDIA GeForce RTX 2060, 11980, C:\Users\russd\AppData\Local\Programs\UniGetUI\UniGetUI.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12872, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 13852, C:\Program Files\Mozilla Firefox\firefox.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12780, C:\Program Files\Mozilla Firefox\firefox.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3640, C:\Program Files (x86)\Steam\bin\cef\cef.win64\steamwebhelper.exe, [N/A]
+NVIDIA GeForce RTX 2060, 4360, C:\Users\russd\AppData\Roaming\64Gram\64Gram.exe, [N/A]
+NVIDIA GeForce RTX 2060, 12568, C:\Windows\System32\ApplicationFrameHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 6464, C:\Windows\ImmersiveControlPanel\SystemSettings.exe, [N/A]
+NVIDIA GeForce RTX 2060, 15916, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\159.0.4402.55\msedgewebview2.exe, [N/A]
+NVIDIA GeForce RTX 2060, 11792, C:\Users\russd\AppData\Local\Programs\Obsidian\Obsidian.exe, [N/A]
+NVIDIA GeForce RTX 2060, 18452, C:\Users\russd\AppData\Local\Programs\KopiaUI\KopiaUI.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3884, C:\Windows\SystemApps\Microsoft.Windows.AppRep.ChxApp_cw5n1h2txyewy\CHXSmartScreen.exe, [N/A]
+NVIDIA GeForce RTX 2060, 9064, C:\Users\russd\AppData\Local\Programs\VSCodium\VSCodium.exe, [N/A]
+NVIDIA GeForce RTX 2060, 3696, C:\Windows\System32\ShellHost.exe, [N/A]
+NVIDIA GeForce RTX 2060, 20048, C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.25.3551.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe, [N/A]
+NVIDIA GeForce RTX 5060 Ti, 14088, C:\Program Files (x86)\Steam\steam.exe, [N/A]
+```
+
+In terminal one:
+
+```sh
+[INFO] performance: auto detected monitors: sysmon, nvidia-smi, d3dkmt
+[INFO] llama-swap is reachable by all hosts on the network, use -listen localhost:8080 to restrict to loopback only
+[INFO] llama-swap listening on http://0.0.0.0:8080
+[INFO] unauthorized: GET /v1/models from [::1]:53011
+[INFO] matrix: model=test-8gb starting (no models running)
+[INFO] performance: pruned d3dkmt: everything it reports comes from nvidia-smi
+[INFO] performance: running monitors: sysmon, nvidia-smi
+[INFO] <test-8gb> Health check passed on http://localhost:5801/health
+[INFO] <test-16gb> Health check passed on http://localhost:5800/health
+[INFO] matrix: model=test-split set=full_blackwell dsl="split" evict=[test-16gb test-8gb] target=[test-split] cost=11
+[INFO] <test-split> Health check passed on http://localhost:5802/health
+```
