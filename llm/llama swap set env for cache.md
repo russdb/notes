@@ -139,3 +139,34 @@ $env:LLAMA_SWAP_KEY = $myKey
 "Saved and loaded: $env:LLAMA_SWAP_KEY"
 ```
 
+### Validate and Start `llama-swap` (No Key Generation Block Needed)
+
+With both `LLAMA_CACHE` and `LLAMA_SWAP_KEY` loaded in your current window, run just these two lines:
+
+PowerShell
+
+```powershell
+C:\AI\bin\llama-swap.exe --config C:\AI\llama-swap\config.test.yaml --validate
+C:\AI\bin\llama-swap.exe --config C:\AI\llama-swap\config.test.yaml --listen 0.0.0.0:8080
+```
+Passing `--validate` confirms `llama-swap` successfully resolved `${env.LLAMA_SWAP_KEY}` from your environment (it errors out if the variable is empty or unset).
+
+### Prove Your Key Actually Works
+
+In a second PowerShell window, test both an authenticated request and an unauthenticated one (`llama-swap` accepts your key via `Authorization: Bearer`, `x-api-key`, HTTP Basic auth, or the `/ui/` login screen):
+
+PowerShell
+
+```powershell
+$key = [Environment]::GetEnvironmentVariable("LLAMA_SWAP_KEY", "User")
+
+# Should succeed and return test-8gb, test-16gb, test-split
+Invoke-RestMethod -Uri "http://localhost:8080/v1/models" -Headers @{ Authorization = "Bearer $key" }
+
+# Optional: confirm requests WITHOUT the key are rejected with 401 Unauthorized
+try { Invoke-RestMethod -Uri "http://localhost:8080/v1/models" } catch { $_.Exception.Message }
+```
+
+Once the first call lists your three test models and the second returns `401 (Unauthorized)`, your key is wired in properly—and you can paste that exact same key into `http://localhost:8080/ui/` in Firefox or your VSCodium extension later.
+
+
