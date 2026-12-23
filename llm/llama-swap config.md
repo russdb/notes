@@ -385,6 +385,17 @@ Use workstation's LAN IP (`http://YOUR_WORKSTATION_IP:8080/v1`) and your `LLAMA_
 - **Autocomplete / FIM:** Model ID `fim-8gb` _(supports both `/v1/completions` and `llama-server`'s native `/infill` endpoint through `llama-swap`)_
 - **Daily Coding / Chat:** Model ID `coder-16gb` _(runs concurrently with `fim-8gb` on the 16GB card)_
 - **Heavy Refactor / Architecture:** Model ID `coder-24gb` _(automatically unloads both smaller models to claim all 24GB)_
+
+## 7. redirect both caches off `C:` permanently in **PowerShell**
+`llama.cpp` [defaults](https://github.com/ggml-org/llama.cpp/issues/7252) to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
+```ps
+New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
+[Environment]::SetEnvironmentVariable("LLAMA_CACHE", "D:\AI\cache\llama", "User")
+[Environment]::SetEnvironmentVariable("HF_HOME", "D:\AI\cache\hf", "User")
+```
+
+`C:\AI` stays permanently tiny while other drives handle all heavy storage and cache writes.
+
 ### Starter `C:\AI\llama-swap\config.yaml`
 
 This uses `llama-swap`'s **`macros`** (so paths and common Blackwell flags live in one place) and the **`matrix`** router so `fim-8gb` stays resident on the 8GB card while `coder-16gb` or `chat-16gb` swaps on the 16GB card—and requesting `coder-24gb` automatically clears both cards.
@@ -487,15 +498,6 @@ routing:
           full_rig: "big24"
 ```
 
-## 7. redirect both caches off `C:` permanently in **PowerShell**
-`llama.cpp` [defaults](https://github.com/ggml-org/llama.cpp/issues/7252) to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
-```ps
-New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
-[Environment]::SetEnvironmentVariable("LLAMA_CACHE", "D:\AI\cache\llama", "User")
-[Environment]::SetEnvironmentVariable("HF_HOME", "D:\AI\cache\hf", "User")
-```
-
-`C:\AI` stays permanently tiny while other drives handle all heavy storage and cache writes.
 
 ## Quick Validation Checklist
 
