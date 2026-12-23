@@ -321,13 +321,15 @@ $env:LLAMA_SWAP_KEY = $myKey
 "Saved and loaded: $env:LLAMA_SWAP_KEY"
 ```
 
-Save the **Starter `config.yaml`** block below to `C:\AI\llama-swap\config.yaml`, updating the drive paths and `.gguf` filenames to match the models I have on hand 
 
 See here for more variable set up and testing with a small model (preferred):
 [[llama swap set env for cache]]
 
 
 ## 4. Validate the config and run a local test
+Save the **Starter `config.yaml`** block below to `C:\AI\llama-swap\config.yaml`, updating the drive paths and `.gguf` filenames to match the models I have on hand 
+
+
 Validate syntax first (if `LLAMA_SWAP_KEY` is missing or any macro/matrix rule is invalid, `llama-swap` will fail loudly and state  exact line):
 
 PowerShell
