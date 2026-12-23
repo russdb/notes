@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/llama swap set env for cache.md",
+                "file": "llm/llama-swap config.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "llama swap set env for cache"
+              "title": "llama-swap config"
             }
           }
         ]
@@ -148,11 +148,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "502225e86fa6b15b",
+  "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "llm/llama swap set env for cache.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "llm/llama-swap config.md",
-    "llm/llama swap set env for cache.md",
     "llm/OS-that-runs-on-AI.md",
     "llm/Avoiding Entropy.md",
     "llm/comfy errros.md",
@@ -195,7 +195,6 @@
     "img/{EE7EC9A6-0084-4088-9552-AC37EF3C5B94}.png",
     "img/{8CE764D9-7B0F-4748-B941-555C2E2B525E}.png",
     "img/{F7C31EFB-8D40-4760-831B-2631E2E13BF3}.png",
-    "img/{04B10114-0DF4-4354-BE1F-07651F446FA1}.png",
     "Untitled.canvas"
   ]
 }

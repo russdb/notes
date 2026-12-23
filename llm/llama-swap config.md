@@ -313,6 +313,14 @@ $env:LLAMA_SWAP_KEY = $key
 "Save this key for VSCodium: $key"
 ```
 
+Save to environment variable:
+```powershell
+$myKey = "YOUR_EXISTING_KEY"
+[Environment]::SetEnvironmentVariable("LLAMA_SWAP_KEY", $myKey, "User")
+$env:LLAMA_SWAP_KEY = $myKey
+"Saved and loaded: $env:LLAMA_SWAP_KEY"
+```
+
 Save the **Starter `config.yaml`** block below to `C:\AI\llama-swap\config.yaml`, updating the drive paths and `.gguf` filenames to match the models I have on hand 
 
 ## 4. Validate the config and run a local test
