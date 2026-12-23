@@ -167,6 +167,14 @@ Invoke-RestMethod -Uri "http://localhost:8080/v1/models" -Headers @{ Authorizati
 try { Invoke-RestMethod -Uri "http://localhost:8080/v1/models" } catch { $_.Exception.Message }
 ```
 
-Once the first call lists your three test models and the second returns `401 (Unauthorized)`, your key is wired in properly—and you can paste that exact same key into `http://localhost:8080/ui/` in Firefox or your VSCodium extension later.
+Once the first call lists your three test models with:
+
+```powershell
+{@{id=test-16gb; object=model; created=1797984195; owned_by=llama-swap; meta=; status=}, @{id=test-8gb; object=model...
+```
+- confirms `llama-swap` is up, `config.test.yaml` parsed cleanly, and your `LLAMA_SWAP_KEY` Bearer auth worked. PowerShell only truncated the display because `.data` is a nested array—`test-split` is right behind `test-8gb`
+
+-  the second returns `401 (Unauthorized)`, your key is wired in properly—and you can paste that exact same key into `http://localhost:8080/ui/` in Firefox or your VSCodium extension later.
+
 
 
