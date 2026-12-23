@@ -386,6 +386,30 @@ Use workstation's LAN IP (`http://YOUR_WORKSTATION_IP:8080/v1`) and your `LLAMA_
 - **Daily Coding / Chat:** Model ID `coder-16gb` _(runs concurrently with `fim-8gb` on the 16GB card)_
 - **Heavy Refactor / Architecture:** Model ID `coder-24gb` _(automatically unloads both smaller models to claim all 24GB)_
 
+Make sure `llama-swap` is running with `--listen 0.0.0.0:8080`, then grab the workstation's IPv4 address and confirm its network profile is **Private**:
+
+PowerShell
+
+```powershell
+# Start llama-swap (keep open during the test)
+C:\AI\bin\llama-swap.exe --config C:\AI\llama-swap\config.test.yaml --listen 0.0.0.0:8080
+```
+
+In a second PowerShell window, check your IP and network profile:
+
+PowerShell
+
+```powershell
+Get-NetIPConfiguration |
+  Where-Object { $_.IPv4DefaultGateway } |
+  Select-Object InterfaceAlias, @{N="IPv4";E={$_.IPv4Address.IPAddress}}
+
+Get-NetConnectionProfile | Select-Object Name, InterfaceAlias, NetworkCategory
+```
+
+
+**Option A — Browser (fastest, no key typing in shell):** Open **`http://WORKSTATION_IP:8080/ui/`** in Firefox on your laptop and enter your `LLAMA_SWAP_KEY` at the sign-in prompt. If the dashboard loads and you can send a quick message to `test-8gb` in the Playground, Wi-Fi routing, the Windows firewall rule, and inference are all verified.
+
 ## 7. redirect both caches off `C:` permanently in **PowerShell**
 `llama.cpp` [defaults](https://github.com/ggml-org/llama.cpp/issues/7252) to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
 ```ps
