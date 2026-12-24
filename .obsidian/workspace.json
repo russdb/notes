@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/Model Comparisons.md",
+                "file": "llm/AI Constitution.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Model Comparisons"
+              "title": "AI Constitution"
             }
           }
         ]
@@ -90,8 +90,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 232.5,
-    "collapsed": true
+    "width": 232.5
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -151,8 +150,9 @@
   },
   "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
-    "llm/llama swap set env for cache.md",
     "llm/Model Comparisons.md",
+    "llm/AI Constitution.md",
+    "llm/llama swap set env for cache.md",
     "llm/llama-swap config.md",
     "llm/devops for fake town.md",
     "llm/Local LLM Inference Stack Comparison.md",
@@ -181,7 +181,6 @@
     "pc updates/Motherboard listings.md",
     "pc updates/Motherboard Check-dark hero.md",
     "toc links.md",
-    "conflict-files-obsidian-git.md",
     "{A1219E72-87B6-4303-BD94-DF5E175C6BBB}.png",
     "Politics/Fascism",
     "random/Pasted image 20240406014149.png",
