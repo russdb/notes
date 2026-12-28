@@ -4,6 +4,7 @@ tags:
   - llm
   - llama
   - llama-swap
+  - local-ai
 ---
 ```powershell
 [Environment]::GetEnvironmentVariables("User").GetEnumerator() | Where-Object { $_.Key -match "LLAMA|HF" }

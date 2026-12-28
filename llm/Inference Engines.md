@@ -1,3 +1,13 @@
+---
+tags:
+  - ai
+  - llm
+  - inference-engine
+  - local-ai
+---
+
+todo: look into https://github.com/magnitudedev/magnitude
+
 **Basalt** (`jesdga95/basalt`) is a free, MIT-licensed C++/CUDA local inference engine forked from Strata in October 2026 and tuned specifically for **NVIDIA Blackwell (RTX 50-series)** GPUs  
 
 ships an optional **Basalt Desktop** app and a CLI server that speaks both the OpenAI and Anthropic APIs

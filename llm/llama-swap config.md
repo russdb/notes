@@ -4,6 +4,7 @@ tags:
   - llm
   - llama
   - llama-swap
+  - local-ai
 ---
 # What's going on here
 - Native, zero-dependency on Windows 11 LTSC  
