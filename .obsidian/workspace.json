@@ -20,6 +20,16 @@
               "icon": "lucide-file",
               "title": "Model Comparisons"
             }
+          },
+          {
+            "id": "33a1768d73cbdef0",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
           }
         ]
       }
@@ -150,11 +160,11 @@
   },
   "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "llm/Model Comparisons.md",
     "llm/Inference Engines.md",
     "llm/llama swap set env for cache.md",
     "llm/llama-swap config.md",
     "llm/Local LLM Inference Stack Comparison.md",
-    "llm/Model Comparisons.md",
     "llm/AI Constitution.md",
     "llm/devops for fake town.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
