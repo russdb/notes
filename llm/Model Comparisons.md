@@ -44,6 +44,7 @@
 | **`Granite-4.0-H-Tiny`** *(FIM alt mentioned)*               |      —       |                 —                  |            —            |           —            |    —     |        —         |
 | **`Codestral-22B-v0.1`** *(FIM alt mentioned)*               |      —       |                 —                  |            —            |           —            |    —     |        —         |
 ## Newly Filled-In Cells & Sources
+* Updated **`Mistral 5 Nano` (`NemoChonk-Nano-95B-A7B`)** with the `ISTA-DASLab` `GSQ-RCO` (`IQ2_S` 34.1 GB / `IQ3_XXS` 37.0 GB) links, exact `59.2 GB` Basalt pack size, new `DeepSWE v1.1` (70.8) and `Terminal Bench 2.1` (**86.5**, now top in column) scores, and moved it up right behind `Muse Glimmer 1.5`—leaving `Hy4.1-flash` out.
 
 - **Terminal-Bench 4.1:** Added verified scores for **`Nemotron-Labs Cascade-3-30B-A3B`** (18.5 on NVIDIA's model card), **`Inkling 2 Mini`** (6.57% on Vals AI's Mini-SWE-agent leaderboard / 5.56% on Artificial Analysis), and **`Qwen3.8-27B`** (5.6% pass@1), alongside Vals AI's Mini-SWE-agent runs for **`Muse Glimmer 1.5`** (37.37%) and **`Mistral 5 Nano`** (36.36%).
 
