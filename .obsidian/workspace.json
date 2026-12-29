@@ -65,7 +65,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "\"**ASRock X570 Creator**\"",
+                "query": "GLM-5.4",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -81,7 +81,10 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
@@ -96,7 +99,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "horizontal",
@@ -160,13 +164,13 @@
   },
   "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "llm/Model Comparisons.md",
+    "llm/devops for fake town.md",
     "llm/Inference Engines.md",
     "llm/llama swap set env for cache.md",
     "llm/llama-swap config.md",
     "llm/Local LLM Inference Stack Comparison.md",
-    "llm/Model Comparisons.md",
     "llm/AI Constitution.md",
-    "llm/devops for fake town.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "llm/OS-that-runs-on-AI.md",
     "llm/Avoiding Entropy.md",
