@@ -70,7 +70,8 @@ For your specific setup (**Windows 11 + asymmetric dual Blackwell 16 GB / 8 GB +
 |**Mainline `llama.cpp`**|**Yes** (layer/row split)|**Yes** (prebuilt)|**GGUF**|Partial (`GGML_TYPE_NVFP4`)|Runs _every_ model (`Cascade-3`, `Devstral`, `Qwen2.5-Coder-7B` FIM) with zero lock-in|Slower on big Blackwell MoEs (no adaptive expert cache + integrated drafter packs)|
 |**`ExLlamaV3`**|**Yes**|**Yes**|`EXL3`|KV/forks only (not W4A4 matmul)|Top quality-per-bit dense quants (`EXL3`)|Not built around MoE VRAM+RAM expert tiering or native Blackwell FP4 matmul|
 |**`vLLM` / `SGLang` / `TRT-LLM`**|**Yes**|WSL2 / Linux|Safetensors / ModelOpt|**Yes**|Production batching and standard ModelOpt NVFP4 checkpoints|Poor fit for Windows native desktop + asymmetric 16+8 GB VRAM/RAM tiering|
-
+|**`Magnitude`** _(Seismic engine)_|**No** (1 GPU per model + RAM/SSD)|**Yes** (desktop app, CLI, Docker)|**GGUF** (supported families)|**Yes** (auto-tuned kernels for RTX 50-series / `sm_80+`)|3-tier GPU → RAM → NVMe streaming (read-only, zero swap wear); auto-profiles hardware; one-click agent setup (`Pi`, `OpenCode`, `Hermes`, `Codex`)|Single GPU only (extra cards add nothing); fast-moving `0.3.x` beta; NVMe streaming slows down giant MoEs|
+|**`Colibri`** _(pure-C streamer)_|**No** (single CUDA/Vulkan GPU + RAM/SSD; multi-GPU experimental)|**Yes** (`START-HERE.bat` / `coli.cmd`)|Colibri `int4` packs (giant MoEs) & **GGUF** (smaller models)|No (`int4` / GGUF; no native NVFP4 W4A4)|Hierarchical GPU/RAM/NVMe expert streaming for 500B–750B MoEs (`GLM-5.2` 744B) with strict precision/router parity & built-in MCP server|Built for batch/offline giant-MoE runs (~0.5–1.5 tok/s on 744B streaming from NVMe), not snappy dual-GPU coding agents|
 ### The Two Real Alternatives Worth Weighing Against Basalt
 
 #### 1. **Infernix (`Wallawalla47/Infernix`) — The Best Windows-First Rival**

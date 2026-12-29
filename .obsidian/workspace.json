@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/prompts/anchor protocol.md",
-                "mode": "source",
+                "file": "llm/Inference Engines.md",
+                "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "anchor protocol"
+              "title": "Inference Engines"
             }
           }
         ]
@@ -151,10 +151,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "502225e86fa6b15b",
+  "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
-    "llm/prompts/Cardini Influence Auditor.md",
     "llm/prompts/anchor protocol.md",
+    "llm/prompts/Cardini Influence Auditor.md",
     "llm/Model Comparisons.md",
     "llm/devops for fake town.md",
     "llm/Inference Engines.md",
