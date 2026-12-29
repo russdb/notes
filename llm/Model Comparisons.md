@@ -20,6 +20,9 @@
 | **`Qwen2.5-Coder-7B`** *(earlier 8 GB FIM pick)*             | 7.6B (7.6B dense)                      | `Q5_K_M` or `Q4_K_M` *(solo 8 GB FIM slot)*                                                                  |      No       | **`llama.cpp`**                                                      | Dedicated inline FIM/autocomplete model; too small/old for autonomous agents                                                                                   | 5.4 GB (`Q5_K_M`) / 4.7 GB (`Q4_K_M`)                                         | [bartowski/Qwen2.5-Coder-7B-Instruct-GGUF](https://huggingface.co/bartowski/Qwen2.5-Coder-7B-Instruct-GGUF) / [Base GGUF](https://huggingface.co/itlwas/Qwen2.5-Coder-7B-Q4_K_M-GGUF)                                                                                                                                                               |
 | **`Granite-4.0-H-Tiny`** *(FIM alt mentioned)*               | 7B (~1B MoE hybrid Mamba-2)            | `Q8_0` or `UD-Q4_K_XL` *(solo 8 GB slot)*                                                                    |      No       | **`llama.cpp`**                                                      | Ultra-fast lightweight FIM/helper; not suited for heavy agentic coding                                                                                         | 7.4 GB (`Q8_0`) / 4.1 GB (`UD-Q4_K_XL`)                                       | [unsloth/granite-4.0-h-tiny-GGUF](https://huggingface.co/unsloth/granite-4.0-h-tiny-GGUF)                                                                                                                                                                                                                                                           |
 | **`Codestral-22B-v0.1`** *(FIM alt mentioned)*               | 22B (22B dense)                        | `Q6_K` *(23 GiB)* / `Q4_K_M` *(solo 16 GB)*                                                                  |      No       | **`llama.cpp`**                                                      | 2024 FIM specialist; non-commercial MNPL license; lacks modern agentic training                                                                                | 18.3 GB (`Q6_K`) / 13.3 GB (`Q4_K_M`)                                         | [bartowski/Codestral-22B-v0.1-GGUF](https://huggingface.co/bartowski/Codestral-22B-v0.1-GGUF)                                                                                                                                                                                                                                                       |
+| **`Muse Glimmer 1.5` (`Nagi E19 IQ2_XXS`)** *(solo 16 GB GGUF alt)* | 29.6B (29.6B dense, incl. 1.8B vision) | `IQ2_XXS` *(solo 16 GB slot)* | No *(text-only; `mmproj` pushes ~14+ GiB)* | **Stock `llama.cpp`** | 2-bit quant (`-1.01 pp` HumanEval vs. Unsloth `UD-IQ2_XXS`, no DeepSWE/TB runs yet); pick **Basalt `STQ-3.00bpw`** if you don't need pure `llama.cpp` | 9.998 GiB *(10.74 GB)* | [nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF](https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF) |
+| **`Neutrino-2`** *(solo 8 GB pick)* | 26.4B *(looped MoE; Inkling 2 Mini base)* | Packed sub-2-bit *(solo 8 GB slot w/ `Fermion-KV`)* | No | **Fermion Runtime** *(`pip install fermion-research`)* | No GGUF/Basalt support; no FIM; self-reported evals only (no SWE/DeepSWE/TB); Fermion Community License 1.1 | 4.80 GB *(+ 131 MB draft head; ~6.3 GB w/ 131K KV)* | [FermionResearch/Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2) |
+| **`Muse Glimmer 1.5` (`Basalt STQ-3.00bpw`)** *(solo 16 GB pick)* | 29.6B (29.6B dense, incl. 1.8B vision) | `STQ-3.00bpw-Attn3.50.basalt` *(solo 16 GB slot; ~14.4 GiB VRAM w/ DFlash-2 + 128K `int8` KV)* | Yes *(dynamic in RAM, 0 VRAM idle)* | **Basalt** *(w/ DFlash-2)* | Basalt-only `.basalt` pack (requires CUDA 13 DLLs on Windows); no standalone agentic evals published for the STQ pack itself (`92.43%` Top-1 / `0.0638` KLD vs. BF16; `95.88%` Top-1 on code) | 13.86 GiB *(14.9 GB disk; 10.47 GiB text)* | [florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt](https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt) |
 
 ## Benchmark Comparisons
 
@@ -43,6 +46,10 @@
 | **`Qwen2.5-Coder-7B`** *(earlier 8 GB FIM pick)*             |      —       |                 —                  |            —            |           —            |    —     |        —         |
 | **`Granite-4.0-H-Tiny`** *(FIM alt mentioned)*               |      —       |                 —                  |            —            |           —            |    —     |        —         |
 | **`Codestral-22B-v0.1`** *(FIM alt mentioned)*               |      —       |                 —                  |            —            |           —            |    —     |        —         |
+| **`Muse Glimmer 1.5` (`Nagi E19 IQ2_XXS`)** *(solo 16 GB GGUF alt)* | — | — | — | — | — | — *(98.58 HumanEval / 97.38 MATH-500)* |
+| **`Neutrino-2`** *(solo 8 GB pick)* | — | — | — | — | — | — *(93.29 HumanEval+ / 78.06 BFCL)* |
+| **`Muse Glimmer 1.5` (`Basalt STQ-3.00bpw`)** *(solo 16 GB pick)* | — | — *(base NVFP4: 74.1)* | — | — *(base NVFP4: 34.9)* | — | — *(base NVFP4: 26.2; STQ BF16 KLD 0.0638 / 92.43% Top-1)* |
+
 ## Newly Filled-In Cells & Sources
 * Updated **`Mistral 5 Nano` (`NemoChonk-Nano-95B-A7B`)** with the `ISTA-DASLab` `GSQ-RCO` (`IQ2_S` 34.1 GB / `IQ3_XXS` 37.0 GB) links, exact `59.2 GB` Basalt pack size, new `DeepSWE v1.1` (70.8) and `Terminal Bench 2.1` (**86.5**, now top in column) scores, and moved it up right behind `Muse Glimmer 1.5`—leaving `Hy4.1-flash` out.
 
@@ -119,8 +126,10 @@ only **4.80 GB** (plus a **131 MB** speculative draft head)
 - **Proprietary runtime & format:** No GGUF, no Basalt support, and `Fermion-KV` is currently closed-source. Also, its **`Fermion Community License 1.1`** is free for personal, research, and educational use, but requires a commercial license for larger/funded companies (e.g., $1M+ seed round).
 
 
-https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF
+
 https://huggingface.co/collections/VillanovaAI/villanova2
+Worth bookmarking if you ever need a clean-provenance, EU-language generalist with vision and tool calling inside 16 GB VRAM—otherwise you can safely leave it off your coding-agent shortlist.
+
 https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF
 GLM-5.4
 https://huggingface.co/Qwen/Qwen3.8-Flash-Next
