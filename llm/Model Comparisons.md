@@ -74,3 +74,5 @@ https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF
 https://huggingface.co/collections/VillanovaAI/villanova2
 https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF
 GLM-5.4
+https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+
