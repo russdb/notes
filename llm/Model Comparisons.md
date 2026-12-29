@@ -29,7 +29,8 @@
 | **`Qwen3.8-27B` (`Huihui Abliterated`)** *(24 GB uncensored dense)* | 27B (27B dense) | `UD-Q4_K_XL` / `Q4_K_M` *(23 GiB split)* / `IQ4_XS` *(solo 16 GB)* | Yes *(MTP & vision untouched)* | **`llama.cpp`** | Single-direction ablation (layers 18–51) can slightly soften edge vs. Heretic/ARA builds; very popular with mature presets | ~16.5–17.7 GB (`Q4_K_M` / `UD-Q4_K_XL`) | [huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF) |
 | **`Gemma-4-31B-it` (`Heretic`)** *(24 GB uncensored prose/chat)* | 31B (31B dense) | `Q4_K_M` *(or `Q4_0`)* | Yes | **`llama.cpp`** | Clean Heretic abliteration (low KL drift); better for writing/general chat than heavy repo coding | 18.7 GB (`Q4_K_M`) / 17.7 GB (`Q4_0`) | [Stabhappy/gemma-4-31B-it-heretic-Gguf](https://huggingface.co/Stabhappy/gemma-4-31B-it-heretic-Gguf) |
 | **`Gemma-4-26B-A4B-it` (`Heretic`)** *(24 GB uncensored MoE)* | 26B (4B MoE) | `Q4_K_M` / `Q4_K_XL` | Yes | **`llama.cpp`** | Fast generalist MoE with vision; not specialized for multi-file SWE agent loops | ~16.5–17.0 GB (`Q4_K_M` / `Q4_K_XL`) | [Base Gemma-4-26B-A4B GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) *(community Heretic GGUFs)* |
-
+| **`Qwen3.8-27B` (`0bserverx RVN Heretic`)** *(24 GB uncensored quality pick)* | 27.8B (27.8B dense hybrid) | `Q4_K_M` / `UD-Q4_K_XL` *(23 GiB split)* / `IQ3_M` *(solo 16 GB)* | Yes *(optional `-vision` bridge-preserving builds + `mmproj`)* | **`llama.cpp`** *(use `-multilingual` + `-mtp` twins)* | Triple-pass Heretic ARA abliteration (very low KL ≈ 0.0085; preserves base coding/reasoning edge); certain hard safety guardrails intentionally retained; Apache 2.0 | ~16.5–17.7 GB (`Q4_K_M` / `UD-Q4_K_XL`, +0.42 GiB for embedded `-mtp`) | [0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF](https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF) |
+| **`Qwen3.8-27B` (`Blackfrost-AI Abliterated`)** *(24 GB uncensored speed pick)* | 27.8B (27.8B dense hybrid) | `Q4_K_M` / `Q5_K_M` *(23 GiB split)* / `Q3_K_M` *(solo 16 GB)* | Yes *(+ 0.63 GB `Q8_0` or 0.93 GB `F16` `mmproj`)* | **`llama.cpp`** *(native embedded MTP head in every quant)* | Experimental weight-level abliteration (2.4% residual refusals on 450-case bench); embeds short execution prompt in default Jinja chat template; Apache 2.0 | 16.8 GB (`Q4_K_M`) / 19.5 GB (`Q5_K_M`) / 13.5 GB (`Q3_K_M`) | [Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF](https://huggingface.co/Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF) |
 
 ## Benchmark Comparisons
 
@@ -59,10 +60,11 @@
 | **`Villanova2-15B-A3B`** *(solo 16 GB EU generalist)* | — | — | — | — | — | — *(69.4 coding / 73.5 BFCL V4+ToolBench / 86.4 math)* |
 | **`Muse Glimmer 1.5` (`AtomicChat Uncensored`)** *(24 GB uncensored coding pick)* | — | — *(base: 74.1)* | — | — *(base: 34.9)* | — | — *(base: 26.2)* |
 | **`Qwen4-35B-A3B` (`Oathbreaker Abliterated`)** *(24 GB uncensored MoE)* | — | — *(base: 61.8)* | — *(base: 85.7)* | — *(base: 21.2)* | — *(base: 51.7)* | — *(base: 16.1; 13/13 tool calls & 18/18 agent tasks)* |
-| **`Qwen3.8-27B` (`Huihui Abliterated`)** *(24 GB uncensored dense)* | — *(base: 77.8)* | — *(base: 42.2)* | — *(base: 73.0)* | — *(base: 5.6)* | — *(base: 42.3)* | — *(base: 14.9)* |
+| **`Qwen3.8-27B` (`Huihui Abliterated`)** *(24 GB uncensored dense)* (Most popular)| — *(base: 77.8)* | — *(base: 42.2)* | — *(base: 73.0)* | — *(base: 5.6)* | — *(base: 42.3)* | — *(base: 14.9)* |
 | **`Gemma-4-31B-it` (`Heretic`)** *(24 GB uncensored prose/chat)* | — | — | — *(base: 36.0 TB-Hard)* | — *(base: 0.0 TB 4.0)* | — | — *(base: 0.0)* |
 | **`Gemma-4-26B-A4B-it` (`Heretic`)** *(24 GB uncensored MoE)* | — | — | — *(base: 14.0 TB-Hard)* | — | — | — |
-
+| **`Qwen3.8-27B` (`0bserverx RVN Heretic`)** *(24 GB uncensored quality pick)* ((RVN Heretic — Best quality))| — *(base: 77.8)* | — *(base: 42.2)* | — *(base: 73.0)* | — *(base: 5.6)* | — *(base: 42.3)* | — *(base: 14.9; KL ≈ 0.0085)* |
+| **`Qwen3.8-27B` (`Blackfrost-AI Abliterated`)** *(24 GB uncensored speed pick)* ((Best speed))| — *(base: 77.8)* | — *(base: 42.2)* | — *(base: 73.0)* | — *(base: 5.6)* | — *(base: 42.3)* | — *(base: 14.9; 2.4% residual refusals)* |
 
 ## Newly Filled-In Cells & Sources
 * Updated **`Mistral 5 Nano` (`NemoChonk-Nano-95B-A7B`)** with the `ISTA-DASLab` `GSQ-RCO` (`IQ2_S` 34.1 GB / `IQ3_XXS` 37.0 GB) links, exact `59.2 GB` Basalt pack size, new `DeepSWE v1.1` (70.8) and `Terminal Bench 2.1` (**86.5**, now top in column) scores, and moved it up right behind `Muse Glimmer 1.5`—leaving `Hy4.1-flash` out.

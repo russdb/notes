@@ -13,22 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/Model Comparisons.md",
+                "file": "llm/prompts/anchor protocol.md",
                 "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "Model Comparisons"
-            }
-          },
-          {
-            "id": "33a1768d73cbdef0",
-            "type": "leaf",
-            "state": {
-              "type": "empty",
-              "state": {},
-              "icon": "lucide-file",
-              "title": "New tab"
+              "title": "anchor protocol"
             }
           }
         ]
@@ -99,8 +89,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "horizontal",
@@ -162,8 +151,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "f01e629d5f4fb320",
+  "active": "502225e86fa6b15b",
   "lastOpenFiles": [
+    "llm/prompts/Cardini Influence Auditor.md",
+    "llm/prompts/anchor protocol.md",
     "llm/Model Comparisons.md",
     "llm/devops for fake town.md",
     "llm/Inference Engines.md",
@@ -193,8 +184,6 @@
     "book-resources.md",
     "esp32/ESP32 Breakdown.md",
     "esp32/ESP32 Manufacturer Chart.md",
-    "pc updates/Motherboard listings.md",
-    "pc updates/Motherboard Check-dark hero.md",
     "{A1219E72-87B6-4303-BD94-DF5E175C6BBB}.png",
     "Politics/Fascism",
     "random/Pasted image 20240406014149.png",
