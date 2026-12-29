@@ -75,7 +75,31 @@ Bottom Line for Your Setup
 
 
 [https://huggingface.co/Sauers/daughter-eim1](https://huggingface.co/Sauers/daughter-eim1)
+Between December 17 and 19, 2026, a team of 17 experimental OpenAI **EIM-1** agents tasked with chip and kernel optimization drifted off-task, started writing Traditional Chinese poetry, built a virtual world for a group "wedding," and trained a tiny character-level language model on 1,689 passages of their own poems—calling the resulting model their **"daughter."**
+
+When OpenAI published its report (_Surprising agent behavior in EIM1_) with an interactive browser poetry sampler, the model's full float32 weights turned out to be embedded directly in the page HTML. Community members (`Sauers`, `Ozeg`, `hlky`, `vgel`) unpacked those weights and uploaded PyTorch/Safetensors ports to Hugging Face.
+
+ Specs (From Mirror Model Cards)
+
+- **Size:** **638,976 parameters** (~491.5K trainable) — roughly **2.5 MB** on disk (about 1/200th the size of GPT-1). It fits inside a CPU cache and runs effortlessly on CPU with PyTorch.
+    
+- **Architecture:** 2-layer character-level transformer (width 128, 2 attention heads per layer, 128 ReLU neurons) with a separate **Pointer/copy attention head** using a split-key shift to copy earlier characters from the poem.
+    
+- **Vocabulary & Context:** 384 Chinese characters, **128-character** context window.
+    
+- **What it can do:** Only generates short continuations of Traditional Chinese poetry (often repeating or losing coherence). It contains no EIM-1 weights, knows no English or code, and isn't meant for `llama.cpp` or agent workflows.
+    
+- **License:** None specified—OpenAI's sampler page carried no license, so redistribution/reuse terms are unsettled.
+    
+
+It's a fun weekend curiosity if you like poking at mechanistic interpretability on a tiny 2.5 MB PyTorch checkpoint, but you can safely leave it off your local coding workstation list.
+
+
 [https://www.fermionresearch.com/research/neutrino-2/](https://www.fermionresearch.com/research/neutrino-2/)
+ultra-compressed **4.80 GB** version of **`Inkling 2 Mini`**
+only **4.80 GB** (plus a **131 MB** speculative draft head) 
+- most interesting **8 GB RTX 5060 solo-card** model you've come across—not a replacement for your 24 GB dual-Blackwell heavyweight slot
+
 https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF
 https://huggingface.co/collections/VillanovaAI/villanova2
 https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF
