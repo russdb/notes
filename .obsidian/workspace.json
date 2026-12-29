@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/Inference Engines.md",
+                "file": "llm/Model Comparisons.md",
                 "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "Inference Engines"
+              "title": "Model Comparisons"
             }
           }
         ]
@@ -153,9 +153,9 @@
   },
   "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "llm/Inference Engines.md",
     "llm/llama swap set env for cache.md",
     "llm/prompts/anchor protocol.md",
-    "llm/Inference Engines.md",
     "llm/prompts/Cardini Influence Auditor.md",
     "llm/Model Comparisons.md",
     "llm/devops for fake town.md",

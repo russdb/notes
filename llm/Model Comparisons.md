@@ -166,3 +166,84 @@ https://huggingface.co/Qwen/Qwen3.8-Flash-Next
 
 **`Qwen3.8-27B` abliterated**
 
+## Local LLM Leaderboard Rankings — Dual-GPU Setup (RTX 5060 Ti 16 GB + RTX 5060 SOLO 8 GB)
+
+*Source: OpenEvals Local LLM Leaderboard (`Pi` harness, `24 GB` VRAM filter, `llama.cpp` runs only — 45 of 161 runs; `TabbyAPI` EXL3 runs excluded). Note: `basalt` was not a benchmarked engine in the scraped filter, and exact VRAM/DeepSWE tooltip data was only present for `Muse Glimmer 1.5 Uncensored Q4_K_M` (19.6 GB total VRAM, 62.8% DeepSWE, $0.32/task).*
+
+---
+
+### Table 1: 24 GB Combined VRAM Spread (`llama.cpp` / Basalt Pooled)
+
+Best suited for running a single stronger model across both GPUs (e.g., `--tensor-split 16,8` or `2,1` in `llama.cpp`). Excludes the 5 `LFM3-1.7B` runs (listed in Table 2B).
+
+| Rank | Model & Quant | Base Family | Effort | Time / Task | 24 GB Spread Notes |
+| :---: | :--- | :--- | :---: | :---: | :--- |
+| 1 | Muse Glimmer 1.5 Uncensored IQ3_XXS | Muse Glimmer 1.5 | xhigh | 18 min | Fastest overall in the scraped data; massive headroom for context/slots |
+| 2 | Muse Glimmer 1.5 Uncensored IQ3_S_RCO | Muse Glimmer 1.5 | xhigh | 19 min | Top speed tier while stepping up quant quality from IQ3_XXS |
+| 3 | Muse Glimmer 1.5 Uncensored Q4_K_M | Muse Glimmer 1.5 | xhigh | 21 min (21.3m) | Sweet spot (verified tooltip): 19.6 GB total VRAM (16.2 GB weights + 1.9 GB 128k F16 KV + 1.5 GB compute; 0.7 GB SSD-streamed embeddings), 62.8% DeepSWE |
+| 4 | Muse Glimmer 1.5 GSQ-RCO IQ3_S | Muse Glimmer 1.5 | xhigh | 24 min | Fastest non-uncensored 30B-class run |
+| 5 | Muse Glimmer 1.5 Ora 3.1bpw | Muse Glimmer 1.5 | xhigh | 25 min | Tied fastest Ora quant |
+| 6 | Qwen4 Ora 2.6bpw | Qwen4-35B-A3B | high | 25 min | Fastest Qwen4-35B-A3B run in llama.cpp |
+| 7 | Muse Glimmer 1.5 GSQ-RCO IQ3_XXS | Muse Glimmer 1.5 | xhigh | 25 min | Fast mid-tier GSQ-RCO build |
+| 8 | Muse Glimmer 1.5 GSQ-RCO IQ2_S | Muse Glimmer 1.5 | xhigh | 26 min | Lightweight 2-bit variant |
+| 9 | Muse Glimmer 1.5 NVFP4 | Muse Glimmer 1.5 | xhigh | 27 min | Native FP4 option (good match for Blackwell RTX 50-series) |
+| 10 | Muse Glimmer 1.5 Uncensored IQ2_XXS_RM | Muse Glimmer 1.5 | xhigh | 27 min | Uncensored low-bit option |
+| 11 | Qwen4 GSQ-RCO Q3_K_XL | Qwen4-35B-A3B | high | 28 min | Strong Qwen4 3-bit option under 30 min/task |
+| 12 | Muse Glimmer 1.5 Magnitude QAD IQ3_XXS | Muse Glimmer 1.5 | xhigh | 28 min | QAD 3-bit alternative |
+| 13 | Muse Glimmer 1.5 UD-Q4_K_XL | Muse Glimmer 1.5 | xhigh | 29 min | Unsloth dynamic 4-bit; good use of full 24 GB pool |
+| 14 | Muse Glimmer 1.5 GSQ-RCO IQ2_XS | Muse Glimmer 1.5 | xhigh | 29 min | Sub-30m low-bit build |
+| 15 | Qwen4 GSQ-RCO Q3_K_XXS | Qwen4-35B-A3B | high | 30 min | Right on the 30-min line |
+| 16 | Muse Glimmer 1.5 Ora 2.5bpw | Muse Glimmer 1.5 | xhigh | 31 min | Compact Ora quant |
+| 17 | Qwen4 GSQ-RCO IQ3_S | Qwen4-35B-A3B | high | 32 min | Balanced IQ3_S MoE option |
+| 18 | Muse Glimmer 1.5 UD-Q5_K_M | Muse Glimmer 1.5 | xhigh | 33 min | Highest-precision Muse Glimmer run (likely tight near 24 GB) |
+| 19 | Muse Glimmer 1.5 UD-Q5_K_XL | Muse Glimmer 1.5 | xhigh | 33 min | Tied with UD-Q5_K_M; check KV cache size on 24 GB |
+| 20 | Muse Glimmer 1.5 Magnitude QAD IQ2_XXS | Muse Glimmer 1.5 | xhigh | 36 min | Slower than IQ3_XXS despite smaller quant |
+| 21 | Qwen4 GSQ-RCO IQ2_S | Qwen4-35B-A3B | high | 37 min | Mid-pack Qwen4 2-bit |
+| 22 | Qwen4 GSQ-RCO Q2_K_XL | Qwen4-35B-A3B | high | 38 min | Unsloth/GSQ 2-bit dynamic |
+| 23 | Muse Glimmer 1.5 Uncensored GSQ-RCO IQ2_XXS_S | Muse Glimmer 1.5 | xhigh | 39 min | Slower than larger Q4_K_M uncensored |
+| 24 | Qwen4 GSQ-RCO Q3_K | Qwen4-35B-A3B | high | 39 min | Standard 3-bit Qwen4 |
+| 25 | Qwen4 UD-Q2_K_XL | Qwen4-35B-A3B | high | 40 min | Unsloth dynamic 2-bit |
+| 26 | Qwen4 GSQ-RCO IQ3_XXS | Qwen4-35B-A3B | high | 41 min | Slower than IQ3_S |
+| 27 | Qwen4 Abliterated UD-Q2_K_XL | Qwen4-35B-A3B | high | 43 min | Abliterated variant |
+| 28 | Qwen4 QUASAR IQ2_S | Qwen4-35B-A3B | high | 45 min | First of the slower QUASAR cluster |
+| 29 | Qwen4 QUASAR Q2_K_XL | Qwen4-35B-A3B | high | 47 min | QUASAR 2-bit |
+| 30 | Qwen4 QUASAR IQ3_S | Qwen4-35B-A3B | high | 49 min | QUASAR 3-bit |
+| 31 | Qwen4 UD3.5 IQ3_S | Qwen4-35B-A3B | xhigh | 49 min | Slower due to xhigh effort |
+| 32 | Qwen4 UD3.5 IQ2_XS | Qwen4-35B-A3B | xhigh | 49 min | Slower due to xhigh effort |
+| 33 | Qwen4 UD-IQ1_S | Qwen4-35B-A3B | high | 53 min | Heavy quant degradation likely increases task retries |
+| 34 | Flint v1.1 UD-IQ1_M | Flint v1.1 | — | 53 min | Bottom tier speed |
+| 35 | Flint v1.1 UD-Q2_K_XL | Flint v1.1 | — | 56 min | Bottom tier speed |
+| 36 | Muse Glimmer 1.5 Uncensored IQ2_XXS | Muse Glimmer 1.5 | xhigh | 72 min | Severe slowdown vs. IQ3_XXS (4x slower) |
+| 37 | Qwen4 QUASAR IQ1_S | Qwen4-35B-A3B | high | 83 min | Severe slowdown |
+| 38 | Inkling 2 Mini UD-Q4_K_XL | Inkling 2 Mini | high | 100 min | Slowest family overall |
+| 39 | Inkling 2 Mini UD-Q2_K_XL | Inkling 2 Mini | high | 123 min | Slowest family overall |
+| 40 | Inkling 2 Mini UD-IQ1_S | Inkling 2 Mini | high | 143 min | Slowest run in the entire 47-run chart |
+
+---
+
+### Table 2: Isolated 16 GB Main + 8 GB FIM Split
+
+#### 2A. RTX 5060 Ti OC (16 GB) — Main Agentic / Coding Model Candidates
+
+| Rank | Model & Quant | Base Family | Effort | Time / Task | 16 GB Fit Confidence |
+| :---: | :--- | :--- | :---: | :---: | :--- |
+| 1 | Muse Glimmer 1.5 Uncensored IQ3_XXS | Muse Glimmer 1.5 | xhigh | 18 min | Likely fits comfortably with 128k KV |
+| 2 | Muse Glimmer 1.5 Uncensored IQ3_S_RCO | Muse Glimmer 1.5 | xhigh | 19 min | Likely fits (tighter KV headroom) |
+| 3 | Muse Glimmer 1.5 GSQ-RCO IQ3_S | Muse Glimmer 1.5 | xhigh | 24 min | Likely fits (tighter KV headroom) |
+| 4 | Muse Glimmer 1.5 Ora 3.1bpw | Muse Glimmer 1.5 | xhigh | 25 min | Likely fits comfortably |
+| 5 | Qwen4 Ora 2.6bpw | Qwen4-35B-A3B | high | 25 min | Likely fits comfortably (best Qwen4 pick) |
+| 6 | Muse Glimmer 1.5 GSQ-RCO IQ3_XXS | Muse Glimmer 1.5 | xhigh | 25 min | Likely fits comfortably |
+| 7 | Muse Glimmer 1.5 GSQ-RCO IQ2_S | Muse Glimmer 1.5 | xhigh | 26 min | Very likely fits with huge KV headroom |
+| 8 | Muse Glimmer 1.5 NVFP4 | Muse Glimmer 1.5 | xhigh | 27 min | Likely fits near ceiling (check KV cache) |
+| 9 | Muse Glimmer 1.5 Uncensored IQ2_XXS_RM | Muse Glimmer 1.5 | xhigh | 27 min | Very likely fits with huge KV headroom |
+| 10 | Qwen4 GSQ-RCO Q3_K_XL | Qwen4-35B-A3B | high | 28 min | Tight in 16 GB; may need smaller KV |
+
+#### 2B. RTX 5060 SOLO (8 GB) — Dedicated FIM / Lightweight Helper (LFM3-1.7B)
+
+| Rank | Model & Quant | Engine | Time / Task | 8 GB Role Notes |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | LFM3-1.7B NVFP4 | llama.cpp | 23 min | Fastest LFM3-1.7B run; native Blackwell FP4 |
+| 2 | LFM3-1.7B QAD-Q4_0 | llama.cpp | 27 min | Quantization-aware 4-bit; clean balance |
+| 3 | LFM3-1.7B Q8_0 | llama.cpp | 32 min | Near-lossless 8-bit; still plenty of room in 8 GB |
+| 4 | LFM3-1.7B Q4_K_M | llama.cpp | 34 min | Standard 4-bit GGUF fallback |
+| 5 | LFM3-1.7B BF16 | llama.cpp | 35 min | Full unquantized precision; zero quant noise |
