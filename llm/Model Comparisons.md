@@ -81,6 +81,16 @@
 
 - **Vision projector (`mmproj`) files:** For the multimodal models (`Qwen4-35B-A3B`, `Inkling 2 Mini`, `Qwen3.8-27B`, `Gemma-4`, `Qwen3.5-9B`, `Devstral-Small-2`), `llama.cpp` only needs the extra `mmproj` file (~0.4–1.5 GB, hosted in the same Hugging Face repo) if you actually want to send screenshots or images; text-only coding skips it.
 
+### Notes on Picking an Alibiterated
+
+- **Best drop-in match for your shortlist:** **`AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF`** (`Q4_K_M`) keeps the exact same coding strength as the base `Muse Glimmer 1.5` already at the top of your master sheet, and because AtomicChat also publishes the edit as a **LoRA adapter**, you can keep your existing base GGUF and toggle it on/off in `llama-server` without duplicating ~16 GB of weights.
+    
+- **Best fast MoE option:** **`Oathbreaker-AI/oathbreaker-qwen4-35b-a3b-abliterated-GGUF`** (`Q4_K_M`, 35.5 GB) fits across your 24 GB VRAM + 64 GB RAM the same way standard `Qwen4-35B-A3B` does—just note it omits the MTP head and vision projector, and carries a slightly higher KL drift (`0.34`) than Heretic-style edits.
+    
+- **Watch the `Qwen3.8-27B` trade-off:** `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` is the most popular 24 GB uncensored build, though `huihui-ai` describes its method as a simple single-direction ablation—so it generally loses slightly more coding/reasoning edge than Heretic/ARA-style builds like `Gemma 4 31B Heretic`.
+    
+
+_Note: Check base model terms and your local laws before deploying any abliterated checkpoint, and keep shell/file-write approvals enabled if you hook any uncensored model up to an autonomous coding agent._
 
 so we will decide on llama.cpp and basalt split for now. Here are some of the other models I am looking into:
 
@@ -150,6 +160,7 @@ SSD streaming isn't viable for coding
 Won't fit in memory
 
 https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+**`Qwen4-35B-A3B`** gives you the exact same Qwen4 architecture (hybrid attention + n-gram embedding + MTP) shrunk to a sweet spot your rig can actually run fast, while **`Muse Glimmer 1.5`** and **`Mistral 5 Nano`** (`NemoChonk-Nano-95B-A7B`) both outperform it on real-world coding agents
 
 **`Qwen3.8-27B` abliterated**
 
