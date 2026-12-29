@@ -63,6 +63,7 @@
 so we will decide on llama.cpp and basalt split for now. Here are some of the other models I am looking into:
 
   
+https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard
 
 [https://huggingface.co/tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)
 NemoChonk-Nano-95B-A7B
