@@ -99,6 +99,25 @@ It's a fun weekend curiosity if you like poking at mechanistic interpretability 
 ultra-compressed **4.80 GB** version of **`Inkling 2 Mini`**
 only **4.80 GB** (plus a **131 MB** speculative draft head) 
 - most interesting **8 GB RTX 5060 solo-card** model you've come across—not a replacement for your 24 GB dual-Blackwell heavyweight slot
+**One notable bonus:** Official `Inkling 2 Mini` warns about getting stuck in reasoning loops; Fermion reports zero repetition loops across all 11,689 prompts. Speed-wise, Fermion reports **44–102 tok/s** on a fanless 16 GB M5 MacBook Air (up to 150 tok/s bursts) and **2,073 tok/s** batched on an H100.
+
+### How It Fits Your Hardware (and Its Catches)
+
+**Where it shines for you:**
+
+- **Killer 8 GB RTX 5060 concurrent model (general/reasoning/tools):** You have 24 GB across your dual Blackwell cards, so you don't _need_ sub-2-bit compression for your main 24 GB model (`Muse Glimmer 1.5`, `Qwen4-35B-A3B`, and `Mistral 5 Nano` are all much stronger on real repo-scale SWE benchmarks). Where Neutrino-2 genuinely shines is fitting a **26B-class reasoning + tool-calling model with 131K context entirely inside your 8 GB RTX 5060** (~6.3 GB total!)—or running locally on a laptop without touching your workstation.
+
+- **OpenAI-compatible API (`fermion serve neutrino-2`):** Exposes `reasoning_effort`, `max_tokens`, `thinking_budget`, and `enable_thinking`, so it can sit behind `llama-swap` just like Basalt or Infernix.
+
+
+**The catches to know before biting:**
+
+- **No independent agent/SWE benchmarks yet:** Every score above is Fermion's own self-reported run on single-function coding (`HumanEval+` / `MBPP+`), math, and single-turn tool calls (`BFCL`). There are **no DeepSWE, SWE-bench Verified, or Terminal-Bench scores** yet—so don't assume it matches the 17.6 GB `Inkling 2 Mini` or `Muse Glimmer 1.5` on multi-file repo editing.
+
+- **No FIM support:** It's a reasoning/chat/tool model, so it doesn't replace `Qwen2.5-Coder-7B` if you want inline tab-autocomplete.
+
+- **Proprietary runtime & format:** No GGUF, no Basalt support, and `Fermion-KV` is currently closed-source. Also, its **`Fermion Community License 1.1`** is free for personal, research, and educational use, but requires a commercial license for larger/funded companies (e.g., $1M+ seed round).
+
 
 https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF
 https://huggingface.co/collections/VillanovaAI/villanova2
