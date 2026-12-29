@@ -66,6 +66,12 @@ so we will decide on llama.cpp and basalt split for now. Here are some of the ot
 https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard
 
 [https://huggingface.co/tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)
+Bottom Line for Your Setup
+- **Skip for daily coding on your current workstation:** `Muse Glimmer 1.5`, `Qwen4-35B-A3B`, and `Cascade-3-30B-A3B` match or beat it on core SWE/terminal coding at **4–6× the speed** and a fraction of the RAM/disk footprint.
+- **Worth bookmarking for two specific reasons:**
+1. **Future dedicated server** (especially if that build has 128 GB RAM + Basalt/Strata).
+2. **Frontend/UI prototyping:** If you ever have ~175 GB of spare NVMe space and want to test a local model specifically for single-prompt web UI/SVG/design work, `ISTA-DASLab`'s `IQ2_XXS` build is genuinely runnable on 24 GB VRAM + 64 GB RAM.
+
 NemoChonk-Nano-95B-A7B
 [https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF)
 Mistral NemoChonk Nano 95B GSQ-RCO 
