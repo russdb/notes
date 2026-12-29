@@ -72,6 +72,8 @@ For your specific setup (**Windows 11 + asymmetric dual Blackwell 16 GB / 8 GB +
 |**`vLLM` / `SGLang` / `TRT-LLM`**|**Yes**|WSL2 / Linux|Safetensors / ModelOpt|**Yes**|Production batching and standard ModelOpt NVFP4 checkpoints|Poor fit for Windows native desktop + asymmetric 16+8 GB VRAM/RAM tiering|
 |**`Magnitude`** _(Seismic engine)_|**No** (1 GPU per model + RAM/SSD)|**Yes** (desktop app, CLI, Docker)|**GGUF** (supported families)|**Yes** (auto-tuned kernels for RTX 50-series / `sm_80+`)|3-tier GPU → RAM → NVMe streaming (read-only, zero swap wear); auto-profiles hardware; one-click agent setup (`Pi`, `OpenCode`, `Hermes`, `Codex`)|Single GPU only (extra cards add nothing); fast-moving `0.3.x` beta; NVMe streaming slows down giant MoEs|
 |**`Colibri`** _(pure-C streamer)_|**No** (single CUDA/Vulkan GPU + RAM/SSD; multi-GPU experimental)|**Yes** (`START-HERE.bat` / `coli.cmd`)|Colibri `int4` packs (giant MoEs) & **GGUF** (smaller models)|No (`int4` / GGUF; no native NVFP4 W4A4)|Hierarchical GPU/RAM/NVMe expert streaming for 500B–750B MoEs (`GLM-5.2` 744B) with strict precision/router parity & built-in MCP server|Built for batch/offline giant-MoE runs (~0.5–1.5 tok/s on 744B streaming from NVMe), not snappy dual-GPU coding agents|
+
+
 ### The Two Real Alternatives Worth Weighing Against Basalt
 
 #### 1. **Infernix (`Wallawalla47/Infernix`) — The Best Windows-First Rival**
@@ -79,30 +81,33 @@ For your specific setup (**Windows 11 + asymmetric dual Blackwell 16 GB / 8 GB +
 In community head-to-heads on Blackwell, **Infernix and Basalt sit in a tier of their own** ahead of Strata and `llama.cpp`:
 
 - **Why it's genuinely tempting on Windows:** Unlike most local engines, Infernix is explicitly **Windows-first**—it ships a native release zip (no CUDA toolkit required, just driver 580+), works around Windows' per-process VRAM cap (`--vram-past-budget`), pins experts safely inside Windows' page-locking limits, and includes a clean web launcher + `infernix-serve.exe` OpenAI/Anthropic server.
-    
+
 - **Agentic coding polish:** Its prefix cache hits **84–91%** in real coding-agent replays (giving very low time-to-first-token across multi-turn tool loops), repairs malformed tool calls, and supports `Qwen4-35B-A3B`, `Inkling 2 Mini`, `Qwen3.8-27B`, `Qwen3.8-Flash-Next`, `Muse Glimmer 1.5 30B`, and `Mistral 5 Nano`.
-    
+
 - **The interesting twist for your 16 GB + 8 GB setup:** Because Infernix is **single-GPU only**, it can't combine both of your Blackwell cards like Basalt's `peer` mode does. _However_, that creates a neat alternative layout: you could run **Infernix on the RTX 5060 Ti 16 GB** (spilling cold experts to your 64 GB RAM) **at the same time** `llama-server` keeps **`Qwen2.5-Coder-7B` FIM** pinned to your **RTX 5060 8 GB**—zero swapping between autocomplete and your big coding agent.
-    
+
 - **Speed vs. Basalt:** On 4-bit agent workloads they trade blows—Infernix often wins on short turns and first-token latency via prefix caching, while Basalt edges ahead by ~10% on decode and pulls further ahead past 50K context (and on your rig, Basalt gets to use an extra 8 GB of VRAM on the 5060 instead of spilling to RAM).
-    
+
 
 #### 2. **`ik_llama.cpp` — If You Hate Proprietary Pack Formats**
 
 The biggest annoyance people cite with both Basalt and Infernix is format lock-in: `.basalt` and `.infernix`/`.ninfer` files only work in their respective engines and only exist for a curated list of models.
 
 - **`ik_llama.cpp`** now ships **native Blackwell `sm_120` W4A4 NVFP4 tensor-core kernels** (`--nvfp4-precision` / `NVFP4_KS`), MTP and DFlash drafting, and multi-GPU splitting while staying inside the **GGUF** ecosystem.
-    
+
 - The trade-off is maintenance: you usually compile it yourself rather than dropping in a prebuilt zip, and it still won't match Basalt's adaptive expert-tiering speed when a huge MoE exceeds VRAM.
-    
+
 
 ### How They Stack Up Specifically for Your Rig
 
 - **Choose `Basalt` (behind `llama-swap`)** if you want **maximum speed and VRAM utilization across both Blackwell cards** (`5060 Ti` + `5060` in `peer`/`split` mode) for `Qwen4-35B-A3B` or `Inkling 2 Mini`—it is currently the _only_ Windows-native Blackwell NVFP4 engine that cleanly exploits an asymmetric 16 GB + 8 GB pair.
-    
+
 - **Choose `Infernix` (behind `llama-swap` or standalone)** if you want the **smoothest Windows-native experience** (no extra CUDA 13 DLL juggling, built-in launcher, aggressive agent prefix caching) and like the idea of keeping the **5060 Ti 16 GB** on Infernix while your **5060 8 GB** stays free for concurrent FIM autocomplete.
-    
+
 - **Keep `llama-server` in `llama-swap` either way**—neither Basalt nor Infernix supports `Nemotron-Labs Cascade-3-30B-A3B`, `Devstral-Small-2`, or `Qwen2.5-Coder-7B` FIM, so a hybrid `llama-swap` config gives you the best of both worlds without committing exclusively to one engine.
-    
+
+- **Add Magnitude** only if you want a **one-click way to test oversized MoEs** (like `Qwen3.8-Flash-Next` or `DeepSeek-V4.1-Flash`) spilling onto your 990 Pro without messing with manual `llama.cpp` `-ot` flags.
+
+- **Skip Colibri** for daily coding agents—save it if you ever decide to dedicate ~400 GB of NVMe space to running a giant 744B model like `GLM-5.2` offline for batch jobs.
 
 _(Bonus: there's also a newer wrapper called **Volcore** that tries to manage Strata, Basalt, and `llama.cpp` together, though since you already have `llama-swap` wired up and verified, you don't need another orchestration layer on top.)_
