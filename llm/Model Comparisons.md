@@ -23,7 +23,7 @@
 | **`Muse Glimmer 1.5` (`Nagi E19 IQ2_XXS`)** *(solo 16 GB GGUF alt)* | 29.6B (29.6B dense, incl. 1.8B vision) | `IQ2_XXS` *(solo 16 GB slot)* | No *(text-only; `mmproj` pushes ~14+ GiB)* | **Stock `llama.cpp`** | 2-bit quant (`-1.01 pp` HumanEval vs. Unsloth `UD-IQ2_XXS`, no DeepSWE/TB runs yet); pick **Basalt `STQ-3.00bpw`** if you don't need pure `llama.cpp` | 9.998 GiB *(10.74 GB)* | [nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF](https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF) |
 | **`Neutrino-2`** *(solo 8 GB pick)* | 26.4B *(looped MoE; Inkling 2 Mini base)* | Packed sub-2-bit *(solo 8 GB slot w/ `Fermion-KV`)* | No | **Fermion Runtime** *(`pip install fermion-research`)* | No GGUF/Basalt support; no FIM; self-reported evals only (no SWE/DeepSWE/TB); Fermion Community License 1.1 | 4.80 GB *(+ 131 MB draft head; ~6.3 GB w/ 131K KV)* | [FermionResearch/Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2) |
 | **`Muse Glimmer 1.5` (`Basalt STQ-3.00bpw`)** *(solo 16 GB pick)* | 29.6B (29.6B dense, incl. 1.8B vision) | `STQ-3.00bpw-Attn3.50.basalt` *(solo 16 GB slot; ~14.4 GiB VRAM w/ DFlash-2 + 128K `int8` KV)* | Yes *(dynamic in RAM, 0 VRAM idle)* | **Basalt** *(w/ DFlash-2)* | Basalt-only `.basalt` pack (requires CUDA 13 DLLs on Windows); no standalone agentic evals published for the STQ pack itself (`92.43%` Top-1 / `0.0638` KLD vs. BF16; `95.88%` Top-1 on code) | 13.86 GiB *(14.9 GB disk; 10.47 GiB text)* | [florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt](https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt) |
-
+| **`Villanova2-15B-A3B`** *(solo 16 GB EU generalist)* | 15.5B (3.9B MoE hybrid; VL: 15.8B / 4.3B) | `Q4_K_M` *(solo 16 GB slot)* / `Q8_0` *(23 GiB split)* | No on text model / **Yes** via `-VL` repo | **`llama.cpp`** *(official GGUFs)* | Multilingual EU generalist (EN/IT/DE/ES/FR), not a coding-agent specialist (69.4 coding avg vs. 83.6 Qwen3-30B-A3B); no FIM; native 131K context (~32K measured usable on instruct); Apache 2.0 open-weight & open-data | ~9.5–10.5 GB (`Q4_K_M`) / ~17 GB (`Q8_0`) | [VillanovaAI/Villanova2-15B-A3B-GGUF](https://huggingface.co/VillanovaAI/Villanova2-15B-A3B-GGUF) / [VL-GGUF](https://huggingface.co/VillanovaAI/Villanova2-15B-A3B-VL-GGUF) |
 ## Benchmark Comparisons
 
 | Model Name                                                   | SWE Verified |            DeepSWE v1.1            |   Terminal Bench 2.1    |   Terminal-Bench 4.1   | NL2Repo  | FrontierCode 2.0 |
@@ -49,7 +49,7 @@
 | **`Muse Glimmer 1.5` (`Nagi E19 IQ2_XXS`)** *(solo 16 GB GGUF alt)* | — | — | — | — | — | — *(98.58 HumanEval / 97.38 MATH-500)* |
 | **`Neutrino-2`** *(solo 8 GB pick)* | — | — | — | — | — | — *(93.29 HumanEval+ / 78.06 BFCL)* |
 | **`Muse Glimmer 1.5` (`Basalt STQ-3.00bpw`)** *(solo 16 GB pick)* | — | — *(base NVFP4: 74.1)* | — | — *(base NVFP4: 34.9)* | — | — *(base NVFP4: 26.2; STQ BF16 KLD 0.0638 / 92.43% Top-1)* |
-
+| **`Villanova2-15B-A3B`** *(solo 16 GB EU generalist)* | — | — | — | — | — | — *(69.4 coding / 73.5 BFCL V4+ToolBench / 86.4 math)* |
 ## Newly Filled-In Cells & Sources
 * Updated **`Mistral 5 Nano` (`NemoChonk-Nano-95B-A7B`)** with the `ISTA-DASLab` `GSQ-RCO` (`IQ2_S` 34.1 GB / `IQ3_XXS` 37.0 GB) links, exact `59.2 GB` Basalt pack size, new `DeepSWE v1.1` (70.8) and `Terminal Bench 2.1` (**86.5**, now top in column) scores, and moved it up right behind `Muse Glimmer 1.5`—leaving `Hy4.1-flash` out.
 
@@ -132,5 +132,10 @@ Worth bookmarking if you ever need a clean-provenance, EU-language generalist wi
 
 https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF
 GLM-5.4
+SSD streaming isn't viable for coding
+Won't fit in memory
+
 https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+
+**`Qwen3.8-27B` abliterated**
 
