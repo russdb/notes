@@ -67,8 +67,10 @@ so we will decide on llama.cpp and basalt split for now. Here are some of the ot
 [https://huggingface.co/tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)
 NemoChonk-Nano-95B-A7B
 [https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF)
+Mistral NemoChonk Nano 95B GSQ-RCO 
 [https://huggingface.co/Sauers/daughter-eim1](https://huggingface.co/Sauers/daughter-eim1)
 [https://www.fermionresearch.com/research/neutrino-2/](https://www.fermionresearch.com/research/neutrino-2/)
 https://huggingface.co/nagisanzeninz/Muse-Glimmer-1.5-30B-Nagi-GGUF
 https://huggingface.co/collections/VillanovaAI/villanova2
 https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF
+GLM-5.4
