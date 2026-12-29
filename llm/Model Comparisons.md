@@ -66,6 +66,7 @@
 | **`Qwen3.8-27B` (`0bserverx RVN Heretic`)** *(24 GB uncensored quality pick)* ((RVN Heretic — Best quality))| — *(base: 77.8)* | — *(base: 42.2)* | — *(base: 73.0)* | — *(base: 5.6)* | — *(base: 42.3)* | — *(base: 14.9; KL ≈ 0.0085)* |
 | **`Qwen3.8-27B` (`Blackfrost-AI Abliterated`)** *(24 GB uncensored speed pick)* ((Best speed))| — *(base: 77.8)* | — *(base: 42.2)* | — *(base: 73.0)* | — *(base: 5.6)* | — *(base: 42.3)* | — *(base: 14.9; 2.4% residual refusals)* |
 
+
 ## Newly Filled-In Cells & Sources
 * Updated **`Mistral 5 Nano` (`NemoChonk-Nano-95B-A7B`)** with the `ISTA-DASLab` `GSQ-RCO` (`IQ2_S` 34.1 GB / `IQ3_XXS` 37.0 GB) links, exact `59.2 GB` Basalt pack size, new `DeepSWE v1.1` (70.8) and `Terminal Bench 2.1` (**86.5**, now top in column) scores, and moved it up right behind `Muse Glimmer 1.5`—leaving `Hy4.1-flash` out.
 
