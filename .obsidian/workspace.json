@@ -15,7 +15,10 @@
               "state": {
                 "file": "llm/Model Comparisons.md",
                 "mode": "preview",
-                "source": true
+                "source": true,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Model Comparisons"
