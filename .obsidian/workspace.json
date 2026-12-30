@@ -15,7 +15,7 @@
               "state": {
                 "file": "llm/Model Comparisons.md",
                 "mode": "source",
-                "source": false,
+                "source": true,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
