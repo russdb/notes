@@ -49,6 +49,8 @@ tags:
 | **`Ternary Bonsai 2.5 27B` (`AtomicChat Uncensored PTQ1_0`)** *(solo 8 GB uncensored)* | 27.36B *(Qwen3.8-27B hybrid-attn ternary; 36 matrices edited in layers 27–44)* | `PTQ1_0` GGUF *(1.76 bpw; solo 8 GB slot, start at `-c 4096`)* | Yes *(base vision tower; separate `mmproj` needed)* | **`llama.cpp`** *(`PrismML-Eng/llama.cpp` fork, `prism-b12128-d7b2896`)* | — *(not in scraped 47-run chart)* | Residual projection baked directly into 12.46M ternary codes (FP16 scales untouched); requires PrismML fork (not upstream `Q2_0`); no long-context/tool-call evals on edit yet; Apache 2.0 | 5.99 GB *(5,993,834,848 bytes)* | [AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF) |
 | **`Ternary Bonsai 2.5 27B` (`AtomicChat Uncensored LoRA`)** *(toggleable 8 GB adapter)* | 2.16M params *(rank-1 adapter on 128 sites)* | `LoRA` GGUF *(applied at scale `1.25` to upstream PrismML `PTQ1_0`)* | Yes *(keeps base file byte-for-byte intact)* | **`llama.cpp`** *(`PrismML-Eng/llama.cpp` fork w/ `--lora-scaled`)* | — *(not in scraped 47-run chart)* | Zero base-weight edits/requantization; switchable at launch; long-context & tool calling pending eval; Apache 2.0 | 8.67 MB *(+ 5.99 GB upstream `PTQ1_0`)* | [AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-LoRA-GGUF](https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-LoRA-GGUF) |
 | **`Nemotron 3.5 Lightning 30B-A3B` (`Nota AI 1.58-bit Ternary`)** *(MLX watch item / community GGUF)* | 30B (3B active; hybrid Mamba-2 + attn MoE) | MLX 2-bit affine ternary (`g64`, `{-a, 0, +a}`) / community GGUF repack | No *(text-only)* | **`mlx-lm`** *(Apple Silicon preview; no official `llama.cpp`/Basalt)* | — *(not in scraped 47-run chart)* | Intermediate recovery checkpoint (`89.4%` of BF16 7-task avg); MLX-only officially (no native CUDA/Windows build from Nota); OpenMDW-1.1 license | 9.6 GB *(10.2 GB on disk; down from ~60 GB BF16)* | [nota-ai/Nemotron-3.5-Lightning-30B-A3B-Nota-Ternary-MLX-1014](https://huggingface.co/nota-ai/Nemotron-3.5-Lightning-30B-A3B-Nota-Ternary-MLX-1014) / [boro64 GGUF repack](https://huggingface.co/boro64/Ternary-Nemotron-3.5-Lightning-30B-A3B-GGUF) |
+| **`Nemotron 3.5 Lightning 30B-A3B` (`boro64 Ternary Q2_0`)** *(solo 16 GB long-context pick)* | 30B (3B active; hybrid Mamba-2 + MoE + 6 attn) | `Q2_0` GGUF *(2.25 bpw linear, `Q8_0` emb/head; solo 16 GB slot)* | No *(text-only)* | **Stock `llama.cpp`** *(`b11555+` / CUDA)* or PrismML fork | — *(not in scraped 47-run chart)* | 89% recovery checkpoint; great for 262K–368K RAG/summarization (~172 tok/s decode on 12 GB), weak on precise coding/math; no MTP head; OpenMDW-1.1 license | 8.82 GiB *(9.47 GB disk; ~9.5 GB VRAM)* | [boro64/Ternary-Nemotron-3.5-Lightning-30B-A3B-GGUF](https://huggingface.co/boro64/Ternary-Nemotron-3.5-Lightning-30B-A3B-GGUF) |
+
 ## Benchmark Comparisons
 | Model Name | SWE Verified | DeepSWE v1.1 | Terminal Bench 2.1 | Terminal-Bench 4.1 | NL2Repo | FrontierCode 2.0 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -165,6 +167,9 @@ only **4.80 GB** (plus a **131 MB** speculative draft head)
 - most interesting **8 GB RTX 5060 solo-card** model you've come across—not a replacement for your 24 GB dual-Blackwell heavyweight slot
 **One notable bonus:** Official `Inkling 2 Mini` warns about getting stuck in reasoning loops; Fermion reports zero repetition loops across all 11,689 prompts. Speed-wise, Fermion reports **44–102 tok/s** on a fanless 16 GB M5 MacBook Air (up to 150 tok/s bursts) and **2,073 tok/s** batched on an H100.
 
+##### microsoft bitnet
+
+
 ### How It Fits Your Hardware (and Its Catches)
 
 **Where it shines for you:**
@@ -213,9 +218,9 @@ Prism ML's end-to-end **1-bit GGUF** build of a dense **Qwen3-8B** model (8.19B 
 ### Specs & Runtime Notes
 
 - **Architecture & context:** Qwen3-8B dense (32 query / 8 KV GQA heads, 36 layers, 65,536 context) with 1-bit coverage across embeddings, projections, and LM head [1.1.1, 1.2.1].
-    
+
 - **Engine requirement:** Standard `llama.cpp` builds may not ship the custom `Q1_0` kernels; Prism ML points to **`PrismML-Eng/llama.cpp`** (CUDA/Metal/CPU) for native 1-bit execution [1.1.1].
-    
+
 - **Reported throughput & sampling:** Up to 368 tok/s TG128 on an RTX 4090 (6.2× over FP16) [1.1.1]; suggested sampling is `temp=0.5`, `top_k=20`, `top_p=0.85–0.95`, `repeat_penalty=1.0` [1.1.1].
-    
+
 - **Caveats:** No native 1-bit GPU silicon yet, no FIM specialization, and its headline benchmarks are EvalScope/vLLM 8B-class scores (70.5 avg, 88 GSM8K, 79.8 HE+, 65.7 BFCL) rather than `Pi`/DeepSWE/Terminal-Bench runs [1.1.1, 1.2.1].
