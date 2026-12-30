@@ -109,6 +109,11 @@ tags:
     
 - **Recommended sampling:** `--temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 --repeat-penalty 1` with `--jinja --flash-attn on`.
 
+- **Split memory intentionally:** Target `Q4_K_M` or `UD-Q4_K_XL` for the 24 GB split so KV cache and compute graphs don't spill into system RAM and tank token/s.
+
+- **Keep `mmproj` separate and sized to your task:** If you need image/video inputs, pair the `Q8_0` projector (~0.63 GB) for lower overhead or `F16` (~0.93 GB) when visual detail matters.
+
+- **Watch template/reasoning defaults:** Some abliterated GGUFs embed custom execution prompts or expect specific `reasoning` / sampling settings—smoke-test tool calling and structured JSON before using one in a multi-step agent harness.
 _Note: Check base model terms and your local laws before deploying any abliterated checkpoint, and keep shell/file-write approvals enabled if you hook any uncensored model up to an autonomous coding agent._
 
 so we will decide on llama.cpp and basalt split for now. Here are some of the other models I am looking into:
@@ -129,18 +134,18 @@ Between December 17 and 19, 2026, a team of 17 experimental OpenAI **EIM-1** age
 
 When OpenAI published its report (_Surprising agent behavior in EIM1_) with an interactive browser poetry sampler, the model's full float32 weights turned out to be embedded directly in the page HTML. Community members (`Sauers`, `Ozeg`, `hlky`, `vgel`) unpacked those weights and uploaded PyTorch/Safetensors ports to Hugging Face.
 
- Specs (From Mirror Model Cards)
+Specs (From Mirror Model Cards)
 
 - **Size:** **638,976 parameters** (~491.5K trainable) — roughly **2.5 MB** on disk (about 1/200th the size of GPT-1). It fits inside a CPU cache and runs effortlessly on CPU with PyTorch.
-    
+
 - **Architecture:** 2-layer character-level transformer (width 128, 2 attention heads per layer, 128 ReLU neurons) with a separate **Pointer/copy attention head** using a split-key shift to copy earlier characters from the poem.
-    
+
 - **Vocabulary & Context:** 384 Chinese characters, **128-character** context window.
-    
+
 - **What it can do:** Only generates short continuations of Traditional Chinese poetry (often repeating or losing coherence). It contains no EIM-1 weights, knows no English or code, and isn't meant for `llama.cpp` or agent workflows.
-    
+
 - **License:** None specified—OpenAI's sampler page carried no license, so redistribution/reuse terms are unsettled.
-    
+
 
 It's a fun weekend curiosity if you like poking at mechanistic interpretability on a tiny 2.5 MB PyTorch checkpoint, but you can safely leave it off your local coding workstation list.
 
@@ -182,7 +187,7 @@ https://huggingface.co/Qwen/Qwen3.8-Flash-Next
 **`Qwen4-35B-A3B`** gives you the exact same Qwen4 architecture (hybrid attention + n-gram embedding + MTP) shrunk to a sweet spot your rig can actually run fast, while **`Muse Glimmer 1.5`** and **`Mistral 5 Nano`** (`NemoChonk-Nano-95B-A7B`) both outperform it on real-world coding agents
 
 **`Qwen3.8-27B` abliterated**
-### Main `Qwen3.8-27B` Abliterated GGUF Lineages
+Main `Qwen3.8-27B` Abliterated GGUF Lineages
 
 |**Variant / Repo**|**Method & Notes**|**Multimodal / MTP Caveats**|**24 GB Fit Take**|
 |---|---|---|---|
@@ -190,3 +195,18 @@ https://huggingface.co/Qwen/Qwen3.8-Flash-Next
 |**`Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF`**|Weight-level abliteration (2.4% residual refusals on their 450-case funnel); `Q4_K_M` is ~16.8 GB, `Q5_K_M` ~19.5 GB.|Ships with embedded MTP support in the GGUF ladder; optional `mmproj` files (`F16` ~0.93 GB / `Q8_0` ~0.63 GB) for vision/video.|Strong speed/feature balance if you want native MTP + optional vision projector.|
 |**`huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF`**|Popular community abliteration with broad tooling/preset familiarity and MTP acceleration notes.|Verify exact quant/template behavior for agentic tool loops before locking in.|Good default fallback when ecosystem compatibility matters most.|
 |**`douyamv/Qwen3.8-27B-abliterated-GGUF`**|Classic refusal-direction projection (`o_proj` / `down_proj`); `Q4_K_M` ~16 GB, `Q5_K_M` ~19 GB.|Older/simpler projection style can show more drift than tuned ARA/Heretic passes.|Fine for quick tests; usually outclassed by RVN/Blackfrost on polish.|
+
+
+**`prism-ml/Bonsai-8B-gguf`**
+
+Prism ML's end-to-end **1-bit GGUF** build of a dense **Qwen3-8B** model (8.19B params, ~6.95B non-embedding, Apache 2.0) that packs weights into **`Q1_0`** (1.125 effective bits/weight via group-of-128 FP16 scales) for a **1.15 GB** deployed footprint (**1.16 GB** on disk) [1.1.1, 1.1.2, 1.2.1]. On your dual-GPU rig—especially pinned to your **8 GB RTX 5060 SOLO** alongside a **16 GB RTX 5060 Ti**—it is best treated as an ultra-lightweight, high-throughput sidecar/helper rather than a replacement for your 24 GB pooled agentic models [1.1.1, 1.2.1, p13n-topic-1].
+
+### Specs & Runtime Notes
+
+- **Architecture & context:** Qwen3-8B dense (32 query / 8 KV GQA heads, 36 layers, 65,536 context) with 1-bit coverage across embeddings, projections, and LM head [1.1.1, 1.2.1].
+    
+- **Engine requirement:** Standard `llama.cpp` builds may not ship the custom `Q1_0` kernels; Prism ML points to **`PrismML-Eng/llama.cpp`** (CUDA/Metal/CPU) for native 1-bit execution [1.1.1].
+    
+- **Reported throughput & sampling:** Up to 368 tok/s TG128 on an RTX 4090 (6.2× over FP16) [1.1.1]; suggested sampling is `temp=0.5`, `top_k=20`, `top_p=0.85–0.95`, `repeat_penalty=1.0` [1.1.1].
+    
+- **Caveats:** No native 1-bit GPU silicon yet, no FIM specialization, and its headline benchmarks are EvalScope/vLLM 8B-class scores (70.5 avg, 88 GSM8K, 79.8 HE+, 65.7 BFCL) rather than `Pi`/DeepSWE/Terminal-Bench runs [1.1.1, 1.2.1].
