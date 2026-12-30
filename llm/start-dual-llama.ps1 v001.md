@@ -6,6 +6,8 @@ Here is the updated `start-dual-llama.ps1` with a **`-Status` switch** that quer
 
 emits a clean, structured JSON payload (health, `/v1/models` IDs, and `nvidia-smi` VRAM stats) when paired with `-Status`—without extra `Write-Host` banner lines breaking `ConvertFrom-Json` or `jq` pipelines.
 
+exits with code **`1`** if either port `9931` or `9932` is not healthy (or **`0`** when both are healthy).
+
 Usage  
 
 - Check health & VRAM: 
@@ -47,13 +49,14 @@ Usage
     ```
  **Note on startup timing:** During a `503` model load, `/v1/models` may return `(unavailable)` until the server finishes initializing.
 
-### script
+## Script
 
 ```powershell
 [CmdletBinding()]
 param(
     [switch]$Stop,
     [switch]$Status,
+    [switch]$Json,
     [int]$TimeoutSeconds = 180,
     [int]$PollIntervalSeconds = 2
 )
@@ -106,42 +109,26 @@ function Get-LlamaHealthState {
     }
 }
 
-function Get-LlamaModelIds {
+function Get-LlamaModelIdList {
     param([Parameter(Mandatory)][int]$Port)
 
     $url = "http://127.0.0.1:$Port/v1/models"
     try {
         $resp = Invoke-RestMethod -Uri $url -TimeoutSec 3 -ErrorAction Stop
         if ($resp -and $resp.data) {
-            $ids = @($resp.data | ForEach-Object { $_.id } | Where-Object { $_ })
-            if ($ids.Count -gt 0) {
-                return ($ids -join ", ")
-            }
+            return @($resp.data | ForEach-Object { $_.id } | Where-Object { $_ })
         }
-        return "(none reported)"
+        return @()
     }
     catch {
-        return "(unavailable)"
+        return @()
     }
 }
 
-function Show-DualLlamaStatus {
-    Write-Host "Endpoint Health & Loaded Models:" -ForegroundColor Cyan
-    foreach ($item in @(
-        @{ Name = "Main Coding"; Port = $MainPort; Gpu = $MainGpuId }
-        @{ Name = "FIM Helper";  Port = $FimPort;  Gpu = $FimGpuId }
-    )) {
-        $h = Get-LlamaHealthState -Port $item.Port
-        $modelIds = if ($h.Reachable) { Get-LlamaModelIds -Port $item.Port } else { "(offline)" }
-        $color = if ($h.Healthy) { "Green" } elseif ($h.Reachable) { "Yellow" } else { "DarkGray" }
-        Write-Host ("  {0,-12} port {1} (GPU {2}): {3,-14} | models: {4}" -f $item.Name, $item.Port, $item.Gpu, $h.State, $modelIds) -ForegroundColor $color
-    }
-
-    Write-Host "`nGPU VRAM (nvidia-smi):" -ForegroundColor Cyan
+function Get-GpuTelemetry {
     $nvidiaSmi = Get-Command "nvidia-smi" -ErrorAction SilentlyContinue
     if (-not $nvidiaSmi) {
-        Write-Host "  nvidia-smi not found in PATH." -ForegroundColor Yellow
-        return
+        return @()
     }
 
     $queryArgs = @(
@@ -150,20 +137,86 @@ function Show-DualLlamaStatus {
     )
     $lines = & $nvidiaSmi.Source @queryArgs 2>$null
     if (-not $lines) {
-        Write-Host "  No GPU telemetry returned." -ForegroundColor Yellow
-        return
+        return @()
     }
 
-    foreach ($line in $lines) {
+    $gpus = foreach ($line in $lines) {
         $parts = $line -split ",\s*"
         if ($parts.Count -ge 5) {
             $idx, $name, $usedMiB, $totalMiB, $utilPct = $parts
-            $usedGiB  = [math]::Round(([double]$usedMiB / 1024), 2)
-            $totalGiB = [math]::Round(([double]$totalMiB / 1024), 2)
-            $role = if ($idx -eq $MainGpuId) { "Main" } elseif ($idx -eq $FimGpuId) { "FIM" } else { "Other" }
-            Write-Host ("  GPU {0} [{1,-5}] {2}: {3} / {4} GiB ({5} / {6} MiB) | Util {7}%" -f $idx, $role, $name, $usedGiB, $totalGiB, $usedMiB, $totalMiB, $utilPct)
+            $role = if ($idx -eq $MainGpuId) { "main" } elseif ($idx -eq $FimGpuId) { "fim" } else { "other" }
+            [PSCustomObject]@{
+                index            = [int]$idx
+                role             = $role
+                name             = $name
+                memory_used_mib  = [int]$usedMiB
+                memory_total_mib = [int]$totalMiB
+                memory_used_gib  = [math]::Round(([double]$usedMiB / 1024), 2)
+                memory_total_gib = [math]::Round(([double]$totalMiB / 1024), 2)
+                utilization_pct  = [int]$utilPct
+            }
         }
     }
+    return @($gpus)
+}
+
+function Get-DualLlamaStatusObject {
+    $endpoints = foreach ($item in @(
+        @{ Name = "main"; Port = $MainPort; Gpu = $MainGpuId }
+        @{ Name = "fim";  Port = $FimPort;  Gpu = $FimGpuId }
+    )) {
+        $h = Get-LlamaHealthState -Port $item.Port
+        $modelIds = if ($h.Reachable) { Get-LlamaModelIdList -Port $item.Port } else { @() }
+        [PSCustomObject]@{
+            role      = $item.Name
+            port      = $item.Port
+            gpu_index = [int]$item.Gpu
+            url       = "http://127.0.0.1:$($item.Port)"
+            reachable = $h.Reachable
+            healthy   = $h.Healthy
+            state     = $h.State
+            models    = @($modelIds)
+        }
+    }
+
+    $allHealthy = (@($endpoints | Where-Object { -not $_.healthy }).Count -eq 0)
+
+    return [PSCustomObject]@{
+        timestamp   = (Get-Date).ToString("o")
+        all_healthy = $allHealthy
+        endpoints   = @($endpoints)
+        gpus        = @(Get-GpuTelemetry)
+    }
+}
+
+function Show-DualLlamaStatus {
+    param([switch]$AsJson)
+
+    $statusObj = Get-DualLlamaStatusObject
+
+    if ($AsJson) {
+        [Console]::Out.WriteLine(($statusObj | ConvertTo-Json -Depth 5))
+    }
+    else {
+        Write-Host "Endpoint Health & Loaded Models:" -ForegroundColor Cyan
+        foreach ($ep in $statusObj.endpoints) {
+            $modelText = if ($ep.models.Count -gt 0) { ($ep.models -join ", ") } elseif ($ep.reachable) { "(none reported)" } else { "(offline)" }
+            $color = if ($ep.healthy) { "Green" } elseif ($ep.reachable) { "Yellow" } else { "DarkGray" }
+            Write-Host ("  {0,-12} port {1} (GPU {2}): {3,-14} | models: {4}" -f $ep.role, $ep.port, $ep.gpu_index, $ep.state, $modelText) -ForegroundColor $color
+        }
+
+        Write-Host "`nGPU VRAM (nvidia-smi):" -ForegroundColor Cyan
+        if ($statusObj.gpus.Count -eq 0) {
+            Write-Host "  No GPU telemetry returned (nvidia-smi missing or unavailable)." -ForegroundColor Yellow
+        }
+        else {
+            foreach ($g in $statusObj.gpus) {
+                Write-Host ("  GPU {0} [{1,-5}] {2}: {3} / {4} GiB ({5} / {6} MiB) | Util {7}%" -f $g.index, $g.role, $g.name, $g.memory_used_gib, $g.memory_total_gib, $g.memory_used_mib, $g.memory_total_mib, $g.utilization_pct)
+            }
+        }
+    }
+
+    return $statusObj.all_healthy
 }
 
 function Stop-TrackedLlamaServers {
@@ -255,12 +308,15 @@ function Start-PinnedLlamaServer {
 
 if ($Stop) {
     Stop-TrackedLlamaServers
-    return
+    exit 0
 }
 
 if ($Status) {
-    Show-DualLlamaStatus
-    return
+    $healthy = Show-DualLlamaStatus -AsJson:$Json
+    if ($healthy) {
+        exit 0
+    }
+    exit 1
 }
 
 if (-not (Test-Path $LlamaServer)) { throw "llama-server.exe not found at $LlamaServer" }
@@ -357,3 +413,4 @@ models:
       maxPromptTokens: 1024
       onlyMyCode: true
 ```
+
