@@ -4,6 +4,8 @@ matching config is at bottom
 
 Here is the updated `start-dual-llama.ps1` with a **`-Status` switch** that queries `/health` on ports `9931` and `9932` (handling `200 ok`, `503 loading`, and unreachable states cleanly) and prints per-GPU VRAM usage via `nvidia-smi`\
 
+emits a clean, structured JSON payload (health, `/v1/models` IDs, and `nvidia-smi` VRAM stats) when paired with `-Status`—without extra `Write-Host` banner lines breaking `ConvertFrom-Json` or `jq` pipelines.
+
 Usage  
 
 - Check health & VRAM: 
@@ -19,6 +21,31 @@ Usage
 ```
 .\start-dual-llama.ps1 -Stop
 ```
+- Inspect health, `/v1/models` IDs, and VRAM: 
+- ```
+.\start-dual-llama.ps1 -Status
+```
+
+### Usage Examples
+
+- **Pipe into PowerShell JSON parsing:**
+    
+    PowerShell
+    
+    ```powershell
+    $snap = .\start-dual-llama.ps1 -Status -Json | ConvertFrom-Json
+    $snap.endpoints | Select-Object role, port, healthy, models
+    $snap.gpus | Select-Object index, role, memory_used_gib, memory_total_gib
+    ```
+    
+- **Pipe into `jq` (if installed):**
+    
+    PowerShell
+    
+    ```powershell
+    .\start-dual-llama.ps1 -Status -Json | jq '.gpus[] | {role, used_gib: .memory_used_gib}'
+    ```
+ **Note on startup timing:** During a `503` model load, `/v1/models` may return `(unavailable)` until the server finishes initializing.
 
 ### script
 
