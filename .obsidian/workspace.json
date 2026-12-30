@@ -13,15 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/Model Comparisons.md",
-                "mode": "preview",
+                "file": "llm/start-dual-llama.ps1 v001.md",
+                "mode": "source",
                 "source": true,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Model Comparisons"
+              "title": "start-dual-llama.ps1 v001"
             }
           }
         ]
@@ -156,11 +156,12 @@
   },
   "active": "f01e629d5f4fb320",
   "lastOpenFiles": [
+    "llm/Model Comparisons.md",
+    "llm/start-dual-llama.ps1 v001.md",
     "llm/Inference Engines.md",
     "llm/llama swap set env for cache.md",
     "llm/prompts/anchor protocol.md",
     "llm/prompts/Cardini Influence Auditor.md",
-    "llm/Model Comparisons.md",
     "llm/devops for fake town.md",
     "llm/llama-swap config.md",
     "llm/Local LLM Inference Stack Comparison.md",
@@ -186,7 +187,6 @@
     "linux/Fix Cinnamon.md",
     "book-resources.md",
     "esp32/ESP32 Breakdown.md",
-    "esp32/ESP32 Manufacturer Chart.md",
     "{A1219E72-87B6-4303-BD94-DF5E175C6BBB}.png",
     "Politics/Fascism",
     "random/Pasted image 20240406014149.png",
