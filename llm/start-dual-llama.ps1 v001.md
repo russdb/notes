@@ -6,9 +6,21 @@ Here is the updated `start-dual-llama.ps1` with a **`-Status` switch** that quer
 
 Usage  
 
-- Check health & VRAM: .\start-dual-llama.ps1 -Status
-- Start & wait: .\start-dual-llama.ps1
-- Stop both: .\start-dual-llama.ps1 -Stop
+- Check health & VRAM: 
+```
+.\start-dual-llama.ps1 -Status
+```
+- Start & wait: 
+```
+  .\start-dual-llama.ps1
+```
+
+- Stop both: 
+```
+.\start-dual-llama.ps1 -Stop
+```
+
+### script
 
 ```powershell
 [CmdletBinding()]
@@ -49,7 +61,7 @@ function Get-LlamaHealthState {
             }
         }
         return [PSCustomObject]@{
-            Port   = $Port
+            Port      = $Port
             Reachable = $true
             Healthy   = ($resp.StatusCode -eq 200 -and $statusText -eq "ok")
             State     = $statusText
@@ -67,15 +79,35 @@ function Get-LlamaHealthState {
     }
 }
 
+function Get-LlamaModelIds {
+    param([Parameter(Mandatory)][int]$Port)
+
+    $url = "http://127.0.0.1:$Port/v1/models"
+    try {
+        $resp = Invoke-RestMethod -Uri $url -TimeoutSec 3 -ErrorAction Stop
+        if ($resp -and $resp.data) {
+            $ids = @($resp.data | ForEach-Object { $_.id } | Where-Object { $_ })
+            if ($ids.Count -gt 0) {
+                return ($ids -join ", ")
+            }
+        }
+        return "(none reported)"
+    }
+    catch {
+        return "(unavailable)"
+    }
+}
+
 function Show-DualLlamaStatus {
-    Write-Host "Endpoint Health:" -ForegroundColor Cyan
+    Write-Host "Endpoint Health & Loaded Models:" -ForegroundColor Cyan
     foreach ($item in @(
         @{ Name = "Main Coding"; Port = $MainPort; Gpu = $MainGpuId }
         @{ Name = "FIM Helper";  Port = $FimPort;  Gpu = $FimGpuId }
     )) {
         $h = Get-LlamaHealthState -Port $item.Port
+        $modelIds = if ($h.Reachable) { Get-LlamaModelIds -Port $item.Port } else { "(offline)" }
         $color = if ($h.Healthy) { "Green" } elseif ($h.Reachable) { "Yellow" } else { "DarkGray" }
-        Write-Host ("  {0,-12} port {1} (GPU {2}): {3}" -f $item.Name, $item.Port, $item.Gpu, $h.State) -ForegroundColor $color
+        Write-Host ("  {0,-12} port {1} (GPU {2}): {3,-14} | models: {4}" -f $item.Name, $item.Port, $item.Gpu, $h.State, $modelIds) -ForegroundColor $color
     }
 
     Write-Host "`nGPU VRAM (nvidia-smi):" -ForegroundColor Cyan
