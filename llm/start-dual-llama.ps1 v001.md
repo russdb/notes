@@ -445,7 +445,7 @@ $taskName = 'WatchDualLlama'; $scriptPath = 'C:\scripts\watch-dual-llama.ps1'; $
 
 - **Quick checks:** Run `Start-ScheduledTask -TaskName WatchDualLlama` to test immediately, or `Get-ScheduledTask -TaskName WatchDualLlama | Get-ScheduledTaskInfo` to verify the last exit code.  
 
-### manage the `WatchDualLlama` scheduled task
+### Managing the `WatchDualLlama` scheduled task
 
 ```powershell
 # Check task state, last run time, and exit code
@@ -460,3 +460,36 @@ Stop-ScheduledTask -TaskName WatchDualLlama
 # Remove the scheduled task (no prompt)
 Unregister-ScheduledTask -TaskName WatchDualLlama -Confirm:$false
 ```
+
+#### Quick Notes
+
+- **Verify the background process stopped:** `Stop-ScheduledTask` ends the scheduled task trigger, but if `pwsh.exe` or `powershell.exe` is still running `watch-dual-llama.ps1`, inspect it with `Get-CimInstance Win32_Process -Filter "Name LIKE 'pwsh%' OR Name = 'powershell.exe'" | Where-Object CommandLine -like '*watch-dual-llama.ps1*'`.
+    
+- **Clean up leftover servers if needed:** Removing the task won't stop already-running `llama-server.exe` instances on ports `9931` or `9932`; run `.\start-dual-llama.ps1 -Stop` for that.
+
+### Stop `WatchDualLlama` and remove its state JSON and rotated log files.
+
+```powershell
+$taskName = 'WatchDualLlama'
+$logDir   = 'C:\scripts\logs'
+$stateFile = Join-Path $env:TEMP 'watch-dual-llama-state.json'
+
+# 1. Stop the scheduled task and any lingering watchdog process
+Stop-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
+Get-CimInstance Win32_Process -Filter "Name LIKE 'pwsh%' OR Name = 'powershell.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like '*watch-dual-llama.ps1*' } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+
+# 2. Remove state JSON (and any temp write file)
+Remove-Item -LiteralPath $stateFile, "$stateFile.tmp" -Force -ErrorAction SilentlyContinue
+
+# 3. Remove active and rotated watchdog logs
+Get-ChildItem -LiteralPath $logDir -Filter 'watch-dual-llama*.log' -ErrorAction SilentlyContinue |
+    Remove-Item -Force -ErrorAction SilentlyContinue
+```
+
+### Notes
+
+- **Verify before deleting if customized:** If you overrode `LogPath` or `StatePath` inside `config.psd1`, point `$logDir` and `$stateFile` to those paths first.
+
+- **Servers stay up:** This leaves `llama-server.exe` on ports `9931` and `9932` running; run `.\start-dual-llama.ps1 -Stop` as well if you want a full teardown.
