@@ -492,4 +492,123 @@ Get-ChildItem -LiteralPath $logDir -Filter 'watch-dual-llama*.log' -ErrorAction 
 
 - **Verify before deleting if customized:** If you overrode `LogPath` or `StatePath` inside `config.psd1`, point `$logDir` and `$stateFile` to those paths first.
 
-- **Servers stay up:** This leaves `llama-server.exe` on ports `9931` and `9932` running; run `.\start-dual-llama.ps1 -Stop` as well if you want a full teardown.
+- **Servers stay up:** This leaves `llama-server.exe` on ports `9931` and `9932` running; run `.\start-dual-llama.ps1 -Stop` as well if you want a full teardown.  
+
+## `config.test.yaml` (Test Baseline)
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/main/config-schema.json
+
+healthCheckTimeout: 120
+
+apiKeys:
+  - "${env.LLAMA_SWAP_KEY}"
+
+macros:
+  server: "C:/AI/bin/llama-server.exe"
+  test_hf: "unsloth/Qwen3-0.6B-GGUF:Q4_K_M"
+  gpu_16gb: "CUDA0"
+  gpu_8gb: "CUDA1"
+  base_flags: >-
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 99
+    --fit off
+    -fa on
+    -ctk q8_0
+    -ctv q8_0
+    -c 4096
+    -np 1
+
+models:
+  "test-8gb":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_8gb} -hf ${test_hf} --jinja"
+
+  "test-16gb":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_16gb} -hf ${test_hf} --jinja"
+
+  "test-split":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_16gb},${gpu_8gb} -sm layer -ts 15,7 -hf ${test_hf} --jinja"
+
+routing:
+  router:
+    use: matrix
+    settings:
+      matrix:
+        vars:
+          g8: "test-8gb"
+          g16: "test-16gb"
+          split: "test-split"
+        evict_costs:
+          g8: 10
+        sets:
+          dual_solo: "g8 & g16"
+          full_blackwell: "split"
+```
+
+## `config.yaml` (Production Models)
+
+```yaml
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/main/config-schema.json
+
+healthCheckTimeout: 120
+
+apiKeys:
+  - "${env.LLAMA_SWAP_KEY}"
+
+macros:
+  server: "C:/AI/bin/llama-server.exe"
+  main_model: "D:/models/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf"
+  fim_model: "D:/models/Qwen2.5-Coder-7B-Q4_K_M.gguf"
+  gpu_16gb: "CUDA0"
+  gpu_8gb: "CUDA1"
+  base_flags: >-
+    --host 127.0.0.1
+    --port ${PORT}
+    -ngl 99
+    --fit off
+    -fa on
+    -ctk q8_0
+    -ctv q8_0
+    -c 4096
+    -np 1
+
+models:
+  "fim-8gb":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_8gb} -m ${fim_model} --cache-reuse 256"
+
+  "main-16gb":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_16gb} -m ${main_model} --jinja"
+
+  "main-split":
+    ttl: 60
+    cmd: "${server} ${base_flags} -dev ${gpu_16gb},${gpu_8gb} -sm layer -ts 15,7 -m ${main_model} --jinja"
+
+routing:
+  router:
+    use: matrix
+    settings:
+      matrix:
+        vars:
+          g8: "fim-8gb"
+          g16: "main-16gb"
+          split: "main-split"
+        evict_costs:
+          g8: 10
+        sets:
+          dual_solo: "g8 & g16"
+          full_blackwell: "split"
+```
+
+### Parity Notes
+
+- **Model source flags:** `config.test.yaml` keeps `-hf ${test_hf}` while `config.yaml` switches to `-m ${fim_model}` and `-m ${main_model}` for local GGUF files [1.1.2, 1.2.3].
+
+- **Shared flags & KV cache:** Both keep `base_flags` identical (`-c 4096`, `-fa on`, `-ctk q8_0`, `-ctv q8_0`, `-np 1`), since aggressive KV quantization can hurt tool-calling reliability on coding models [1.1.2, 1.2.2].
+
+- **Routing keys:** `dual_solo` and `full_blackwell` map cleanly to the renamed `fim-8gb`, `main-16gb`, and `main-split` entries [1.1.2].
