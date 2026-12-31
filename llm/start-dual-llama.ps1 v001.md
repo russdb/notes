@@ -414,3 +414,92 @@ models:
       onlyMyCode: true
 ```
 
+
+## Monitoring script
+Here is a compact `watch-dual-llama.ps1` script that polls `start-dual-llama.ps1 -Status -Json`, restarts only the unhealthy endpoint (`9931` or `9932`), enforces a **per-port cooldown** so it doesn't thrash during model loads, and tracks **max retries** (with an automatic window reset once a server stays healthy).
+
+### Script
+```powershell
+[CmdletBinding()]
+param(
+    [string]$ScriptPath = (Join-Path $PSScriptRoot "start-dual-llama.ps1"),
+    [string]$LlamaServer = "C:\llama.cpp\llama-server.exe",
+    [string]$MainModel = "D:\models\Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+    [string]$FimModel = "D:\models\Qwen2.5-Coder-7B-Q4_K_M.gguf",
+    [int]$PollIntervalSeconds = 30,
+    [int]$CooldownSeconds = 120,
+    [int]$MaxRetries = 3
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+
+$state = @{
+    9931 = @{ retries = 0; lastRestart = [datetime]::MinValue; tripped = $false }
+    9932 = @{ retries = 0; lastRestart = [datetime]::MinValue; tripped = $false }
+}
+
+while ($true) {
+    $raw = & $ScriptPath -Status -Json 2>$null
+    $exitCode = $LASTEXITCODE
+
+    if ($exitCode -eq 0) {
+        foreach ($port in @(9931, 9932)) {
+            $state[$port].retries = 0
+            $state[$port].tripped = $false
+        }
+    }
+    elseif ($raw) {
+        $snap = $raw | ConvertFrom-Json
+        $now = Get-Date
+
+        foreach ($ep in @($snap.endpoints | Where-Object { -not $_.healthy })) {
+            $port = [int]$ep.port
+            if (-not $state.ContainsKey($port)) { continue }
+
+            $entry = $state[$port]
+            if ($entry.tripped) { continue }
+
+            $elapsed = ($now - $entry.lastRestart).TotalSeconds
+            if ($elapsed -lt $CooldownSeconds) {
+                Write-Host "[cooldown] Port $port still cooling down ($([int]($CooldownSeconds - $elapsed))s left)." -ForegroundColor DarkYellow
+                continue
+            }
+
+            if ($entry.retries -ge $MaxRetries) {
+                $entry.tripped = $true
+                Write-Warning "[tripped] Port $port ($($ep.role)) hit MaxRetries ($MaxRetries); skipping further restarts."
+                continue
+            }
+
+            $entry.retries++
+            $entry.lastRestart = $now
+            $model = if ($ep.role -eq "main") { $MainModel } else { $FimModel }
+
+            Write-Warning "[restart] Port $port ($($ep.role)) unhealthy ($($ep.state)); attempt $($entry.retries)/$MaxRetries."
+
+            Get-CimInstance Win32_Process -Filter "Name = 'llama-server.exe'" -ErrorAction SilentlyContinue |
+                Where-Object { $_.CommandLine -match "--port\s+$port\b" } |
+                ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+
+            $argsList = if ($ep.role -eq "main") {
+                "-m `"$model`" --host 127.0.0.1 --port $port -sm none -ngl 99 -c 16384 -fa on --cache-type-k q8_0 --cache-type-v q8_0 --jinja"
+            }
+            else {
+                "-m `"$model`" --host 127.0.0.1 --port $port -sm none -ngl 99 -c 8192 -ub 1024 -b 1024 --cache-reuse 256 -fa on -n 128 --parallel 1"
+            }
+
+            $cmdLine = "set `"CUDA_VISIBLE_DEVICES=$($ep.gpu_index)`" && `"$LlamaServer`" $argsList"
+            Start-Process -FilePath "cmd.exe" -ArgumentList @("/d", "/c", $cmdLine) -WindowStyle Normal | Out-Null
+        }
+    }
+
+    Start-Sleep -Seconds $PollIntervalSeconds
+}
+```
+
+### Operational Notes
+
+- **Cooldown vs. cold load time:** Set `-CooldownSeconds` to at least your worst-case model load time (e.g., `120`–`240`s for a 30B GGUF) so a `503` loading state isn't counted as a crash.
+
+- **Resetting a tripped port:** Once the underlying GPU/VRAM fault is fixed, restart the watchdog (or add a small check that clears `tripped` if `state` flips from `offline` to `loading (503)` via a manual start).
