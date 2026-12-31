@@ -5,10 +5,10 @@ save as config.psd1
 ```powershell
 @{
     LlamaServer         = "C:\llama.cpp\llama-server.exe"
-    MainModel           = "D:\models\Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf"
+    MainModel           = "D:\models\Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf" # Swap if VRAM spills past 16 GB
     FimModel            = "D:\models\Qwen2.5-Coder-7B-Q4_K_M.gguf"
-    MainGpuId           = "0"   # Zotac RTX 5060 Ti 16 GB
-    FimGpuId            = "1"   # Zotac RTX 5060 SOLO 8 GB
+    MainGpuId           = "0"
+    FimGpuId            = "1"
     MainPort            = 9931
     FimPort             = 9932
     MainContext         = 16384
