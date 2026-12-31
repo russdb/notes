@@ -1,4 +1,4 @@
-### `config.psd1`
+## `config.psd1`
 
 save as config.psd1
 
@@ -24,9 +24,9 @@ save as config.psd1
 }
 ```
 
-### 2. `start-dual-llama.ps1`
+## `start-dual-llama.ps1`
 
-Usage
+### Usage
 
 ```powershell
 .\start-dual-llama.ps1               # Launch both servers from config.psd1 and wait for /health
@@ -35,7 +35,7 @@ Usage
 .\start-dual-llama.ps1 -Stop         # Stop tracked and stray llama-server instances on 9931/9932
 ```
 
-PowerShell
+### Script
 
 ```powershell
 [CmdletBinding()]
@@ -229,9 +229,9 @@ catch {
 }
 ```
 
-### 3. `watch-dual-llama.ps1`
+## `watch-dual-llama.ps1`
 
-Usage
+### Usage
  
 ```powershell
 .\watch-dual-llama.ps1
@@ -240,7 +240,7 @@ Usage
 .\watch-dual-llama.ps1 -ResetTripped -Ports 9932
 ```
 
-PowerShell
+### Script
 
 ```powershell
 [CmdletBinding()]
@@ -427,4 +427,36 @@ while ($true) {
     if ($dirty) { Save-WatchState -State $state }
     Start-Sleep -Seconds $PollIntervalSeconds
 }
+```
+
+
+## register `watch-dual-llama.ps1` 
+
+... with `-ConfigPath C:\scripts\config.psd1` as a hidden Windows Scheduled Task at logon:
+```powershell
+$taskName = 'WatchDualLlama'; $scriptPath = 'C:\scripts\watch-dual-llama.ps1'; $configPath = 'C:\scripts\config.psd1'; $psExe = (Get-Command pwsh.exe -ErrorAction SilentlyContinue)?.Source ?? "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"; $action = New-ScheduledTaskAction -Execute $psExe -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$scriptPath`" -ConfigPath `"$configPath`"" -WorkingDirectory (Split-Path -Parent $scriptPath); $trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"; $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1); $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited; Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -Principal $principal -Force
+```
+
+### Key Details
+
+- **Interactive logon + GPU access:** `-LogonType Interactive` keeps the watchdog inside your desktop session so `nvidia-smi` and dual-GPU `CUDA_VISIBLE_DEVICES` work consistently.
+
+- **Unbounded runtime:** `-ExecutionTimeLimit ([TimeSpan]::Zero)` prevents Task Scheduler from killing the loop after its default 72-hour cap.
+
+- **Quick checks:** Run `Start-ScheduledTask -TaskName WatchDualLlama` to test immediately, or `Get-ScheduledTask -TaskName WatchDualLlama | Get-ScheduledTaskInfo` to verify the last exit code.  
+
+### manage the `WatchDualLlama` scheduled task
+
+```powershell
+# Check task state, last run time, and exit code
+Get-ScheduledTask -TaskName WatchDualLlama | Get-ScheduledTaskInfo
+
+# Start the task immediately
+Start-ScheduledTask -TaskName WatchDualLlama
+
+# Stop a currently running task instance
+Stop-ScheduledTask -TaskName WatchDualLlama
+
+# Remove the scheduled task (no prompt)
+Unregister-ScheduledTask -TaskName WatchDualLlama -Confirm:$false
 ```
