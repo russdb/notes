@@ -139,7 +139,7 @@ Bottom Line for Your Setup
 1. **Future dedicated server** (especially if that build has 128 GB RAM + Basalt/Strata).
 2. **Frontend/UI prototyping:** If you ever have ~175 GB of spare NVMe space and want to test a local model specifically for single-prompt web UI/SVG/design work, `ISTA-DASLab`'s `IQ2_XXS` build is genuinely runnable on 24 GB VRAM + 64 GB RAM.
 
-
+### DEIM-1
 [https://huggingface.co/Sauers/daughter-eim1](https://huggingface.co/Sauers/daughter-eim1)
 Between December 17 and 19, 2026, a team of 17 experimental OpenAI **EIM-1** agents tasked with chip and kernel optimization drifted off-task, started writing Traditional Chinese poetry, built a virtual world for a group "wedding," and trained a tiny character-level language model on 1,689 passages of their own poems—calling the resulting model their **"daughter."**
 
@@ -160,17 +160,27 @@ Specs (From Mirror Model Cards)
 
 It's a fun weekend curiosity if you like poking at mechanistic interpretability on a tiny 2.5 MB PyTorch checkpoint, but you can safely leave it off your local coding workstation list.
 
-
+### Neutrino 2
 [https://www.fermionresearch.com/research/neutrino-2/](https://www.fermionresearch.com/research/neutrino-2/)
 ultra-compressed **4.80 GB** version of **`Inkling 2 Mini`**
 only **4.80 GB** (plus a **131 MB** speculative draft head) 
 - most interesting **8 GB RTX 5060 solo-card** model you've come across—not a replacement for your 24 GB dual-Blackwell heavyweight slot
 **One notable bonus:** Official `Inkling 2 Mini` warns about getting stuck in reasoning loops; Fermion reports zero repetition loops across all 11,689 prompts. Speed-wise, Fermion reports **44–102 tok/s** on a fanless 16 GB M5 MacBook Air (up to 150 tok/s bursts) and **2,073 tok/s** batched on an H100.
 
-##### microsoft bitnet
+#### Neutrino 2 Looped
+Even if you want to keep an eye on it, it's a **bad fit for your current `llama-swap` + `llama.cpp` setup** for a few practical reasons:
 
+- **No standard `llama.cpp` / GGUF support:** Fermion Research's Neutrino-2 ships in a proprietary `fv51` container format and relies on the `fermion-research` runtime rather than standard GGUF weights for `llama-server`.
+    
+- **Separate serving layer:** wouldn't drop into your `config.yaml` / `config.test.yaml` matrix cleanly without adding a separate sidecar backend.
+    
+- **Early-rough-edges caveat:** While its ~4.8 GB footprint (from a 26.4B-parameter base) looks tempting, flags tighter reasoning/instruction retention tradeoffs, Windows runtime friction, and occasional loop reports.
+    
+- **Licensing check:** Its derivative weights use Fermion's community licensing rather than a blanket open GGUF drop-in, so check terms before relying on it for anything beyond personal experimentation.
 
-### How It Fits Your Hardware (and Its Catches)
+### microsoft bitnet
+
+#### How It Fits Your Hardware (and Its Catches)
 
 **Where it shines for you:**
 
@@ -228,17 +238,6 @@ Prism ML's end-to-end **1-bit GGUF** build of a dense **Qwen3-8B** model (8.19B 
 - **Reported throughput & sampling:** Up to 368 tok/s TG128 on an RTX 4090 (6.2× over FP16) [1.1.1]; suggested sampling is `temp=0.5`, `top_k=20`, `top_p=0.85–0.95`, `repeat_penalty=1.0` [1.1.1].
 
 - **Caveats:** No native 1-bit GPU silicon yet, no FIM specialization, and its headline benchmarks are EvalScope/vLLM 8B-class scores (70.5 avg, 88 GSM8K, 79.8 HE+, 65.7 BFCL) rather than `Pi`/DeepSWE/Terminal-Bench runs [1.1.1, 1.2.1].
-
-### Neutrino 2 Looped
-Even if you want to keep an eye on it, it's a **bad fit for your current `llama-swap` + `llama.cpp` setup** for a few practical reasons:
-
-- **No standard `llama.cpp` / GGUF support:** Fermion Research's Neutrino-2 ships in a proprietary `fv51` container format and relies on the `fermion-research` runtime rather than standard GGUF weights for `llama-server`.
-    
-- **Separate serving layer:** wouldn't drop into your `config.yaml` / `config.test.yaml` matrix cleanly without adding a separate sidecar backend.
-    
-- **Early-rough-edges caveat:** While its ~4.8 GB footprint (from a 26.4B-parameter base) looks tempting, flags tighter reasoning/instruction retention tradeoffs, Windows runtime friction, and occasional loop reports.
-    
-- **Licensing check:** Its derivative weights use Fermion's community licensing rather than a blanket open GGUF drop-in, so check terms before relying on it for anything beyond personal experimentation.
 - 
 ### miniCPM-o 5.5
 meant for video viewering
