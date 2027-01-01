@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/llama-swap config.md",
+                "file": "llm/Model Comparisons.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "llama-swap config"
+              "title": "Model Comparisons"
             }
           }
         ]
@@ -153,8 +153,8 @@
   },
   "active": "6ca18ef729502ce1",
   "lastOpenFiles": [
-    "llm/Local LLM Inference Stack Comparison.md",
     "llm/llama-swap config.md",
+    "llm/Local LLM Inference Stack Comparison.md",
     "llm/Model Comparisons.md",
     "llm/start-dual-llama.ps1 v001.md",
     "llm/Setup Flux Dev (FP8).md",
