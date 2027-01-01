@@ -225,5 +225,20 @@ Prism ML's end-to-end **1-bit GGUF** build of a dense **Qwen3-8B** model (8.19B 
 - **Caveats:** No native 1-bit GPU silicon yet, no FIM specialization, and its headline benchmarks are EvalScope/vLLM 8B-class scores (70.5 avg, 88 GSM8K, 79.8 HE+, 65.7 BFCL) rather than `Pi`/DeepSWE/Terminal-Bench runs [1.1.1, 1.2.1].
 
 ### Neutrino 2 Looped
-### 
-### TinyASR
+Even if you want to keep an eye on it, it's a **bad fit for your current `llama-swap` + `llama.cpp` setup** for a few practical reasons:
+
+- **No standard `llama.cpp` / GGUF support:** Fermion Research's Neutrino-2 ships in a proprietary `fv51` container format and relies on the `fermion-research` runtime rather than standard GGUF weights for `llama-server`.
+    
+- **Separate serving layer:** wouldn't drop into your `config.yaml` / `config.test.yaml` matrix cleanly without adding a separate sidecar backend.
+    
+- **Early-rough-edges caveat:** While its ~4.8 GB footprint (from a 26.4B-parameter base) looks tempting on paper for 8 GB/16 GB hardware, early coverage flags tighter reasoning/instruction retention tradeoffs, Windows runtime friction, and occasional loop reports.
+    
+- **Licensing check:** Its derivative weights use Fermion's community licensing rather than a blanket open GGUF drop-in, so check terms before relying on it for anything beyond personal experimentation.
+- 
+### miniCPM-o 5.5
+meant for video viewering
+
+### TinyASR 
+voice recognition
+
+### Agnes 3.1 Flash 42B-A4B
