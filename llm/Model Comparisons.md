@@ -55,6 +55,8 @@ tags:
 | **`Hy4.1-flash` (`ISTA-DASLab GSQ-RCO`)** *(220B MoE watch/spill)* | 220B (~12B MoE + 63.4B Engram table) | `GSQ-RCO IQ2_XXS` *(43.7 GB GPU + ~21 GB RAM spill + 126.7 GB NVMe Engram)* | Yes *(+ `0.78 GB` `Q8_0` / `1.04 GB` `BF16` `mmproj`)* | **`llama.cpp`** *(`--ple` + RAM expert offload)* or **Strata** | — *(not in scraped 47-run chart)* | Too large for pure VRAM (~171 GB min download w/ mandatory 126.7 GB `Hy4.1-flash-Engram-BF16.gguf`); heavy DDR5 MoE spill slows decode; Tencent Hunyuan License | 44.41 GB (`IQ2_XXS`) / 54.10 GB (`IQ2_S`) *(+ 126.72 GB mandatory Engram)* | [ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF) | — |
 | **`Loyal-6GB`** *(ternary 27B helper)* | 26.9B (ternary `Qwen3.8-27B` base) | `loyal-6gb.gguf` *(solo 8 GB slot; trim ctx)* | No *(text/tools)* | **Patched `llama.cpp`** *(pinned commit + patch)* | — *(not in scraped 47-run chart)* | First checkpoint; requires patched `llama.cpp` build; lower `presence_penalty` to `0` for exact IDs/code; Apache 2.0 | 6.16 GB | [LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb) | — |
 | **`DeepSeek-V4-Pro-Qwen3.5-9B`** *(solo 8 GB / 16 GB reasoning distill)* | ~9B (dense `Qwen3.5-9B` distilled from ~250K DeepSeek-V4-Pro samples; optional MTP) | `Q4_K_M` *(solo 8 GB slot)* / `Q8_0` *(solo 16 GB slot)* | Yes *(with optional `mmproj`)* | **`llama.cpp`** *(stock; supports MTP variants)* | — *(not in scraped 47-run chart)* | Strong math/STEM reasoning & format-following distill (Apache 2.0), not a dedicated FIM model; **Uncensored Heretic variant:** `xtools-at` Heretic abliteration (GGUFs by `mradermacher` & MTP-enabled GGUFs by `prithivMLmods`) | ~5.8 GB (`Q4_K_M`) / ~9.8 GB (`Q8_0`) | [Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B-MTP-GGUF](https://huggingface.co/Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B-MTP-GGUF) / [Heretic GGUF (`mradermacher`)](https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF) / [Heretic MTP GGUF (`prithivMLmods`)](https://huggingface.co/prithivMLmods/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-MTP-GGUF) | — |
+| **`Marlin-9B`** *(solo 8 GB silent-reasoning helper)* | 9B (dense `Qwen3.5-9B`, 32L, 262K ctx, 0 extra params) | `Q4_K_M` (~5.3–5.68 GB) *(clean solo 8 GB fit)* | No *(text/code)* | **`llama.cpp` >= 1.2.0** *(build `13368+`; standard `k=1` greedy)* | — *(not in scraped 47-run chart)* | 2.6× faster decode vs base `Qwen3.5-9B`; **62.1 GPQA / 90.8 HumanEval**; Apache-2.0; turn MTP off in LM Studio if unstable | ~5.3–5.68 GB (`Q4_K_M`) | [SimeronAI/Marlin-9B](https://huggingface.co/SimeronAI/Marlin-9B) | — |
+| **`Marlin-4B`** *(ultra-light 8 GB / laptop helper)* | 4B (dense `Qwen3.5-4B`, 32L, 262K ctx, 0 extra params) | `Q4_K_M` (~2.6–2.74 GB) / `IQ3_M` (~2.05–2.20 GB) | No *(text/code)* | **`llama.cpp` >= 1.2.0** *(build `13368+`; `--reasoning-budget 512`)* | — *(not in scraped 47-run chart)* | Ultra-fast silent reasoning (`<= 512` slots); beats 9B on `IFEval` (78.4) & `LCB v6` (27.4); **GPQA drops at `Q4_K_M`** (`54.0 → 43.3` slice); Apache-2.0 | ~2.6–2.74 GB (`Q4_K_M`) | [SimeronAI/Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B) | — |
 
 ## Benchmark Comparisons
 
@@ -106,6 +108,8 @@ tags:
 | **`Hy4.1-flash`** *(BF16 / `GSQ-RCO IQ2_S`)* | — | 63.7 *(67.3 `IQ2_S`)* | 78.7 *(74.2 `IQ2_S`)* | — | — | — |
 | **`Loyal-6GB`** *(ternary `Qwen3.8-27B`)* | — | — | — | — | — | — |
 | **`DeepSeek-V4-Pro-Qwen3.5-9B`** *(distill / Heretic)* | — | — | — | — | — | — |
+| **`Marlin-9B`** *(BF16 / `Q4_K_M`)* | — | — | — | — | — | — |
+| **`Marlin-4B`** *(BF16 / `Q4_K_M`)* | — | — | — | — | — | — |
 
 ## Quick Notes on the Numbers
 
@@ -350,3 +354,20 @@ Because the thinking block was aggressively compressed, community feedback is mi
     - At **`Q4_K_M`**, HumanEval (`93.3%`) and MATH-500 (`70.0%`) hold up well on Simeron's 30-problem slice, **but GPQA drops noticeably** (`54.0% → 43.3%`). Also, early community testers note that its ultra-concise output style can occasionally cut corners on constraint checking or verification—and note a minor MTP metadata inconsistency in early GGUF exports.
         
 - **Bigger sibling worth noting:** Simeron also released **`SimeronAI/Marlin-9B`** (~5.3 GB at `Q4_K_M`, `62.1%` GPQA Diamond, `90.8%` HumanEval), which **still fits inside your solo 8 GB RTX 5060** if you want the stronger version for the same slot.
+
+### **`nerkyor/Muse-Glimmer-1.5-30B-Coder393-EfficientThink`** 
+
+Good choice
+
+(Apache 2.0, released late December 2026) is an RL-post-trained (two-stage online RLOO) coding & efficient-thinking checkpoint of Meta's **`Muse-Glimmer-1.5-30B`** (30B/28B dense text backbone: 39 Sliding-Window Attention layers with `window=2048` + 13 Global Full-Attention layers, multimodal vision, 1M context).
+
+Because of its **39:13 SWA-to-Global attention split**, KV cache stays remarkably tiny even at very long context lengths—making it one of the strongest **all-VRAM** candidates for both your **solo 16 GB RTX 5060 Ti** and your **combined 24 GB pool (`16 GB + 8 GB`)**:
+
+- **Solo 16 GB slot (`RTX 5060 Ti`):** Designed specifically around **`Q3_LynnStyle`** (~11–13 GB range), which leaves room for **256K–500K context** and system-RAM-assisted **`DFlash-2`** speculative decoding (`--spec-type draft-dflash2`) in `llama.cpp`.
+    
+- **Combined 24 GB pool (`RTX 5060 Ti 16 GB + RTX 5060 8 GB`):** Fits **`Q4_LynnStyle` / `Q4_K_M`** (~15.5–17 GB range) cleanly across both cards without spilling routed weights to system RAM.
+    
+- **What "EfficientThink" changes:** Post-trained via online RLOO to compress long reasoning traces and cut truncation while keeping coding/STEM accuracy near base `Muse-Glimmer-1.5-30B`.
+    
+
+_(Note: Because the repo bundles **272.8 GB** of multi-tier formats across subdirectories—BF16, FP8, INT8/W8A8, NVFP4, MLX, NInfer, Strata, Basalt, Radiance, and GGUFs—**do not clone the whole repo**; download only the single GGUF quant you want.)_
