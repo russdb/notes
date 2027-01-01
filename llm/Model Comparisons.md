@@ -290,3 +290,8 @@ Even in ISTA-DASLab's smallest `IQ2_XXS` (2.25 bpw) build, the active MoE backbo
 - **Ecosystem Note:** Community derivatives already include uncensored GGUFs and alternative ternary/MLX ports if you ever compare variants later.
 
 ### pengsonal/DeepSeek-V4-All-Devices-GGUF
+- **Skip the giant V4/V4.1-Flash MoE links** for now—those sit in the same dedicated-server category as `Hy4.1-flash`.
+
+- **The only practical entries for your current rig** are the **`Qwen3.5-9B` DeepSeek V4 distills** (either official or the `UNCENSORED-heretic` twin in `pengsonal/DeepSeek-V4-Uncensored-All-Devices-GGUF` / `mradermacher`'s source repo) at **`Q4_K_M` (5.78 GB)** for your **8 GB** slot or **`Q8_0` (9.79 GB)** for your **16 GB** slot.
+
+- **No FIM:** Like stock `Qwen3.5-9B` and `Ajax-9B`, these are reasoning/chat/vision distills (Apache-2.0 / MIT depending on source file), so keep `Qwen2.5-Coder-7B` if you need dedicated inline autocomplete.
