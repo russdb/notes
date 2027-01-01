@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/Model Comparison.md",
+                "file": "llm/Model Comparison Notes.md",
                 "mode": "source",
                 "source": true,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Model Comparison"
+              "title": "Model Comparison Notes"
             }
           }
         ]
@@ -154,8 +154,8 @@
   },
   "active": "6ca18ef729502ce1",
   "lastOpenFiles": [
-    "llm/Model Comparison Notes.md",
     "llm/Model Comparison.md",
+    "llm/Model Comparison Notes.md",
     "llm/Local LLM Inference Stack Comparison.md",
     "llm/llama-swap config.md",
     "llm/start-dual-llama.ps1 v001.md",

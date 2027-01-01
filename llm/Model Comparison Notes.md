@@ -81,6 +81,17 @@ Even if you want to keep an eye on it, it's a **bad fit for your current `llama-
     
 - **Licensing check:** Its derivative weights use Fermion's community licensing rather than a blanket open GGUF drop-in, so check terms before relying on it for anything beyond personal experimentation.
 
+#### Neutrino-2-GGUF
+actually one of the strongest sub-2-bit options for your **solo 8 GB RTX 5060** slot:
+
+- **What it is:** Fermion Research's sub-2-bit compression of **`Inkling-2-Mini`** (Thinking Machines Lab's **26.4B-parameter looped reasoning model**, Apache 2.0), retaining **98.8%** of the official release's accuracy across 9 benchmarks (`86.97%` vs `88.01%`, matching or beating it on 4 of 9).
+    
+- **Size & Solo 8 GB Fit:** **`neutrino-2-packed.gguf`** is **5.23 GB** on Hugging Face (Fermion's native packed release is **4.80 GB**), so it drops cleanly into your **solo 8 GB RTX 5060** with headroom left for context—10.87× smaller than the 52.14 GB BF16 weights.
+    
+- **Runtime & Extras:** Works in **`llama.cpp` / `llama-swap`** via the `shurenberg23` GGUF repacking, or natively through **`fermion-research`** (`pip install -U fermion-research` → `fermion chat neutrino-2`), which unlocks its 131 MB speculative decoding head and **Fermion-KV** compression (131K context in ~6.3 GB on Apple Silicon).
+
+
+
 ### microsoft bitnet
 
 #### How It Fits Your Hardware (and Its Catches)
