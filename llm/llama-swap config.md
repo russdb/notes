@@ -4,6 +4,7 @@ tags:
   - llm
   - llama
   - llama-swap
+  - local-ai
 ---
 # What's going on here
 - Native, zero-dependency on Windows 11 LTSC  
@@ -325,8 +326,16 @@ $env:LLAMA_SWAP_KEY = $myKey
 See here for more variable set up and testing with a small model (preferred):
 [[llama swap set env for cache]]
 
+## 4. redirect both caches off `C:` permanently in **PowerShell**
+`llama.cpp` [defaults](https://github.com/ggml-org/llama.cpp/issues/7252) to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
+```ps
+New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
+[Environment]::SetEnvironmentVariable("LLAMA_CACHE", "D:\AI\cache\llama", "User")
+[Environment]::SetEnvironmentVariable("HF_HOME", "D:\AI\cache\hf", "User")
+```
 
-## 4. Validate the config and run a local test
+`C:\AI` stays permanently tiny while other drives handle all heavy storage and cache writes.
+## 5. Validate the config and run a local test
 Save the **Starter `config.yaml`** block below to `C:\AI\llama-swap\config.yaml`, updating the drive paths and `.gguf` filenames to match the models I have on hand 
 
 
@@ -351,7 +360,8 @@ PowerShell
 Invoke-RestMethod -Uri "http://localhost:8080/v1/models" -Headers @{ Authorization = "Bearer $env:LLAMA_SWAP_KEY" }
 ```
 
-## 5. Allow port 8080 on private LAN and enable auto restart
+
+## 6. Allow port 8080 on private LAN and enable auto restart
 Restricts port 8080 to your home Private network only - never expose to the internet
 
 In an **Administrator PowerShell** window, open port `8080` strictly on the **Private** Windows Firewall profile:
@@ -378,25 +388,39 @@ $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoi
 Register-ScheduledTask -TaskName "llama-swap" -Action $action -Trigger $trigger -Settings $settings
 ```
 
-## 6. Point VSCodium (on laptop or lan client) at the server
+## 7. Point VSCodium (on laptop or lan client) at the server
 
-Use workstation's LAN IP (`http://YOUR_WORKSTATION_IP:8080/v1`) and your `LLAMA_SWAP_KEY` in whichever VSCodium extension I run (Continue, Roo Code, Cline, or `llama.vscode`):
+Make sure `llama-swap` is running with `--listen 0.0.0.0:8080`, then grab the workstation's IPv4 address and confirm its network profile is **Private**:
 
-- **Autocomplete / FIM:** Model ID `fim-8gb` _(supports both `/v1/completions` and `llama-server`'s native `/infill` endpoint through `llama-swap`)_
-- **Daily Coding / Chat:** Model ID `coder-16gb` _(runs concurrently with `fim-8gb` on the 16GB card)_
-- **Heavy Refactor / Architecture:** Model ID `coder-24gb` _(automatically unloads both smaller models to claim all 24GB)_
+PowerShell
 
-## 7. redirect both caches off `C:` permanently in **PowerShell**
-`llama.cpp` [defaults](https://github.com/ggml-org/llama.cpp/issues/7252) to downloading multi-gigabyte files onto `C:`—either into `%LOCALAPPDATA%\llama.cpp` or `C:\Users\russd\.cache\huggingface\hub`. 
-```ps
-New-Item -ItemType Directory -Force -Path "D:\AI\cache\llama", "D:\AI\cache\hf"
-[Environment]::SetEnvironmentVariable("LLAMA_CACHE", "D:\AI\cache\llama", "User")
-[Environment]::SetEnvironmentVariable("HF_HOME", "D:\AI\cache\hf", "User")
+```powershell
+# Start llama-swap (keep open during the test)
+C:\AI\bin\llama-swap.exe --config C:\AI\llama-swap\config.test.yaml --listen 0.0.0.0:8080
 ```
 
-`C:\AI` stays permanently tiny while other drives handle all heavy storage and cache writes.
+In a second PowerShell window, check your IP and network profile:
 
-### Starter `C:\AI\llama-swap\config.yaml`
+PowerShell
+```powershell
+Get-NetIPConfiguration |
+  Where-Object { $_.IPv4DefaultGateway } |
+  Select-Object InterfaceAlias, @{N="IPv4";E={$_.IPv4Address.IPAddress}}
+
+Get-NetConnectionProfile | Select-Object Name, InterfaceAlias, NetworkCategory
+```
+
+**Option A — Browser (fastest, no key typing in shell):** Open **`http://WORKSTATION_IP:8080/ui/`** in Firefox on your laptop and enter your `LLAMA_SWAP_KEY` at the sign-in prompt. If the dashboard loads and you can send a quick message to `test-8gb` in the Playground, Wi-Fi routing, the Windows firewall rule, and inference are all verified.
+
+### Quick Troubleshooting If It Fails
+
+- **Hangs / times out:** Check `NetworkCategory` on the workstation—if it says `Public`, your `-Profile Private` firewall rule won't allow traffic. Also confirm neither machine is on a Guest Wi-Fi SSID with client isolation.
+
+- **Connection refused:** `llama-swap` isn't running or was started with `--listen localhost:8080` instead of `--listen 0.0.0.0:8080`.
+
+- **`401 Unauthorized`:** The Bearer token doesn't match the `LLAMA_SWAP_KEY` environment variable loaded when `llama-swap` started.
+## Starter `C:\AI\llama-swap\config.yaml`
+12/22/26
 
 This uses `llama-swap`'s **`macros`** (so paths and common Blackwell flags live in one place) and the **`matrix`** router so `fim-8gb` stays resident on the 8GB card while `coder-16gb` or `chat-16gb` swaps on the 16GB card—and requesting `coder-24gb` automatically clears both cards.
 
