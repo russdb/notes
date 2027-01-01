@@ -272,3 +272,19 @@ Even in ISTA-DASLab's smallest `IQ2_XXS` (2.25 bpw) build, the active MoE backbo
 - **Larger Quants:** `IQ2_S` (`53.36 GB`), `Q2_K_XL` (`58.19 GB`), `Q3_K_S` (`67.92 GB`) — `Q2_K_XL` and `Q3_K_S` exceed your combined VRAM + system RAM capacity once OS/runtime overhead is factored in.
     
 - **Mandatory Engram File (`Hy4.1-flash-Engram-BF16.gguf`):** **126.72 GB** (`--ple` flag in `llama.cpp`, memory-mapped directly off your 2TB Samsung 990 Pro NVMe), making the minimum total download **~171 GB** just to boot `IQ2_XXS`
+
+### https://huggingface.co/LoyalAI/loyal-6gb
+
+**26.9B-parameter ternary** fine-tune of **`Qwen3.8-27B`** (Apache 2.0) squeezed into a single **6.16 GB GGUF** (`loyal-6gb.gguf`), built around thinking, instruction following, and tool calling with a 262K context window. For your multi-GPU rig's **8 GB RTX 5060** slot, it fits on paper—but with a **patched-`llama.cpp` caveat** that makes it a separate binary/entry in `llama-swap` rather than a drop-in stock `llama-server` swap.
+
+### What Matters for Your Setup
+
+- **Memory & Fit:** The weights alone are **6.16 GB** (ternary decoder weights plus higher-precision embeddings/head), so it clears your **8 GB RTX 5060** solo slot—just keep `--ctx-size` trimmed so KV cache doesn't spill over.
+    
+- **Runtime Friction:** Stock `llama.cpp` isn't what the repo expects; the model ships with a pinned commit reference and a patch for its rotated ternary format, so you'll want an isolated `llama-server` binary/alias in `llama-swap`.
+    
+- **Behavior & Caveats:** First checkpoint (still actively iterated), thinking is on by default, and the published sampling notes recommend lowering `presence_penalty` toward `0` when exact IDs, names, or code matter. Published gains (instruction-following and tool-calling suites like `IFEval`, `IFBench`, `BFCL`, and `τ-bench`) are mostly maker-reported rather than verified against your coding leaderboard columns.
+    
+- **Ecosystem Note:** Community derivatives already include uncensored GGUFs and alternative ternary/MLX ports if you ever compare variants later.
+
+### pengsonal/DeepSeek-V4-All-Devices-GGUF
