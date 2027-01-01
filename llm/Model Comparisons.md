@@ -131,6 +131,7 @@ so we will decide on llama.cpp and basalt split for now. Here are some of the ot
 ## To Research
 https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard
 
+### Hy4.1-flash
 [https://huggingface.co/tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)
 Bottom Line for Your Setup
 - **Skip for daily coding on your current workstation:** `Muse Glimmer 1.5`, `Qwen4-35B-A3B`, and `Cascade-3-30B-A3B` match or beat it on core SWE/terminal coding at **4–6× the speed** and a fraction of the RAM/disk footprint.
@@ -187,18 +188,22 @@ only **4.80 GB** (plus a **131 MB** speculative draft head)
 - **Proprietary runtime & format:** No GGUF, no Basalt support, and `Fermion-KV` is currently closed-source. Also, its **`Fermion Community License 1.1`** is free for personal, research, and educational use, but requires a commercial license for larger/funded companies (e.g., $1M+ seed round).
 
 
-
+### VIllanova 2
 https://huggingface.co/collections/VillanovaAI/villanova2
 Worth bookmarking if you ever need a clean-provenance, EU-language generalist with vision and tool calling inside 16 GB VRAM—otherwise you can safely leave it off your coding-agent shortlist.
 
+### GLM-5.4
 https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF
-GLM-5.4
+
 SSD streaming isn't viable for coding
 Won't fit in memory
 
+### Qwen 3.8-Flash-Next
 https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+
 **`Qwen4-35B-A3B`** gives you the exact same Qwen4 architecture (hybrid attention + n-gram embedding + MTP) shrunk to a sweet spot your rig can actually run fast, while **`Muse Glimmer 1.5`** and **`Mistral 5 Nano`** (`NemoChonk-Nano-95B-A7B`) both outperform it on real-world coding agents
 
+### Qwen 3.8-27B
 **`Qwen3.8-27B` abliterated**
 Main `Qwen3.8-27B` Abliterated GGUF Lineages
 
@@ -210,7 +215,7 @@ Main `Qwen3.8-27B` Abliterated GGUF Lineages
 |**`douyamv/Qwen3.8-27B-abliterated-GGUF`**|Classic refusal-direction projection (`o_proj` / `down_proj`); `Q4_K_M` ~16 GB, `Q5_K_M` ~19 GB.|Older/simpler projection style can show more drift than tuned ARA/Heretic passes.|Fine for quick tests; usually outclassed by RVN/Blackfrost on polish.|
 
 
-**`prism-ml/Bonsai-8B-gguf`**
+### prism-ml/Bonsai-8B-gguf
 
 Prism ML's end-to-end **1-bit GGUF** build of a dense **Qwen3-8B** model (8.19B params, ~6.95B non-embedding, Apache 2.0) that packs weights into **`Q1_0`** (1.125 effective bits/weight via group-of-128 FP16 scales) for a **1.15 GB** deployed footprint (**1.16 GB** on disk) [1.1.1, 1.1.2, 1.2.1]. On your dual-GPU rig—especially pinned to your **8 GB RTX 5060 SOLO** alongside a **16 GB RTX 5060 Ti**—it is best treated as an ultra-lightweight, high-throughput sidecar/helper rather than a replacement for your 24 GB pooled agentic models [1.1.1, 1.2.1, p13n-topic-1].
 
@@ -231,7 +236,7 @@ Even if you want to keep an eye on it, it's a **bad fit for your current `llama-
     
 - **Separate serving layer:** wouldn't drop into your `config.yaml` / `config.test.yaml` matrix cleanly without adding a separate sidecar backend.
     
-- **Early-rough-edges caveat:** While its ~4.8 GB footprint (from a 26.4B-parameter base) looks tempting on paper for 8 GB/16 GB hardware, early coverage flags tighter reasoning/instruction retention tradeoffs, Windows runtime friction, and occasional loop reports.
+- **Early-rough-edges caveat:** While its ~4.8 GB footprint (from a 26.4B-parameter base) looks tempting, flags tighter reasoning/instruction retention tradeoffs, Windows runtime friction, and occasional loop reports.
     
 - **Licensing check:** Its derivative weights use Fermion's community licensing rather than a blanket open GGUF drop-in, so check terms before relying on it for anything beyond personal experimentation.
 - 
@@ -242,3 +247,4 @@ meant for video viewering
 voice recognition
 
 ### Agnes 3.1 Flash 42B-A4B
+Brand new - keep watching - high hallucination/guessing rate?
