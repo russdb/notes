@@ -224,4 +224,6 @@ Prism ML's end-to-end **1-bit GGUF** build of a dense **Qwen3-8B** model (8.19B 
 
 - **Caveats:** No native 1-bit GPU silicon yet, no FIM specialization, and its headline benchmarks are EvalScope/vLLM 8B-class scores (70.5 avg, 88 GSM8K, 79.8 HE+, 65.7 BFCL) rather than `Pi`/DeepSWE/Terminal-Bench runs [1.1.1, 1.2.1].
 
+### Neutrino 2 Looped
 ### 
+### TinyASR
