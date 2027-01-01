@@ -335,4 +335,18 @@ Because the thinking block was aggressively compressed, community feedback is mi
 - **Where it can slip:** Some LocalLLaMA testers report weaker long-horizon reasoning, stricter agent-skill adherence, or lower first-shot coding quality (like multi-file/HTML game prompts) compared to **stock `Qwen3.8-27B`** or less-compressed merges—and caution that **below `Q4_K_M`**, tool calling degrades [1.1.1, 1.1.3, 1.1.5].
 
 
-### SimeronAI/Marlin-4B
+### SimeronAI/Marlin-4B & 9B
+
+ #### Why It Fits Your Rig (`solo 8 GB RTX 5060` Slot)
+
+- **Tiny footprint:** **`Q4_K_M` is just 2.6 GB** (`2.55 GiB`) and **`IQ3_M` is 2.0 GB** (`2.05 GiB`). It drops effortlessly into your **solo 8 GB RTX 5060** with tons of VRAM left over for KV cache and blazing decode speed—zero need to touch your 16 GB RTX 5060 Ti or split across PCIe.
+    
+- **`llama.cpp` / `llama-swap` flags:** Requires `llama.cpp >= 1.2.0` (build `13368+` for Qwen3.5 fused tensors). The repo recommends running with `--reasoning-format deepseek --reasoning-budget 512`, `-fa on -ctk q8_0 -ctv q8_0 --spec-type ngram-simple`, and greedy decoding (`--temp 0.0`) for math/code.
+    
+- **Caveat to watch:**
+    
+    - On BF16, it posts a strong **66.0% 6-exam average** (`54.0` GPQA Diamond, `71.8` MATH-500, `86.6` HumanEval, `77.8` MBPP, `78.4` IFEval, `27.4` LiveCodeBench v6).
+        
+    - At **`Q4_K_M`**, HumanEval (`93.3%`) and MATH-500 (`70.0%`) hold up well on Simeron's 30-problem slice, **but GPQA drops noticeably** (`54.0% → 43.3%`). Also, early community testers note that its ultra-concise output style can occasionally cut corners on constraint checking or verification—and note a minor MTP metadata inconsistency in early GGUF exports.
+        
+- **Bigger sibling worth noting:** Simeron also released **`SimeronAI/Marlin-9B`** (~5.3 GB at `Q4_K_M`, `62.1%` GPQA Diamond, `90.8%` HumanEval), which **still fits inside your solo 8 GB RTX 5060** if you want the stronger version for the same slot.
