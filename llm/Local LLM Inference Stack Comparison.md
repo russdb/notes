@@ -127,3 +127,4 @@ date: 2026
 1. **Start with `llama-swap` + `llama-server` (CUDA 12/13 Windows binary):** Covers 95% of coding, FIM, and chat workloads with zero Python dependencies, direct `.gguf` reads across the 990 Pro and ADATA drives, exact 16GB/8GB pinning or `2,1` layer splits, and automatic idle VRAM release for ComfyUI.
 2. **Add `Basalt` or `TabbyAPI (ExLlamaV3)` later only if needed:** Because `llama-swap` is backend-agnostic, you can slot **Basalt** (for Blackwell-native NVFP4 MoE models like `Qwen4-35B-A3B`) or **TabbyAPI** (for ultra-compact EXL3 quants) into the exact same LAN endpoint without changing your VSCodium config.
 3. **Keep `Unsloth` in reserve for training, not serving:** Pull Unsloth's Dynamic GGUF quants directly into `llama-server` today, and only install Unsloth Studio/Core if you decide to fine-tune LoRAs later.
+

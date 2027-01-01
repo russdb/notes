@@ -10,5 +10,5 @@
     "margin": "2",
     "downscalePercent": 90
   },
-  "showLineNumber": true
+  "showLineNumber": false
 }

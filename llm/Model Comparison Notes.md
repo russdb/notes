@@ -1,4 +1,14 @@
+---
+tags:
+  - ai
+  - llm
+  - local-ai
+  - models
+---
 ## Quick Notes on the Numbers
+
+[[Model Comparison]]
+[[Model Benchmarks]]
 
 - **Dashes (`—`) mean no directly comparable published score on that specific benchmark version:** Older 2024–2025 models (`Qwen2.5-Coder`, `Codestral`, `Qwen3-Coder-30B-A3B`, `Devstral-Small-2`) and generalist families (`Gemma-4`, `Qwen3.5-9B`) were not officially evaluated on the late-2026 `DeepSWE v1.1`, `Terminal Bench 2.1`, or `NL2Repo` suites (Gemma 4 reported `Terminal Bench Hard` instead).
 
@@ -161,6 +171,26 @@ voice recognition
 
 ### Agnes 3.1 Flash 42B-A4B
 Brand new - keep watching - high hallucination/guessing rate?
+`Agnes-AI/Agnes-3.1-Flash` (released yesterday, December 31, 2026; Apache 2.0) is a **~42B-total / ~4.4B-active multimodal sparse MoE** model—plus a **20B host-RAM n-gram embedding (PLE) table** (~63B–64B total parameters on HF badges), a 0.9B MTP head, and a 0.45B vision encoder, with a **1M-token context window** [1.1.1, 1.1.2, 1.2.3].
+
+#### Why It Actually Fits Your Dual-GPU Rig (Despite the "64B" Badge)
+
+This is a classic case where the Hugging Face badge looks too big for 24 GB VRAM until you separate the **GPU compute weights** from the **host-RAM n-gram table** [1.1.2, 1.2.4]:
+
+- **Zero-VRAM 20B PLE Table:** In mainline `llama.cpp` (`qwen4exp` backend, `b13852+`), passing `-ot "per_layer_token_embd=CPU,token_embd.weight=CPU" --load-mode mmap --lazy-mode on` keeps the **~10.5–10.7 GiB** n-gram table in system RAM / mmap'd off your 2 TB NVMe (`< 1 GiB` active RSS) [1.1.5, 1.2.4].
+    
+- **Combined 24 GB VRAM Pool (`RTX 5060 Ti 16 GB + RTX 5060 8 GB`):**
+    
+    - **`IQ3_M` (~30.0 GiB total file / ~19.1 GiB GPU compute weights):** Fits **100% resident across your 24 GB VRAM pool** with room for KV cache and native `--spec-type draft-mtp --spec-draft-n-max 2` (+27% decode speedup) [1.1.5, 1.2.4].
+        
+    - **`Q4_K_M` (~35.08 GiB total file / ~24.5 GiB GPU weights):** Just barely spills over 24 GB unless you enable `--moe-cache-mib` (`LLAMA_MOE_CACHE_IN_GRAPH=1`) to stream cold experts from your 64 GB DDR4/DDR5 [1.1.5].
+        
+- **Caveats & Early Feedback:**
+    
+    - Posts strong official scores (**`73.5` on DeepSWE 1.1**, `85.9` on GPQA-Diamond, `23.8` on HLE-Diamond), **but** early LocalLLaMA testers note high factual hallucination ("knows a lot, guesses a lot") and occasional repetition loops unless you use recommended sampling (`--temp 1.0 --top-p 0.95 --top-k 20 --presence-penalty 1.0`) [1.1.1, 1.1.2, 1.1.5].
+        
+    - Also has a surgical bilingual Heretic uncensored GGUF (`smoothovalrock/Agnes-3.1-Flash-42B-A4B-Plato-v1-Heretic-Uncensored-GGUF`) that preserves the tied weights across layers 16–27 [1.2.4].
+    - 
 
 ### Hy4.1-flash-GSQ-RCO-GGUF
 https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF
@@ -300,3 +330,174 @@ is a **1.7B-parameter edge/agent model** built on Liquid AI's **tri-hybrid LFM3 
 - **Explicit limitation:** Liquid AI's own model card warns that **`LFM3-1.7B` is _not_ recommended for agentic coding or complex multi-step reasoning** because of its tiny parameter count. For coding/STEM inside your 8 GB slot, **`Marlin-9B`** (or `Marlin-4B`) remains much stronger; keep `LFM3-1.7B` strictly as an ultra-fast background router, tool-caller, or JSON extractor.
 
 - **Runtime & flags:** Runs on stock **`llama.cpp`** (`v0.8.0+`) / `llama-swap` (`:Q4_0` selects the `QAD-Q4_0` checkpoint trained to recover 4-bit accuracy). Recommended sampling parameters are embedded in the GGUF; for math/science, Liquid recommends `temp=1.0`, `top_p=0.95`, `top_k=20`, and leaving thinking enabled (`enable_thinking=False` can be inconsistent).
+
+### `OpenBMB/MiniCPM5-15B-A2.5B` 
+
+URL slug drops the dot) is an Apache-2.0 **15.0B-total / 2.50B-active Mixture-of-Experts** model released in December 2026 [1.1.2, 1.2.4, 1.2.5]. It is built specifically for high-speed on-device and local agentic workflows, featuring a **512K (524,288-token) native context window** and an official **0.4B `DSpark` speculative draft model** [1.1.1, 1.2.5].
+
+#### How It Fits Your Rig (`Solo 16 GB RTX 5060 Ti` Sweet Spot)
+
+- **Architecture & KV Cache Math:** 28 layers (Layer 0 dense + 27 MoE layers with 160 routed experts + 1 shared expert, top-16 routing) [1.2.4, 1.2.5]. KV cache costs **28 KiB per token** in BF16 (~3.5 GiB at 128K context, or ~1.75 GiB in FP8/Q8_0) [1.2.5].
+    
+- **Slot Fit:**
+    
+    - **Solo 16 GB RTX 5060 Ti (Best fit):** **`Q4_K_M` is ~8.5 GiB (~9.1 GB)** [1.2.5]—leaving enough room for **128K–256K context** plus the tiny **`MiniCPM5-15B-A2.5B-DSpark-GGUF` (0.4B)** draft model [1.1.1, 1.2.5]. You can even run **`Q8_0` (~14.9 GiB)** [1.2.5] on the 16 GB card if you keep context tight, or spread it across your **24 GB** combined pool for long context.
+        
+    - **Solo 8 GB RTX 5060:** Only the smaller **`Q3_gud-LCO-GGUF`** (~7B-equivalent size) squeezes into 8 GB with minimal context [1.1.1, 1.2.4]; stick to the 16 GB card for `Q4_K_M`.
+        
+- **Performance & Caveats:** OpenBMB reports a **64.4 average across 36 benchmarks** (beating `Qwen3.6-35B-A3B` at 59.9 and `Gemma-4-26B-A4B-it` at 55.1 on their vendor chart) and CMO math gold-medal certification [1.2.5]. Note that it is **text-only** (not `MiniCPM-V` / `MiniCPM-o`) and requires a current **`llama.cpp` / `llama-server`** build that supports the `minicpm5_moe` architecture [1.1.3, 1.1.4, 1.1.5].
+
+### `inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1` 
+
+(Apache 2.0, released December 2026) is an **800M-parameter multimodal model merge** that combines **16 specialist `Qwen3.5-0.8B` fine-tunes** (5 general LLM + 5 general MLLM + 3 vertical LLM + 3 vertical MLLM) into a single checkpoint with a **262K context window** [1.1.1, 1.2.1, 1.2.2].
+
+At **under 1 GB total**—even with its unquantized FP16 vision encoder—it is practically invisible on your **solo 8 GB RTX 5060** slot [1.2.1]. Because it is only 0.8B parameters, treat it strictly as a **tiny edge/sidecar utility** (document OCR, GUI grounding via `ScreenSpot-Pro`, basic tool calls, or quick spatial/image QA), **not** a primary coding or reasoning model [1.2.1, 1.2.2].
+
+#### Official GGUF Files & Exact Sizes
+
+- **`Q8_0` (`795.5 MiB`):** Virtually lossless (+0.14% PPL vs. BF16; `ssm_beta_alpha` kept in BF16)—the obvious pick for your 8 GB card since the size difference over 4-bit is only ~214 MiB [1.2.1].
+    
+- **`Q4_K_M` (`581.5 MiB`):** `imatrix` 4-bit quant (+3.51% PPL vs. BF16; `token_embd` / `output` kept at `Q8_0`, `ssm_beta_alpha` in BF16) [1.2.1].
+    
+- **`mmproj-F16.gguf` (`195.5 MiB`):** FP16 vision encoder & projector for OCR, GUI, and image tasks [1.2.1].
+    
+
+#### Key Benchmark Highlights (Vendor-Reported vs. Base `Qwen3.5-0.8B`)
+
+- **General (`Common-8` avg of 7 improved):** `54.09` vs. `43.54` (`+10.55`) — led by `ARC-Challenge` (`66.30`), `MMBench-EN` (`80.20`), `MMMU` (`37.78`), and `IFEval` (`57.30`) [1.2.1].
+    
+- **Specialist:** `GSM8K` (`48.98`), `MMLU` (`52.84`), `EmbSpatial` (`65.50`), `ThaiOCRBench` (`28.90`), `Chinese-EcomQA` (`69.36`), `MATH-500` (`30.60`), and `LiveCodeBench` (`6.29` — confirming it's not meant for coding) [1.2.1].
+
+### `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF`
+
+ (Apache 2.0) is a multi-stage Heretic-abliterated merge of several `Qwen3.5-9B` fine-tunes by DavidAU and Nightmedia, aimed at maximizing instruction following, reasoning density (compacted thinking traces), and refusal removal (6/100 refusals vs. 100/100 on stock `Qwen3.5-9B`).
+
+#### Important Size & Slot Fit Note for Your Rig
+
+Because **`MAX` keeps the output tensor in full 16-bit precision (`2.03 GB` vs. `1.08 GB` at 8-bit)** and **`MTP` keeps Multi-Token Prediction tensors at `Q8_0`**, the GGUF files are ~1.1–1.3 GB heavier than standard `Qwen3.5-9B` quants:
+
+- **`Q4_K_M` (`6.83 GB`) / `Q4_K_M-MTP` (`6.98 GB`):** Fits on your **solo 8 GB RTX 5060**, _but_ leaves very little VRAM headroom (~1 GB) for KV cache, so keep context tight (`<= 4K–8K` with `-ctk q8_0 -ctv q8_0`) or run it on your **solo 16 GB RTX 5060 Ti** if you want long context.
+    
+- **`Q8_0` (`10.48 GB`) / `Q8_0-MTP` (`10.74 GB`):** Clean fit for your **solo 16 GB RTX 5060 Ti** with ~5 GB left for KV cache. Also includes **`plusIQ`** and **`plusIQ-TOOLS`** `Q8_0-MTP` variants (using `--jinja` to switch 5 reasoning and 5 zero-thought instruct modes in-chat, plus stronger tool calling).
+    
+- **Sampling & MTP Caveat:** DavidAU notes that for `temp <= 1.0` and `repeat_penalty = 1.0`, the `-MTP` files boost decode speed (~40% faster at ~60% acceptance), whereas for `temp > 1.0` or creative tasks, the non-MTP GGUFs are faster and cleaner. Vision requires a separate `mmproj` file.
+
+### **`yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF`** 
+
+is a focused Python coding fine-tune of **`Gemma 4 12B Unified`** distilled from two teacher chain-of-thought sources—where every training trace was gated on actually passing deterministic unit tests [1.1.1, 1.1.2, 1.2.2].
+
+- **Training recipe:** Primary dataset uses genuine passing CoT traces from **Composer 2.5**, while the harder problems Composer 2.5 missed were handed to **Fable 5** to re-derive fresh passing reasoning traces [1.1.2, 1.2.2].
+    
+- **Context fix:** Ships with the corrected `max_position_embeddings = 262144` (256K), fixing an early upstream Gemma 4 metadata bug that capped it at 128K [1.1.2].
+    
+- **Solo 16 GB / 8 GB Slot Fit:** Like base `Gemma-4-12B-it`, **`Q4_K_M`** (~7.2–7.8 GB) drops cleanly into your **solo 16 GB RTX 5060 Ti** with plenty of headroom for 128K–256K context (or **`Q3_K_M` / `Q4_K_M`** squeezed tightly onto your **solo 8 GB RTX 5060**) [1.1.1, 1.1.3].
+    
+- **Caveats & v2 note:** Needs a recent `llama.cpp` build supporting the `gemma4_unified` architecture [1.1.1, 1.1.2]. It is tuned specifically for **algorithmic/function-level coding** (with reduced safety refusals), not full agentic/tool-use workflows—the author also noted a **v2** edition focused specifically on agentic + coding [1.1.2]. Recommended sampling is `temp 1.0, top_p 0.95, top_k 64`, or greedy (`temp 0`) for deterministic code [1.1.2].
+
+### **`yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2`** (Apache 2.0) 
+
+is the **direct agentic upgrade over the `v1` coder** we just logged [1.1.1, 1.1.5]. Note that the URL you pasted is the **BF16 safetensors master** (`~23.9 GB` for fine-tuning or custom quants)—for `llama-swap`, grab the ready-made **`-GGUF`** companion repo (`yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF`) [1.1.1, 1.1.2, 1.1.3].
+
+#### What Changed from `v1` to `v2`
+
+- **Fixes `v1`'s biggest flaw:** Adds multi-step tool-use trajectories (`read → reason → act → verify`) in Gemma 4's native tool protocol, fixing `v1`'s habit of stopping after the first step [1.1.1, 1.1.2].
+    
+- **Headline jump (`tau2-bench telecom`):** Hits **~55%** on the author's local 20-task `tau2-bench telecom` harness (`Q8_0`, greedy)—roughly **3.5× higher than stock `gemma-4-12B-it`** [1.1.2, 1.2.1]. (It is intentionally specialized for coding/terminal/debugging loops rather than customer-service/retail tasks or general-knowledge trivia [1.1.2].)
+    
+- **Exact GGUF sizes & slot fit for your rig:**
+    
+    - **`Q3_K_M` (`5.7 GB`):** Drops cleanly into your **solo 8 GB RTX 5060** [1.1.1, 1.1.2].
+        
+    - **`Q4_K_M` (`6.87 GB`):** Author-recommended sweet spot—fits your **solo 8 GB RTX 5060** with modest context, or your **solo 16 GB RTX 5060 Ti** with huge context headroom [1.1.1, 1.1.2].
+        
+    - **`Q6_K` (`9.11 GB`) / `Q8_0` (`11.8 GB`):** Near-lossless / full-quality fits for your **solo 16 GB RTX 5060 Ti** [1.1.1, 1.1.2].
+        
+- **Caveats:** Needs a recent `llama.cpp` build supporting `gemma4_unified` and **`--jinja`** for OpenAI-style `tools` calling [1.1.1, 1.1.2]. Like `v1`, it has **reduced refusals** (not safety-aligned) [1.1.1].
+
+### **`realmistaking/Muse-Glimmer-1.5-30B-DFlash2-CompactVRAM-309MiB-563MiB-GGUF`:
+
+** Huge win for your `Muse-Glimmer-1.5-30B-Coder393` setup—the **`794 MiB`** file runs on stock `llama.cpp`, while the **`563 MiB` / `309 MiB`** files (with loader patch) deliver up to **92.8 / 82.8 tok/s** at 128K context on a single 16 GB card [1.6.1].
+        
+###    - **`Kujirachan/NVIDIA-Nemotron-Labs-Dory2.0-4B-CHiPS-Abliterated-GGUF`:
+
+** CHiPS-abliterated drop-in for `Dory2.0-4B` in your **solo 8 GB** slot [1.3.1] (same PR `#32766` runtime note).
+        
+### - **`SC117/MiniCPM5-15B-A2.5B-abliterated-FIT-GGUF`:
+** Abliterated version of the 15B-A2.5B MoE for your **solo 16 GB** slot [1.9.1].
+        
+### **`chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized`:
+** ComfyUI 0.39.0+ image/edit transformer (`er_sde` + `simple`, optional 4/8-step Turbo LoRA)—not a `llama-swap` LLM [1.5.1].
+        
+## - **Niche / Edge / Sidecar (`Solo 8 GB`):**
+    
+### **`nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB`:** 
+Fast voice/device assistant post-trained on `Gemma-4-E4B-it` with GRPO (64K ctx, OpenMDW-1.1) [1.2.1].
+        
+### **`Mincofficial/Minico-M2.1-1.7B-GGUF`:
+** Tiny 1.7B reasoning tune on `LFM3-1.7B` [1.1.1].
+        
+### **`LISNlab/Triolet-1.7B`:
+** Ternary (`-1, 0, +1`) `LFM3-1.7B` distill (~355 MB, English/French/math) [1.8.1].
+        
+### **`plasmova/Superintelligence-1-GGUF`
+:** 72.9M-parameter toy/research reasoning model (48.5 MiB `Q4_K_M`, 2K ctx, Apache-2.0) [1.4.1].
+        
+### **`ecogpt/humanizer-mini-9b-GGUF`:
+** Specialized 9B text-humanizer/rewriter (`Q4_K_M` ~5.5 GB fits solo 8 GB) [1.7.1].
+        
+### *`Nanbeige/Nanbeige4.3-3B-GGUF`:
+** 3B compact general/reasoning GGUF (solo 8 GB).
+
+
+### **`Ternary Bonsai 2.5 27B`** (`prism-ml/Ternary-Bonsai-2.5-27B-GGUF`, Apache 2.0) 
+is an agentic 27B ternary release built on `Qwen3.8-27B` that packs **1.76-bit `g128` Hadamard-rotated weights into 5.93 GB** (`PTQ1_0`), delivering near-FP16 tool calling (`77.2` avg vs. `77.7`) and **90% of FP16 agentic coding** (`75.6` SWE-bench Verified, `60.1` Terminal-Bench 2.1, `27.0` DeepSWE). Because it uses a **24 GB VRAM pool** across your **RTX 5060 Ti 16 GB** and **RTX 5060 8 GB** cards, the 5.93 GB `PTQ1_0` / `Q2_0` weights fit comfortably on the **16 GB card alone** (leaving headroom for KV cache and a separate `mmproj` only when vision is needed), or can be routed via `llama-swap` using a dedicated PrismML fork binary for `PTQ1_0`/`PQ2_0` and `b11556+` stock `llama.cpp` for `Q2_0`.
+
+#### Why It Stands Out for Your Library
+
+- **Agentic punch per gigabyte:** Beats every under-10 GB build cited in the card on tool calling (`τ²-Bench 82.0`, `τ³-Bench 73.9`, `AppWorld 90.5`) and outperforms `GSQ-RCO IQ2_XS` on coding while staying under 6 GB.
+    
+- **Runtime split for `llama-swap`:** Keep a dedicated backend entry for the **PrismML `llama.cpp` fork** (`PTQ1_0` for NVIDIA decode speed; `PQ2_0` for Metal/MLX parity) and reserve stock `llama.cpp` (`b11556+`) for `Q2_0` fallback.
+    
+- **Serving guardrails:** Add `-np 1` to `llama-server` on single-request slots to avoid multi-slot KV cache bloat, pass `--min-p 0` explicitly (since `llama.cpp` defaults to `0.05`), and leave room for `xhigh` thinking traces (`low` behaves close to `xhigh`).
+
+### **`LISNlab/Triolet-1.7B`** is a **1.7B ternary (`-1, 0, +1`) 
+
+distillation** of Liquid AI's **`LFM3-1.7B`** (trained across datasets including `PleIAs/SYNTH`, `Magicoder-Evol-Instruct-110K`, and `tulu-3-sft-personas-instruction-following`) [1.1.2, 1.1.3, 1.1.4]. At **~355 MB** on disk (with downstream ternary fine-tunes like `Slomin/lfm3-1.7b-home-assistant-ternary` clocking in at **497 MB** GGUF) [1.1.1], it sits in the **ultra-light edge/sidecar** class on your **solo 8 GB RTX 5060**—leaving ~7+ GB of VRAM untouched.
+
+#### Practical Role on Your Rig
+
+- **Where it shines:** Extremely fast background routing, structured tool calling, or lightweight smart-home/voice-assistant tasks (its `lfm3-1.7b-home-assistant-ternary` fine-tune hits **93.3%** avg on Home Assistant benchmarks at 497 MB, matching the 1.05 GB version while taking less than half the space) [1.1.1].
+    
+- **Where it falls short:** Not built for coding, multi-step reasoning, or factual QA—its ternary 1.7B capacity produces frequent factual errors and tops out well below `Marlin-9B` or `Dory2.0-4B` on your solo 8 GB slot
+
+### **`halfbit/Muse-Glimmer-1.5-30B-Thinkingless-GSQ-RCO-GGUF`** (
+
+released December 31, 2026) combines two very specific upgrades into a standard GGUF build for `llama.cpp` [1.1.1]:
+
+1. **`Ash-Eriga/Muse-Glimmer-1.5-30B-Thinkingless`:** A targeted **rank-1 weight edit across 11 attention matrices** (`o_proj` layers + `layer-51 self_attn.gate_proj`, fitted from counterfactual rollouts with zero gradient steps) that trims verbose reasoning chains by **~21% fewer thinking tokens** on hard problems at `high` / `xhigh` effort while matching stock `Muse-Glimmer-1.5-30B` accuracy [1.2.1, 1.2.2].
+    
+2. **IST Austria's `GSQ-RCO` non-uniform quantization (`ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` lineage):** Uses Gumbel-Softmax Quantization + Riemannian Constrained Optimization to assign per-tensor bit-widths across all 313 projection matrices while keeping the **2.69 GB BF16 token embedding in system RAM** (`0` VRAM) [1.1.1, 2.1.1, 2.1.3].
+    
+
+#### Why It Fits Your Solo 16 GB RTX 5060 Ti Slot
+
+In the `GSQ-RCO` layout, **`IQ3_XXS` (`12.63 GB` total file / `~9.94 GB` GPU weights)** or **`IQ3_S` (`13.44 GB` total file / `~10.75 GB` GPU weights)** keeps the 2.69 GB embedding table in your 64 GB host RAM and fits **100% in VRAM on your solo 16 GB RTX 5060 Ti**—even leaving room for the `DFlash-2` draft head and long context (thanks to `Muse-Glimmer-1.5`'s 3:1 sliding-window-to-global attention split) [2.1.1, 2.1.3].
+
+- **Note on reasoning effort:** Keep reasoning effort at **`high` or `xhigh`** (`low` and `medium` preserve GPQA but regress on hard LiveCodeBench problems) [1.2.2].
+
+### **`ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF`** 
+is DASLab's non-uniform GGUF quantization series of Thinking Machines Lab's **`Inkling-2-Mini`** (a **26.07B-parameter, 128-expert looped MoE** reasoning model). Because `llama.cpp` (`b12611+`) keeps the **0.93 GB BF16 `token_embd.weight`** lookup table in system memory regardless of `-ngl`, the GPU footprint is almost a full gigabyte lighter than the file size on disk—making **`IQ3_S` (`10.50 GB` on GPU / `11.43 GB` total)** the clear sweet spot for your **solo 16 GB RTX 5060 Ti**.
+
+#### Why It Stands Out for Your Rig
+
+- **Minimal accuracy loss at 3.5 bpw:** Using Gumbel-Softmax Quantization (`GSQ`) + Riemannian Constrained Optimization (`RCO`) per-tensor bit allocation, **`IQ3_S`** recovers **99.2%** of the base model's `xhigh` task average (**`87.86` vs. `88.61`**): **`98.33` AIME25**, **`86.20` GPQA-Diamond**, and **`79.05` LiveCodeBench v6** (all within 1.0 point of base).
+    
+- **Clean slot fits & optional add-ons:**
+    
+    - **`IQ3_S` (recommended):** `10.50 GB` GPU + `0.93 GB` host RAM (`11.43 GB` file) — comfortable **solo 16 GB RTX 5060 Ti** fit with room for context, the **`0.40 GB` `dspark-Inkling-2-Mini-Q8_0.gguf`** speculative draft head (or `0.75 GB` BF16), and the **`0.64 GB` `mmproj-Inkling-2-Mini-BF16.gguf`** vision projector if you need image input.
+        
+    - **`Q2_K_XL`:** `8.86 GB` GPU (`9.79 GB` file) — drops only **1.0 point** (`86.83`, **98.0%** recovery) to save 1.64 GB of VRAM.
+        
+    - **`IQ2_S`:** `8.05 GB` GPU (`8.98 GB` file) — **too tight** for your solo 8 GB RTX 5060 and loses 7 points on math (`92.33` AIME25 vs `99.33`), so stick with `Q2_K_XL` or `IQ3_S` on the 16 GB card.
+        
+- **Runtime requirement:** Needs **`llama.cpp` `b12611` or newer**.
