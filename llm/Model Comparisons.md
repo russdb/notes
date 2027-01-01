@@ -257,3 +257,15 @@ Brand new - keep watching - high hallucination/guessing rate?
 
 ### Hy4.1-flash-GSQ-RCO-GGUF
 https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF
+
+**`ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF`** is a dynamic non-uniform GGUF quantization set of Tencent's **`Hy4.1-flash`** (`tencent/Hy4.1-flash`)—a massive **220B-parameter** multimodal MoE (~12B active per token, 42 layers, 512 routed experts top-16 + 1 shared, 1M context, plus a **63.4B-parameter Engram lookup table**).
+
+#### Why It's Too Big for Your Rig (`23 GiB VRAM + 64 GB RAM`)
+
+Even in ISTA-DASLab's smallest `IQ2_XXS` (2.25 bpw) build, the active MoE backbone is **nearly double** your combined 24 GB VRAM pool, and the mandatory Engram table alone takes **126.72 GB** on disk:
+
+- **Smallest Quant (`IQ2_XXS`, 2.25 bpw):** `43.66 GB` GPU weights (`44.41 GB` GGUF) — spills **~21+ GB** into your 64 GB system RAM before counting KV cache, vision (`0.78–1.04 GB`), or `DFly2.1` draft (`0.91–1.71 GB`).
+    
+- **Larger Quants:** `IQ2_S` (`53.36 GB`), `Q2_K_XL` (`58.19 GB`), `Q3_K_S` (`67.92 GB`) — `Q2_K_XL` and `Q3_K_S` exceed your combined VRAM + system RAM capacity once OS/runtime overhead is factored in.
+    
+- **Mandatory Engram File (`Hy4.1-flash-Engram-BF16.gguf`):** **126.72 GB** (`--ple` flag in `llama.cpp`, memory-mapped directly off your 2TB Samsung 990 Pro NVMe), making the minimum total download **~171 GB** just to boot `IQ2_XXS`
