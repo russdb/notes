@@ -273,7 +273,19 @@ It **stands out** for your rig for two reasons:
 #### Key Highlights from Google's Card
 
 - **Coding & Reasoning:** `LiveCodeBench v6: 72.0%`, `Codeforces ELO: 1659`, `GPQA Diamond: 78.8%`, `MMLU-Pro: 77.2%`, `AIME 2026 (no tools): 77.5%`, `Tau2 avg: 69.0%` [1.1].
-    
+
 - **Multimodal & Long-Context:** `MMMU Pro: 69.1%`, `MATH-Vision: 79.7%`, `CoVoST audio: 38.5`, `MRCR v2 (8-needle @ 128K): 43.4%` [1.1].
-    
+
 - **Speculative Decoding Note:** Google notes that if you pair a QAT checkpoint with a draft/assistant model, the draft model must also be a QAT checkpoint of matching precision [1.1].
+
+### **`LiquidAI/LFM3-1.7B-GGUF`** 
+
+is a **1.7B-parameter edge/agent model** built on Liquid AI's **tri-hybrid LFM3 architecture** (24 layers: 13 gated short convolutions + 5 sliding-window attention + 6 global attention, 256K context window). At 4-bit quantization (`Q4_K_M` or the Quantization-Aware Distilled `QAD-Q4_0`), it takes **~1 GB of VRAM**, so it practically vanishes into your **solo 8 GB RTX 5060** slot with tons of headroom left over for long contexts or running alongside other background services.
+
+#### Where It Actually Fits (and Where It Doesn't)
+
+- **Strengths:** Built specifically for **local agents, tool calling, deferred tool search, and structured JSON/XML outputs** (tuned for harnesses like Hermes Agent, Pi, and OpenClaw). Its KV cache is unusually cheap—a full 128K context uses roughly **1.6 GB** of KV cache (versus ~4.3 GB for `Qwen3.5-4B`).
+
+- **Explicit limitation:** Liquid AI's own model card warns that **`LFM3-1.7B` is _not_ recommended for agentic coding or complex multi-step reasoning** because of its tiny parameter count. For coding/STEM inside your 8 GB slot, **`Marlin-9B`** (or `Marlin-4B`) remains much stronger; keep `LFM3-1.7B` strictly as an ultra-fast background router, tool-caller, or JSON extractor.
+
+- **Runtime & flags:** Runs on stock **`llama.cpp`** (`v0.8.0+`) / `llama-swap` (`:Q4_0` selects the `QAD-Q4_0` checkpoint trained to recover 4-bit accuracy). Recommended sampling parameters are embedded in the GGUF; for math/science, Liquid recommends `temp=1.0`, `top_p=0.95`, `top_k=20`, and leaving thinking enabled (`enable_thinking=False` can be inconsistent).
