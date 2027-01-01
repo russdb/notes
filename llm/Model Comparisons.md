@@ -295,3 +295,44 @@ Even in ISTA-DASLab's smallest `IQ2_XXS` (2.25 bpw) build, the active MoE backbo
 - **The only practical entries for your current rig** are the **`Qwen3.5-9B` DeepSeek V4 distills** (either official or the `UNCENSORED-heretic` twin in `pengsonal/DeepSeek-V4-Uncensored-All-Devices-GGUF` / `mradermacher`'s source repo) at **`Q4_K_M` (5.78 GB)** for your **8 GB** slot or **`Q8_0` (9.79 GB)** for your **16 GB** slot.
 
 - **No FIM:** Like stock `Qwen3.5-9B` and `Ajax-9B`, these are reasoning/chat/vision distills (Apache-2.0 / MIT depending on source file), so keep `Qwen2.5-Coder-7B` if you need dedicated inline autocomplete.
+
+### DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF
+
+Compared to stock **`Qwen3.8-27B`**, **`DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF`** keeps the exact same 27B architecture (64 layers, Gated DeltaNet + Gated Attention, vision, MTP, 262K/1M context), but modifies its behavior, refusals, and quantization recipe in four main ways [1.1.1, 1.2.1, 1.2.2]:
+
+### 1. Massive Thinking-Token Reduction (`TURBO`)
+
+- **Stock `Qwen3.8-27B`:** Tends to generate long, verbose `<think>` traces by default (especially at `xhigh`), which slows down total time-to-answer on local GPUs [1.1.1, 1.2.2].
+    
+- **This version:** Multi-stage fine-tuned to shrink thinking blocks to roughly **½ to 1/10th the length** (median ~⅔ reduction) and reformat them so it reaches answers noticeably faster while keeping Qwen 3.8's three reasoning effort modes (`low`, `medium`, `xhigh`) [1.1.1, 1.2.2].
+    
+
+### 2. Heretic Uncensoring (`Heretic-Uncensored`)
+
+- **Stock `Qwen3.8-27B`:** High refusal rate on edge/sensitive prompts (99/100 on DavidAU's refusal test) [1.2.1].
+    
+- **This version:** Pre-tuning Heretic abliteration drops refusals to **0/100** (with ~0.0535 KL divergence from the original model), followed by "healing" fine-tunes intended to recover instruction following and logic [1.2.1, 1.2.3].
+    
+
+### 3. Multi-Stage Merge & Mode Tweaks (`Fable-Cold-Fusion-735-882`)
+
+- Merged from DavidAU's `Fable Fusion` / `Cold Fusion` tuning lines to boost general problem-solving and instruction-following benchmarks (e.g., author reports **+141 points on ARC-C** and a **0.788 vs 0.711** 7-task MXFP8 core average over stock Qwen 3.8 27B) [1.1.4, 1.2.3].
+    
+- Preserves Jinja-template system-prompt injection controls (`medium` disables auto-injection so you can pass your own reasoning prompt) [1.1.1].
+    
+
+### 4. Quantization & Speed (`NEO-CODER-MAX-MTP`)
+
+- Uses a coding-weighted importance matrix (`NEO-CODER`) and bumps sensitive layers + MTP tensors to higher precision (`MAX`), designed to keep 4-bit performance closer to 8-bit and accelerate speculative token drafting when MTP is enabled [1.1.1, 1.2.1].
+    
+
+### The Trade-Off (Real-World Feedback)
+
+Because the thinking block was aggressively compressed, community feedback is mixed depending on the task:
+
+- **Where it shines:** Faster turnaround in chat, instruction following, and lightweight agent loops where stock Qwen 3.8 overthinks [1.1.5].
+    
+- **Where it can slip:** Some LocalLLaMA testers report weaker long-horizon reasoning, stricter agent-skill adherence, or lower first-shot coding quality (like multi-file/HTML game prompts) compared to **stock `Qwen3.8-27B`** or less-compressed merges—and caution that **below `Q4_K_M`**, tool calling degrades [1.1.1, 1.1.3, 1.1.5].
+
+
+### SimeronAI/Marlin-4B
