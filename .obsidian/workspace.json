@@ -15,7 +15,7 @@
               "state": {
                 "file": "llm/Local LLM Inference Stack Comparison.md",
                 "mode": "source",
-                "source": false,
+                "source": true,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
@@ -137,7 +137,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 277.32855224609375
+    "width": 277.32855224609375,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
