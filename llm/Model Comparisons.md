@@ -99,6 +99,7 @@ tags:
 | **`Nemotron 3.5 Lightning 30B-A3B` (`Nota AI 1.58-bit Ternary`)** *(MLX watch item)* | — | — | — | — | — | — *(7-task avg: 83.82 vs. 93.80 BF16 / GSM8K: 89.31 / MATH500: 81.60 / HumanEval: 90.85 / IFEval: 83.36)* |
 | **`Nemotron-Labs Cascade-3-30B-A3B`** | 75.7 | 73.1 | 59.4 / 95.3 (79.2) | 55.4 | 85.3 | 19.1 / 18.5 | **55.6** | 84.2 | 84.8 | 93.8 | 15.4 |
 | **`NVIDIA-Nemotron-3.5-Lightning-30B-A3B`** | 51.6–68.0* | 78.5 | 59.4 / — | — | 70.2 | — | — | — | — | — | — |
+| **`Ajax-9B`** *(GGUF `Q4_K_M` + LoRA / `GPTQ-Int4`)* | — | — | — | — | — | — |
 
 ## Quick Notes on the Numbers
 
