@@ -52,7 +52,7 @@ tags:
 | **`bitnet-b1.58-2B-4T`** *(ModelScope ternary reference)* | 2.4B *(native W1.58A8 BitLinear ternary)* | `I2_S` / `bitnet.cpp` | No *(text-only)* | **`bitnet.cpp`** *(CPU-focused; incompatible w/ mainline `llama.cpp`)* | — | 4K native context; CPU-focused reference model; MIT license | ~0.4–1.2 GB | — | [AI-ModelScope/bitnet-b1.58-2B-4T](https://modelscope.cn/models/AI-ModelScope/bitnet-b1.58-2B-4T) |
 | **`NVIDIA-Nemotron-3.5-Lightning-30B-A3B`** *(new pick)* | 33B / 30B (3B hybrid Mamba-2 + LatentMoE + MTP) | `UD-Q4_K_XL` / `Q4_1` / `IQ4_XS` GGUF *(~19–21 GB; fits 23 GiB VRAM)* or **Basalt** (`NVFP4` + `DFlash`/`DSpark`) | No *(text-only)* | **`llama.cpp`** *(w/ DFlash/MTP)* or **Basalt** | — *(not in scraped 47-run chart)* | Standard `Q4_K_M` is ~25.5 GB (spills past 23 GiB VRAM—use `Q4_1` at 20.9 GB, `IQ4_XS` at 18.9 GB, or `UD-Q4_K_XL` at ~20 GB to stay all-VRAM); fast sub-agent workhorse (1M context) but trails `Cascade-3` on hard SWE tasks; OpenMDW-1.1 license | 18.9 GB (`IQ4_XS`) / 20.9 GB (`Q4_1`) / 25.5 GB (`Q4_K_M`) | [unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF) / [bartowski GGUF](https://huggingface.co/bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF) / [ZedHez Basalt](https://huggingface.co/collections/ZedHez/nemotron-35-on-basalt-blackwell) | — |
 | **`Ajax-9B`** *(solo 8 GB / 16 GB agentic alt)* | ~9B–10B (dense `Qwen3.5-9B` + vision + MTP + mandatory 0.35 GB LoRA) | `Q4_K_M` + LoRA *(solo 8 GB slot)* / `Q8_0` + LoRA *(solo 16 GB slot)* | Yes *(+ 0.9 GB `mmproj-ajax-f16.gguf`)* | **`llama.cpp`** *(pass `--lora ajax-adapter-f32.gguf` + `--spec-type draft-mtp`)* | — *(not in scraped 47-run chart)* | Strong tool-use/web-research agent (`49.7` GAIA on `Q4_K_M` GGUF; `52.2` on vLLM `GPTQ-Int4`); **always requires** loading `ajax-adapter-f32.gguf` (`--lora`); not FIM-trained; skip MLX/GPTQ repos on Windows `llama.cpp`; Apache 2.0 | 5.8 GB (`Q4_K_M`) / 9.8 GB (`Q8_0`) *(+ 0.35 GB LoRA, 0.9 GB `mmproj`)* | [pewdsiepie/Ajax-9B-GGUF](https://huggingface.co/pewdsiepie/Ajax-9B-GGUF) | — |
-
+| **`Hy4.1-flash` (`ISTA-DASLab GSQ-RCO`)** *(220B MoE watch/spill)* | 220B (~12B MoE + 63.4B Engram table) | `GSQ-RCO IQ2_XXS` *(43.7 GB GPU + ~21 GB RAM spill + 126.7 GB NVMe Engram)* | Yes *(+ `0.78 GB` `Q8_0` / `1.04 GB` `BF16` `mmproj`)* | **`llama.cpp`** *(`--ple` + RAM expert offload)* or **Strata** | — *(not in scraped 47-run chart)* | Too large for pure VRAM (~171 GB min download w/ mandatory 126.7 GB `Hy4.1-flash-Engram-BF16.gguf`); heavy DDR5 MoE spill slows decode; Tencent Hunyuan License | 44.41 GB (`IQ2_XXS`) / 54.10 GB (`IQ2_S`) *(+ 126.72 GB mandatory Engram)* | [ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF) | — |
 ## Benchmark Comparisons
 
 | Model Name | SWE Verified | DeepSWE v1.1 | Terminal Bench 2.1 | Terminal-Bench 4.1 | NL2Repo | FrontierCode 2.0 |
@@ -100,6 +100,7 @@ tags:
 | **`Nemotron-Labs Cascade-3-30B-A3B`** | 75.7 | 73.1 | 59.4 / 95.3 (79.2) | 55.4 | 85.3 | 19.1 / 18.5 | **55.6** | 84.2 | 84.8 | 93.8 | 15.4 |
 | **`NVIDIA-Nemotron-3.5-Lightning-30B-A3B`** | 51.6–68.0* | 78.5 | 59.4 / — | — | 70.2 | — | — | — | — | — | — |
 | **`Ajax-9B`** *(GGUF `Q4_K_M` + LoRA / `GPTQ-Int4`)* | — | — | — | — | — | — |
+| **`Hy4.1-flash`** *(BF16 / `GSQ-RCO IQ2_S`)* | — | 63.7 *(67.3 `IQ2_S`)* | 78.7 *(74.2 `IQ2_S`)* | — | — | — |
 
 ## Quick Notes on the Numbers
 
@@ -253,3 +254,6 @@ voice recognition
 
 ### Agnes 3.1 Flash 42B-A4B
 Brand new - keep watching - high hallucination/guessing rate?
+
+### Hy4.1-flash-GSQ-RCO-GGUF
+https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF
