@@ -15,7 +15,10 @@
               "state": {
                 "file": "llm/llama-swap config.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "llama-swap config"
