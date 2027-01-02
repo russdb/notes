@@ -4,7 +4,17 @@ tags:
   - llm
   - quants
 ---
-Quantization Families And Bit Widths
+
+
+A **quant** (short for a **quantized model**) is a compressed version of a neural network whose weights—and sometimes activations or KV cache—are stored at lower numerical precision (fewer bits per number) than the original training format (such as FP16 or BF16).  
+
+## Why Quants Matter for Local Inference
+
+- **Smaller VRAM / RAM footprint:** Cutting bit width dramatically reduces memory usage, letting larger parameter counts fit inside GPU VRAM.
+    
+- **Better multi-GPU fit:** Staying within combined VRAM avoids spilling layers into host RAM or forcing awkward splits across cards.
+    
+- **Throughput trade-offs:** Memory-bandwidth-bound token generation can speed up when weights fit on-card, though aggressive compression can hurt reasoning, coding, or tool-calling accuracy (raising perplexity).
 
 ## Quantization Families And Bit Widths
 
