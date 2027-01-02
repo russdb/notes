@@ -18,8 +18,8 @@ More thorough list
 | Layer                                    | Status            | What It Covers                                                         | Examples / Notes                                             |
 | :--------------------------------------- | :---------------- | :--------------------------------------------------------------------- | :----------------------------------------------------------- |
 | **1. Hardware & Compute Drivers**        | **Missing**       | GPUs, VRAM pools, interconnects, and kernel/compute APIs               | CUDA, ROCm, Vulkan, Metal; VRAM & PCIe/TP limits             |
-| **2. Model Artifacts & Adapters**        | *Partial (in #1)* | Base weights, quants, tokenizers, LoRAs, calibration data              | GGUF (`Q4_K_M`, `IQ4_XS`), EXL2, AWQ, imatrix                |
-| **3. Inference Engine / Runtime**        | **#2 (Engine)**   | Weight loading, KV cache, batching, multi-GPU splits                   | `llama.cpp`, ExLlamaV2, vLLM, Ollama backends                |
+| **2. Model Artifacts & Adapters**        | *Partial (in #1)* | Base weights, [[quants]], tokenizers, [[LoRA]], calibration data       | [[GGUF]] (`Q4_K_M`, `IQ4_XS`), EXL2, AWQ, imatrix            |
+| **3. [[Inference Engines]] / Runtime**   | **#2 (Engine)**   | Weight loading, KV cache, batching, multi-GPU splits                   | `llama.cpp`, ExLlamaV2, vLLM, Ollama backends                |
 | **4. Gateway / Router / API Layer**      | **Missing**       | OpenAI-compatible endpoints, model routing, fallbacks, auth            | LiteLLM, reverse proxies, multi-model routers                |
 | **5. Context, RAG & Memory**             | **Missing**       | Embeddings, chunking, vector stores, session/long-term memory          | Vector DBs, compaction/summarization, KV-cache policies      |
 | **6. Tools & Sandboxes**                 | **Missing**       | External actions, MCP servers, browsers, code runners                  | Filesystem access, shell/Docker sandboxes, APIs              |

@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/The Inference Stack.md",
+                "file": "llm/learn/The Inference Stack.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -93,8 +93,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 304.471435546875,
-    "collapsed": true
+    "width": 304.471435546875
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -153,7 +152,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/The Inference Stack.md"
+                "file": "llm/learn/The Inference Stack.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -187,7 +186,7 @@
     "llm/Model Comparison.md",
     "llm/Setup Flux Dev (FP8).md",
     "img/Pasted image 20270101191413.png",
-    "llm/The Inference Stack.md",
+    "llm/learn/The Inference Stack.md",
     "llm/learn/KV Cache Memory Consumption.md",
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
