@@ -25,97 +25,12 @@
             }
           },
           {
-            "id": "10fa28e9b2966b1c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "llm/learn/Glossary.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Glossary"
-            }
-          },
-          {
-            "id": "ce88c4b10794797d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "llm/learn/Glossary.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Glossary"
-            }
-          },
-          {
-            "id": "45a9d4c43eaea7e5",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "llm/learn/Glossary.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Glossary"
-            }
-          },
-          {
-            "id": "7524601983be0d8e",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "llm/learn/Tensor Parallelism.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Tensor Parallelism"
-            }
-          },
-          {
-            "id": "f1669be5463381f1",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "llm/learn/Glossary.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Glossary"
-            }
-          },
-          {
             "id": "c0e892be589184e6",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/Local LLM Inference Stack Comparison.md",
+                "file": "llm/learn/Glossary.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -123,11 +38,45 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Local LLM Inference Stack Comparison"
+              "title": "Glossary"
+            }
+          },
+          {
+            "id": "5854a2e33f377d30",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "KV Cache.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "KV Cache"
+            }
+          },
+          {
+            "id": "fc4728fbaf70ecf6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "llm/learn/Tokenizers.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Tokenizers"
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -196,7 +145,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 393.6714172363281
+    "width": 393.6714172363281,
+    "collapsed": true
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -255,7 +205,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/Local LLM Inference Stack Comparison.md"
+                "file": "KV Cache.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -281,14 +231,15 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "c0e892be589184e6",
+  "active": "5854a2e33f377d30",
   "lastOpenFiles": [
+    "KV Cache.md",
+    "llm/learn/Glossary.md",
     "llm/learn/Tokenizers.md",
+    "llm/Local LLM Inference Stack Comparison.md",
     "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
     "llm/learn/Pipeline Parallelism.md",
-    "llm/learn/Glossary.md",
     "llm/learn/MLP - Multi-Layer Perceptron.md",
-    "llm/Local LLM Inference Stack Comparison.md",
     "llm/learn/Layer-Wise Offloading.md",
     "llm/learn/Context Window and KV Kache.md",
     "llm/learn/KV Cache Memory Consumption.md",
@@ -312,7 +263,6 @@
     "img/Pasted image 20270101171448.png",
     "llm/learn",
     "llm/learn/LoRa.md",
-    "llm/llama-swap config.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "pc updates",
     "linux",
