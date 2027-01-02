@@ -25,23 +25,6 @@
             }
           },
           {
-            "id": "c0e892be589184e6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "llm/learn/Glossary.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
-              "icon": "lucide-file",
-              "title": "Glossary"
-            }
-          },
-          {
             "id": "5854a2e33f377d30",
             "type": "leaf",
             "state": {
@@ -59,12 +42,12 @@
             }
           },
           {
-            "id": "fc4728fbaf70ecf6",
+            "id": "fa829f59148bcb65",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Tokenizers.md",
+                "file": "Transformer.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -72,7 +55,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Tokenizers"
+              "title": "Transformer"
             }
           }
         ],
@@ -205,7 +188,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "KV Cache.md"
+                "file": "Transformer.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -231,8 +214,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5854a2e33f377d30",
+  "active": "fa829f59148bcb65",
   "lastOpenFiles": [
+    "Transformer.md",
     "KV Cache.md",
     "llm/learn/Glossary.md",
     "llm/learn/Tokenizers.md",
@@ -262,7 +246,6 @@
     "img/Pasted image 20270101172611.png",
     "img/Pasted image 20270101171448.png",
     "llm/learn",
-    "llm/learn/LoRa.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "pc updates",
     "linux",
