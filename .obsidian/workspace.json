@@ -164,7 +164,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 421.728515625
+    "width": 421.728515625,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -178,7 +179,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "9f0a7e9de0c29cba",
+  "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
     "llm/learn",
     "llm/Model Comparison.md",
