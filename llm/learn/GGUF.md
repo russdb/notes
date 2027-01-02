@@ -3,9 +3,9 @@ tags:
   - ai
   - llm
   - models
-see also: "[[quants]]"
+see also: "[[Quants]]"
 ---
-[[quants]]
+[[Quants]]
 [[Mixed-Precision Size Modifiers]]
 [[Decoding Suffixes (K_M_, Q4_K_M, etc.)]]
 [[Context Window and KV Kache]]

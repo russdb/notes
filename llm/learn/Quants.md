@@ -3,6 +3,8 @@ tags:
   - ai
   - llm
   - quants
+see also:
+  - "[[Inference Glossary]]"
 ---
 
 [[Mixed-Precision Size Modifiers]]

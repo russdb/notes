@@ -47,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "MoE.md",
+                "file": "llm/learn/MoE - Model Of Experts.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -55,7 +55,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "MoE"
+              "title": "MoE - Model Of Experts"
             }
           }
         ],
@@ -187,7 +187,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "MoE.md"
+                "file": "llm/learn/MoE - Model Of Experts.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -215,12 +215,13 @@
   },
   "active": "ce88c4b10794797d",
   "lastOpenFiles": [
+    "llm/learn/Quants.md",
+    "llm/learn/MoE - Model Of Experts.md",
+    "llm/learn/Mixed-Precision Size Modifiers.md",
     "llm/learn/Inference Glossary.md",
-    "MoE.md",
     "llm/learn/Fertility.md",
     "tokenizers.md",
     "llm/learn/The Inference Stack.md",
-    "llm/learn/quants.md",
     "llm/Model Benchmarks.md",
     "llm/Model Comparison.md",
     "llm/Model Comparison Notes.md",
@@ -230,7 +231,6 @@
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
     "llm/learn/Context Window and KV Kache.md",
     "llm/learn/Context Window and Active Token Budget.md",
-    "llm/learn/Mixed-Precision Size Modifiers.md",
     "llm/Setup Flux Dev (FP8).md",
     "img/Pasted image 20270101191413.png",
     "img/Pasted image 20270101172611.png",

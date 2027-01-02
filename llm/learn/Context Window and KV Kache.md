@@ -5,7 +5,7 @@ tags:
   - models
   - inferece-cache
 ---
-[[quants]]
+[[Quants]]
 [[Mixed-Precision Size Modifiers]]
 [[Decoding Suffixes (K_M_, Q4_K_M, etc.)]]
 
