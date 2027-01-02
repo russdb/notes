@@ -20,7 +20,14 @@ trade-off is **capacity vs. compute**: you get the knowledge breadth of a large 
     
 4. **Attention stays mostly shared:** Self-attention / GQA / MLA layers generally still run across the sequence as usual, while sparsity lives primarily in the feed-forward layers.
 
+## Dense vs. MoE at a Glance
 
+| **Dimension**                | **Dense Model**                      | **MoE Model**                                                       |
+| ---------------------------- | ------------------------------------ | ------------------------------------------------------------------- |
+| **Parameters per token**     | ~100% of weights are active          | Only a fraction (active params) are active                          |
+| **Static memory (VRAM/RAM)** | Scales with total parameters         | Scales with **total** parameters, not active ones                   |
+| **Decode speed (`tok/s`)**   | Tied to full model bandwidth         | Closer to a smaller dense model of similar _active_ size            |
+| **Training / fine-tuning**   | Simpler; less routing imbalance risk | More moving parts (load balancing, router drift, LoRA/quant quirks) |
 ## Why MoE Behaves Differently in Local Inference
 
 - **The "VRAM trap" is still real:** Even if only 10–20% of parameters fire per token, **all** expert weights still have to live somewhere (VRAM, system RAM, or offloaded storage) so the router can reach them when needed.
