@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Mixed-Precision Size Modifiers.md",
+                "file": "GGUF.md",
                 "mode": "source",
                 "source": true,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Mixed-Precision Size Modifiers"
+              "title": "GGUF"
             }
           }
         ]
@@ -153,7 +153,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Mixed-Precision Size Modifiers.md"
+                "file": "GGUF.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -182,6 +182,7 @@
   "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
     "quants.md",
+    "GGUF.md",
     "Mixed-Precision Size Modifiers.md",
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
     "Pasted image 20270101172611.png",
@@ -210,7 +211,6 @@
     "pc updates/Motherboard listings.md",
     "pc updates/Motherboard Check-dark hero.md",
     "pc updates/Motherboard Check- Prestige Creation.md",
-    "pc updates/Motherboard Check- Detail Instructions.md",
     "pc updates",
     "linux",
     "esp32",
