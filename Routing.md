@@ -36,3 +36,11 @@ In quantization and multi-GPU execution, "routing" is often shorthand for **whic
 - **Mixed-precision tensor routing:** Recipes like `Q4_K_M`, `Q5_K_M`, `imatrix`, or dynamic/XL builds route sensitive weights to higher precision and bulk weights to lower bit widths. [[Mixed-Precision Size Modifiers]]
     
 - **Offload / split routing:** Deciding which layers or KV-cache blocks stay on GPU 0, GPU 1, or host RAM (layer-wise offloading vs. tensor parallelism).
+
+### Quick Comparison
+
+|**Layer**|**Granularity**|**Primary Bottleneck It Manages**|
+|---|---|---|
+|**MoE Gate**|Per token, per layer|Active FLOPs & expert memory reads|
+|**Gateway / Router**|Per request / turn|Latency, model fit, fallbacks, engine routing|
+|**Quant / Split Routing**|Per tensor / layer|VRAM fit, perplexity, PCIe/interconnect sync|
