@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Inference Glossary.md",
+                "file": "llm/learn/The Inference Stack.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,10 +21,28 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Inference Glossary"
+              "title": "The Inference Stack"
+            }
+          },
+          {
+            "id": "10fa28e9b2966b1c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "tokenizers.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "tokenizers"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -152,7 +170,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Inference Glossary.md"
+                "file": "tokenizers.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -178,23 +196,24 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "f0ba7f93b4ba1ee9",
+  "active": "10fa28e9b2966b1c",
   "lastOpenFiles": [
+    "tokenizers.md",
+    "llm/learn/The Inference Stack.md",
+    "llm/learn/quants.md",
+    "llm/learn/Inference Glossary.md",
     "llm/Model Benchmarks.md",
     "llm/Model Comparison.md",
     "llm/Model Comparison Notes.md",
     "llm/Inference Engines.md",
-    "llm/learn/Inference Glossary.md",
     "llm/learn/GGUF.md",
     "llm/learn/KV Cache Memory Consumption.md",
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
     "llm/learn/Context Window and KV Kache.md",
     "llm/learn/Context Window and Active Token Budget.md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
-    "llm/learn/The Inference Stack.md",
     "llm/Setup Flux Dev (FP8).md",
     "img/Pasted image 20270101191413.png",
-    "llm/learn/quants.md",
     "img/Pasted image 20270101172611.png",
     "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
     "img/Pasted image 20270101171448.png",
@@ -210,7 +229,6 @@
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "llm/comfy errros.md",
     "Motherboard Check-dark hero.md",
-    "Fix Cinnamon.md",
     "pc updates",
     "linux",
     "esp32",
