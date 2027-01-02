@@ -38,7 +38,7 @@ Choosing the right split directly governs token latency, maximum context length,
 
 Now let's apply both partitioning strategies to a dual-GPU local inference setup so you can see where bandwidth vs. capacity bottlenecks appear.
 
-**Example 1: Sizing a 70B Quantized Model Across Two 24 GB GPUs**
+### Example 1: Sizing a 70B Quantized Model Across Two 24 GB GPUs
 
 You have two 24 GB GPUs (48 GB total VRAM) over PCIe 4.0 x16 without a bridge and want to serve a 4-bit quantized model requiring ~40 GB for weights plus ~6 GB for KV cache.
 
@@ -53,3 +53,19 @@ Because PCIe 4.0 lacks NVLink-class all-reduce bandwidth and VRAM is tight, assi
 **3.Pin KV cache and tune context length:**
 
 Cap maximum context length so KV allocations do not trigger CPU RAM spillover, which would turn every decode step into a host-to-device transfer.
+
+### Example 2: Diagnosing Slow Decode on TP = 2
+
+A user enables `TP = 2` on two mid-range GPUs for single-user chat and observes lower tokens/sec than running a smaller model on one GPU.
+
+**1.Isolate compute vs. sync time:**
+
+Compare single-GPU baseline throughput against `TP = 2` at batch size 1 to verify whether the bottleneck is kernel launch/AllReduce overhead rather than memory bandwidth.
+
+**2.Verify peer-to-peer routing:**
+
+Check whether traffic traverses a direct root complex or bounces through the CPU socket, which inflates synchronization latency on every layer.
+
+**3.Rebalance parallelism:**
+
+Switch to pipeline/layer offloading (or increase concurrent batching if serving multiple clients) so arithmetic intensity amortizes the interconnect cost.
