@@ -64,7 +64,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "MLP - Multi-Layer Perceptron.md",
+                "file": "llm/learn/Glossary.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -72,11 +72,28 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "MLP - Multi-Layer Perceptron"
+              "title": "Glossary"
+            }
+          },
+          {
+            "id": "7524601983be0d8e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Tensor Parallelism.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Tensor Parallelism"
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -204,7 +221,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "MLP - Multi-Layer Perceptron.md"
+                "file": "Tensor Parallelism.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -230,10 +247,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "45a9d4c43eaea7e5",
+  "active": "7524601983be0d8e",
   "lastOpenFiles": [
-    "MLP - Multi-Layer Perceptron.md",
     "llm/learn/Glossary.md",
+    "Tensor Parallelism.md",
+    "MLP - Multi-Layer Perceptron.md",
     "llm/learn/Routing.md",
     "llm/learn/MoE - Mixture Of Experts.md",
     "llm/learn/Quants.md",
@@ -261,7 +279,6 @@
     "llm/llama-swap config.md",
     "llm/start-dual-llama.ps1 v001.md",
     "llm/prompts/anchor protocol.md",
-    "llm/AI Constitution.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "pc updates",
     "linux",
