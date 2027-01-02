@@ -115,7 +115,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Context Window and KV Kache.md",
+                "file": "llm/Local LLM Inference Stack Comparison.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -123,7 +123,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Context Window and KV Kache"
+              "title": "Local LLM Inference Stack Comparison"
             }
           }
         ],
@@ -196,7 +196,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 304.471435546875
+    "width": 393.6714172363281
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -255,7 +255,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Context Window and KV Kache.md"
+                "file": "llm/Local LLM Inference Stack Comparison.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -283,18 +283,21 @@
   },
   "active": "c0e892be589184e6",
   "lastOpenFiles": [
-    "llm/learn/KV Cache Memory Consumption.md",
-    "Pipeline Parallelism.md",
+    "llm/learn/Tokenizers.md",
+    "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
+    "llm/learn/Pipeline Parallelism.md",
     "llm/learn/Glossary.md",
-    "Layer-Wise Offloading.md",
+    "llm/learn/MLP - Multi-Layer Perceptron.md",
+    "llm/Local LLM Inference Stack Comparison.md",
+    "llm/learn/Layer-Wise Offloading.md",
+    "llm/learn/Context Window and KV Kache.md",
+    "llm/learn/KV Cache Memory Consumption.md",
     "llm/learn/Tensor Parallelism.md",
     "llm/learn/Routing.md",
     "llm/learn/Quants.md",
-    "MLP - Multi-Layer Perceptron.md",
     "llm/learn/MoE - Mixture Of Experts.md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
     "llm/learn/Fertility.md",
-    "tokenizers.md",
     "llm/learn/The Inference Stack.md",
     "llm/Model Benchmarks.md",
     "llm/Model Comparison.md",
@@ -302,15 +305,12 @@
     "llm/Inference Engines.md",
     "llm/learn/GGUF.md",
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
-    "llm/learn/Context Window and KV Kache.md",
     "llm/learn/Context Window and Active Token Budget.md",
     "llm/Setup Flux Dev (FP8).md",
     "img/Pasted image 20270101191413.png",
     "img/Pasted image 20270101172611.png",
-    "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
     "img/Pasted image 20270101171448.png",
     "llm/learn",
-    "llm/Local LLM Inference Stack Comparison.md",
     "llm/learn/LoRa.md",
     "llm/llama-swap config.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",

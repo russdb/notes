@@ -4,6 +4,8 @@ tags:
   - llm
   - models
   - inferece-cache
+  - context-window
+  - kv-cache
 ---
 [[Quants]]
 [[Mixed-Precision Size Modifiers]]
