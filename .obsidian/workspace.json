@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "caedadd397dbd39e",
+        "id": "3d5b44a20b5e2a70",
         "type": "tabs",
         "children": [
           {
-            "id": "f01e629d5f4fb320",
+            "id": "f0ba7f93b4ba1ee9",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/start-dual-llama.ps1 v001.md",
+                "file": "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
                 "mode": "source",
                 "source": true,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "start-dual-llama.ps1 v001"
+              "title": "Multi-GPU Offloading and Tensor Parallelism"
             }
           }
         ]
@@ -58,7 +58,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "GLM-5.4",
+                "query": "",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -74,10 +74,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {
-                "showSearch": false,
-                "searchQuery": ""
-              },
+              "state": {},
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
@@ -96,7 +93,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 232.5
+    "width": 304.471435546875,
+    "collapsed": true
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -112,7 +110,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Current Desktop.md",
+                "file": "Motherboard Check.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -126,7 +124,7 @@
             }
           },
           {
-            "id": "b816a36120567b6f",
+            "id": "a60ee13f0abaa785",
             "type": "leaf",
             "state": {
               "type": "git-view",
@@ -134,13 +132,39 @@
               "icon": "git-pull-request",
               "title": "Source Control"
             }
+          },
+          {
+            "id": "75ee3dc4579f0524",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "9f0a7e9de0c29cba",
+            "type": "leaf",
+            "state": {
+              "type": "file-properties",
+              "state": {
+                "file": "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md"
+              },
+              "icon": "lucide-info",
+              "title": "File properties"
+            }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "horizontal",
-    "width": 501.5,
-    "collapsed": true
+    "width": 421.728515625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -154,47 +178,47 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "502225e86fa6b15b",
+  "active": "9f0a7e9de0c29cba",
   "lastOpenFiles": [
-    "llm/Multi-GPU Offloading and Tensor Parallelism.md",
-    "llm/Model Benchmarks.md",
-    "llm/LoRa.md",
+    "llm/learn",
     "llm/Model Comparison.md",
+    "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
     "llm/Model Comparison Notes.md",
-    "llm/Model Comparisons.md",
-    "llm/start-dual-llama.ps1 v001.md",
-    "llm/Inference Engines.md",
-    "llm/llama swap set env for cache.md",
-    "llm/prompts/anchor protocol.md",
-    "llm/prompts/Cardini Influence Auditor.md",
-    "llm/devops for fake town.md",
-    "llm/llama-swap config.md",
+    "llm/Model Benchmarks.md",
     "llm/Local LLM Inference Stack Comparison.md",
+    "llm/Inference Engines.md",
+    "llm/LoRa.md",
+    "llm/llama-swap config.md",
+    "llm/start-dual-llama.ps1 v001.md",
+    "llm/Setup Flux Dev (FP8).md",
+    "llm/prompts/anchor protocol.md",
     "llm/AI Constitution.md",
-    "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
-    "llm/OS-that-runs-on-AI.md",
-    "llm/Avoiding Entropy.md",
-    "llm/comfy errros.md",
-    "llm/dalle-2 unbundling.md",
+    "llm/llama swap set env for cache.md",
     "rclone manager - KopiaUI Backup Setup.md",
+    "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
+    "llm/comfy errros.md",
+    "Motherboard Check-dark hero.md",
+    "Fix Cinnamon.md",
     "rclone client id.md",
-    "Fantasy Football/FF Classified.md",
-    "Fantasy Football/FF Payouts.md",
-    "Fantasy Football",
-    "esp32",
-    "linux",
+    "random/Fix Obsidian SSH.md",
+    "pc updates/Motherboard listings.md",
+    "pc updates/Motherboard Check-dark hero.md",
+    "pc updates/Motherboard Check- Prestige Creation.md",
+    "pc updates/Motherboard Check- Detail Instructions.md",
     "pc updates/Current Desktop.md",
     "pc updates",
-    "pc updates/Motherboard Check- Detail Instructions.md",
-    "pc updates/Motherboard Check- Prestige Creation.md",
+    "linux/Fix Cinnamon.md",
+    "linux",
+    "esp32",
+    "Fantasy Football",
+    "Untitled",
+    "Untitled Document",
+    "russd.pub",
+    "russd",
     "{A1219E72-87B6-4303-BD94-DF5E175C6BBB}.png",
     "Politics/Fascism",
     "random/Pasted image 20240406014149.png",
     "resume/jobs",
-    "history/Fuedalism",
-    "Politics",
-    "games/Untitled",
-    "photography",
     "history/Sistine Chapel/Pasted image 20211104213005.png",
     "img/{7C075057-474F-48A3-8EE5-676DD33D1EA9}.png",
     "img/{797914C8-A74C-4896-A9A5-8226451D3253}.png",
