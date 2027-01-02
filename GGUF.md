@@ -3,7 +3,11 @@ tags:
   - ai
   - llm
   - models
+see also: "[[quants]]"
 ---
+[[quants]]
+[[Mixed-Precision Size Modifiers]]
+[[Decoding Suffixes (K_M_, Q4_K_M, etc.)]]
 
 ## GPT-Generated Unified Format
 
