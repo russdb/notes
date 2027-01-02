@@ -29,9 +29,9 @@ Modern LLMs typically use **Pre-Norm** blocks (often **RMSNorm**) with **residua
 
 - **Attention (Token-to-Token Routing):** Projects vectors into **Queries (Q)**, **Keys (K)**, and **Values (V)** so each token can selectively pull information from earlier tokens. Variants like **GQA** (Grouped-Query Attention) and **MLA** (Multi-Latent Attention) shrink the K/V footprint relative to classic Multi-Head Attention.
 
-- **MLP / Feed-Forward Network (Per-Token Transformation):** Expands each token's vector, applies a non-linearity (commonly gated variants like **SwiGLU**), and projects it back down.
+- **[[MLP - Multi-Layer Perceptron]] / Feed-Forward Network (Per-Token Transformation):** Expands each token's vector, applies a non-linearity (commonly gated variants like **SwiGLU**), and projects it back down.
 
-- **MoE Variant:** Replaces the single dense MLP in some or all layers with multiple expert MLPs plus a router that activates a subset (top-$k$, often alongside shared experts) per token.
+- **[[MoE - Mixture Of Experts]] Variant:** Replaces the single dense MLP in some or all layers with multiple expert MLPs plus a router that activates a subset (top-$k$, often alongside shared experts) per token.
 
 ## Architectural Variants
 
@@ -46,7 +46,7 @@ Modern LLMs typically use **Pre-Norm** blocks (often **RMSNorm**) with **residua
 Everything you've already mapped in your notebook maps straight onto Transformer mechanics:
 
 - **Prefill vs. Decode:** **Prefill** computes attention and MLPs across the whole prompt in parallel (compute-heavy); **decode** runs one token at a time (mostly memory-bandwidth-bound).
-    
-- **KV Cache:** Attention caches K and V tensors across the context window so prior tokens aren't recomputed on every step, making context length a dynamic VRAM driver alongside static weights.
-    
+
+- **[[KV Cache]]:** Attention caches K and V tensors across the context window so prior tokens aren't recomputed on every step, making context length a dynamic VRAM driver alongside static weights.
+
 - **Quantization & Parallelism:** Because MLPs and attention projections hold the bulk of the weights, GGUF/mixed-precision quants compress those tensors, while multi-GPU setups split either _across_ layers (layer-wise offloading / pipeline parallelism) or _within_ sub-layers (tensor parallelism).

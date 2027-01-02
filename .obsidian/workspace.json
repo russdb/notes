@@ -47,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Transformer.md",
+                "file": "llm/learn/Transformer.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -57,9 +57,26 @@
               "icon": "lucide-file",
               "title": "Transformer"
             }
+          },
+          {
+            "id": "ae1fc336f41d1e9e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "llm/learn/Glossary.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Glossary"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -128,8 +145,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 393.6714172363281,
-    "collapsed": true
+    "width": 393.6714172363281
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -188,7 +204,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Transformer.md"
+                "file": "llm/learn/Glossary.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -214,9 +230,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "fa829f59148bcb65",
+  "active": "ae1fc336f41d1e9e",
   "lastOpenFiles": [
-    "Transformer.md",
+    "llm/learn/Transformer.md",
     "KV Cache.md",
     "llm/learn/Glossary.md",
     "llm/learn/Tokenizers.md",
