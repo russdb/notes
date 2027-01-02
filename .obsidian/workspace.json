@@ -13,9 +13,9 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Context Window and KV Kache.md",
+                "file": "llm/learn/Context Window and KV Kache.md",
                 "mode": "source",
-                "source": true,
+                "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
@@ -93,8 +93,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 304.471435546875,
-    "collapsed": true
+    "width": 304.471435546875
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -153,7 +152,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Context Window and KV Kache.md"
+                "file": "llm/learn/Context Window and KV Kache.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -181,27 +180,28 @@
   },
   "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
-    "KV Cache Memory Consumption.md",
-    "Context Window and KV Kache.md",
-    "Context Window and Active Token Budget.md",
-    "Pasted image 20270101191413.png",
-    "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
-    "Mixed-Precision Size Modifiers.md",
-    "quants.md",
-    "GGUF.md",
-    "Pasted image 20270101172611.png",
-    "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
-    "Pasted image 20270101171448.png",
-    "llm/learn",
+    "llm/learn/Context Window and Active Token Budget.md",
+    "llm/Inference Engines.md",
     "llm/Model Comparison.md",
+    "llm/Setup Flux Dev (FP8).md",
+    "llm/learn/Context Window and KV Kache.md",
+    "img/Pasted image 20270101191413.png",
+    "llm/The Inference Stack.md",
+    "llm/learn/KV Cache Memory Consumption.md",
+    "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
+    "llm/learn/Mixed-Precision Size Modifiers.md",
+    "llm/learn/quants.md",
+    "llm/learn/GGUF.md",
+    "img/Pasted image 20270101172611.png",
+    "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
+    "img/Pasted image 20270101171448.png",
+    "llm/learn",
     "llm/Model Comparison Notes.md",
     "llm/Model Benchmarks.md",
     "llm/Local LLM Inference Stack Comparison.md",
-    "llm/Inference Engines.md",
-    "llm/LoRa.md",
+    "llm/learn/LoRa.md",
     "llm/llama-swap config.md",
     "llm/start-dual-llama.ps1 v001.md",
-    "llm/Setup Flux Dev (FP8).md",
     "llm/prompts/anchor protocol.md",
     "llm/AI Constitution.md",
     "llm/llama swap set env for cache.md",
@@ -210,8 +210,6 @@
     "llm/comfy errros.md",
     "Motherboard Check-dark hero.md",
     "Fix Cinnamon.md",
-    "rclone client id.md",
-    "random/Fix Obsidian SSH.md",
     "pc updates",
     "linux",
     "esp32",
