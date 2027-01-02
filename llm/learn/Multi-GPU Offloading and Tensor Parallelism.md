@@ -24,10 +24,32 @@ Choosing the right split directly governs token latency, maximum context length,
 - **Practical KV-cache trade-off:** Splitting KV cache across GPUs avoids duplicating context buffers, though pinning large contexts to slower host memory quickly bottlenecks decode speed.
 
 ### Tensor Parallelism and Interconnect Limits
-#Tensor #parallelism (TP) shards individual weight matrices horizontally and vertically across GPUs so every device participates in computing each layer. In a dual-GPU setup (`TP = 2`), attention projections and MLP blocks are sliced across both cards, requiring collective communication—typically `AllReduce`—multiple times per transformer block.
+#Tensor #parallelism (TP) shards individual weight matrices horizontally and vertically across GPUs so ==🟡every device participates in computing each layer==. In a dual-GPU setup (`TP = 2`), attention projections and MLP blocks are sliced across both cards, requiring collective communication—typically `AllReduce`—multiple times per transformer block.
 
 - **Latency-sensitive collectives:** Because `AllReduce` synchronizes partial sums on every layer, TP scales poorly across slow PCIe bridges or consumer dual-GPU boards without high-bandwidth peer-to-peer links.
-    
+
 - **Memory symmetry:** TP generally expects balanced VRAM across participating GPUs; an asymmetric pair (such as 24 GB + 12 GB) is often better served by weighted layer splits or hybrid strategies.
-    
+
 - **Throughput vs. latency:** For small local batches, TP can actually reduce tokens/sec compared to a single fast GPU if interconnect latency outweighs compute savings.
+
+![[Pasted image 20270101171448.png]]
+
+## Worked Examples
+
+Now let's apply both partitioning strategies to a dual-GPU local inference setup so you can see where bandwidth vs. capacity bottlenecks appear.
+
+**Example 1: Sizing a 70B Quantized Model Across Two 24 GB GPUs**
+
+You have two 24 GB GPUs (48 GB total VRAM) over PCIe 4.0 x16 without a bridge and want to serve a 4-bit quantized model requiring ~40 GB for weights plus ~6 GB for KV cache.
+
+**1.Check aggregate capacity against overhead:**
+
+Confirm 46 GB fits inside 48 GB total VRAM, leaving only ~2 GB headroom for CUDA graphs and activation scratchpads.
+
+**2.Select layer-wise splitting over TP = 2:**
+
+Because PCIe 4.0 lacks NVLink-class all-reduce bandwidth and VRAM is tight, assign roughly half the transformer layers to GPU 0 and the remainder
+
+**3.Pin KV cache and tune context length:**
+
+Cap maximum context length so KV allocations do not trigger CPU RAM spillover, which would turn every decode step into a host-to-device transfer.
