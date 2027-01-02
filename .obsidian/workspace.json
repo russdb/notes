@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/The Inference Stack.md",
+                "file": "llm/learn/Local AI Inference Glossary.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "The Inference Stack"
+              "title": "Local AI Inference Glossary"
             }
           }
         ]
@@ -152,7 +152,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/The Inference Stack.md"
+                "file": "llm/learn/Local AI Inference Glossary.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -180,13 +180,14 @@
   },
   "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
+    "llm/learn/The Inference Stack.md",
+    "llm/learn/Local AI Inference Glossary.md",
     "llm/learn/Context Window and KV Kache.md",
     "llm/learn/Context Window and Active Token Budget.md",
     "llm/Inference Engines.md",
     "llm/Model Comparison.md",
     "llm/Setup Flux Dev (FP8).md",
     "img/Pasted image 20270101191413.png",
-    "llm/learn/The Inference Stack.md",
     "llm/learn/KV Cache Memory Consumption.md",
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
