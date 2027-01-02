@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Context Window and KV Kache.md",
+                "file": "llm/The Inference Stack.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Context Window and KV Kache"
+              "title": "The Inference Stack"
             }
           }
         ]
@@ -93,7 +93,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 304.471435546875
+    "width": 304.471435546875,
+    "collapsed": true
   },
   "right": {
     "id": "25c0d9a6508d164f",
@@ -152,7 +153,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Context Window and KV Kache.md"
+                "file": "llm/The Inference Stack.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -180,11 +181,11 @@
   },
   "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
+    "llm/learn/Context Window and KV Kache.md",
     "llm/learn/Context Window and Active Token Budget.md",
     "llm/Inference Engines.md",
     "llm/Model Comparison.md",
     "llm/Setup Flux Dev (FP8).md",
-    "llm/learn/Context Window and KV Kache.md",
     "img/Pasted image 20270101191413.png",
     "llm/The Inference Stack.md",
     "llm/learn/KV Cache Memory Consumption.md",
