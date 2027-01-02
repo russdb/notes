@@ -4,6 +4,9 @@ tags:
   - llm
 url: VDF.AI
 ---
+[[quants]]
+[[Mixed-Precision Size Modifiers]]
+[[Context Window and KV Kache]]
 
 When you download GGUF checkpoints for local engines like `llama.cpp`, Ollama, or LM Studio, **decoding suffixes (K_M_, Q4_K_M, etc.)** tells you how much VRAM a model will consume and how much reasoning fidelity you keep. 
 

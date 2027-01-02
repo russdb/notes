@@ -4,6 +4,10 @@ tags:
   - llm
   - quants
 ---
+[[quants]]
+[[Decoding Suffixes (K_M_, Q4_K_M, etc.)]]
+[[Context Window and KV Kache]]
+
 Suffixes like `_S` (Small), `_M` (Medium), and `_L` (Large)—or `K_M_` in recipes and notes: describe **mixed-precision tensor routing**, not a uniform bit width across every layer. 
 
 In [[GGUF]] / `llama.cpp` quantization names, 

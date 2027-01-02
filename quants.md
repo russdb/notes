@@ -6,6 +6,8 @@ tags:
 ---
 
 [[Mixed-Precision Size Modifiers]]
+[[Decoding Suffixes (K_M_, Q4_K_M, etc.)]]
+[[Context Window and KV Kache]]
 A **quant** (short for a **quantized model**) is a compressed version of a neural network whose weights—and sometimes activations or KV cache—are stored at lower numerical precision (fewer bits per number) than the original training format (such as FP16 or BF16).  
 
 ## Why Quants Matter for Local Inference
