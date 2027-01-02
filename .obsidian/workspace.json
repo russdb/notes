@@ -115,7 +115,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Glossary.md",
+                "file": "llm/learn/Context Window and KV Kache.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -123,7 +123,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Glossary"
+              "title": "Context Window and KV Kache"
             }
           }
         ],
@@ -255,7 +255,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Glossary.md"
+                "file": "llm/learn/Context Window and KV Kache.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -283,8 +283,10 @@
   },
   "active": "c0e892be589184e6",
   "lastOpenFiles": [
-    "Layer-Wise Offloading.md",
+    "llm/learn/KV Cache Memory Consumption.md",
+    "Pipeline Parallelism.md",
     "llm/learn/Glossary.md",
+    "Layer-Wise Offloading.md",
     "llm/learn/Tensor Parallelism.md",
     "llm/learn/Routing.md",
     "llm/learn/Quants.md",
@@ -299,7 +301,6 @@
     "llm/Model Comparison Notes.md",
     "llm/Inference Engines.md",
     "llm/learn/GGUF.md",
-    "llm/learn/KV Cache Memory Consumption.md",
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
     "llm/learn/Context Window and KV Kache.md",
     "llm/learn/Context Window and Active Token Budget.md",
@@ -312,7 +313,6 @@
     "llm/Local LLM Inference Stack Comparison.md",
     "llm/learn/LoRa.md",
     "llm/llama-swap config.md",
-    "llm/start-dual-llama.ps1 v001.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "pc updates",
     "linux",
