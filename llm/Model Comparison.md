@@ -9,6 +9,8 @@ tags:
 
 [[Model Benchmarks]]
 [[Model Comparison Notes]]
+[[Inference Glossary]]
+[[The Inference Stack]]
 
 | Model Name | Params (Active) | Sweet-Spot Quant for 23 GiB VRAM (+ 64 GB RAM) | Vision? | Best Engine | Leaderboard Time / Task (`Pi` / 24 GB) | Main Caveat | Download Size | Download Link (Hugging Face) | ModelScope Link |
 | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- |

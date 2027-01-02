@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/Inference Engines.md",
+                "file": "llm/learn/Inference Glossary.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Inference Engines"
+              "title": "Inference Glossary"
             }
           }
         ]
@@ -152,7 +152,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/Inference Engines.md"
+                "file": "llm/learn/Inference Glossary.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -180,6 +180,10 @@
   },
   "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
+    "llm/Model Benchmarks.md",
+    "llm/Model Comparison.md",
+    "llm/Model Comparison Notes.md",
+    "llm/Inference Engines.md",
     "llm/learn/Inference Glossary.md",
     "llm/learn/GGUF.md",
     "llm/learn/KV Cache Memory Consumption.md",
@@ -188,8 +192,6 @@
     "llm/learn/Context Window and Active Token Budget.md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
     "llm/learn/The Inference Stack.md",
-    "llm/Inference Engines.md",
-    "llm/Model Comparison.md",
     "llm/Setup Flux Dev (FP8).md",
     "img/Pasted image 20270101191413.png",
     "llm/learn/quants.md",
@@ -197,8 +199,6 @@
     "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
     "img/Pasted image 20270101171448.png",
     "llm/learn",
-    "llm/Model Comparison Notes.md",
-    "llm/Model Benchmarks.md",
     "llm/Local LLM Inference Stack Comparison.md",
     "llm/learn/LoRa.md",
     "llm/llama-swap config.md",
