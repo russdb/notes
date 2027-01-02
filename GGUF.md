@@ -8,6 +8,7 @@ see also: "[[quants]]"
 [[quants]]
 [[Mixed-Precision Size Modifiers]]
 [[Decoding Suffixes (K_M_, Q4_K_M, etc.)]]
+[[Context Window and KV Kache]]
 
 ## GPT-Generated Unified Format
 
