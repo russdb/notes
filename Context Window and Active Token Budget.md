@@ -7,6 +7,7 @@ tags:
   - context
 ---
 [[Context Window and KV Kache]]
+
 The **context window** is the maximum number of tokens (input prompt, system instructions, retrieved text, and generated output) a transformer model can attend to at once. In local inference, expanding the context window does not just change how much text fits; it increases the working memory required to store intermediate representations for every token in that span.
 
 - **Static vs. dynamic VRAM:** Model weights take a mostly fixed slice of VRAM at load time (assuming no offloading), whereas KV cache grows as tokens accumulate during **prefill** and **decode**.

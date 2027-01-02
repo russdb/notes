@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Context Window and Active Token Budget.md",
+                "file": "Context Window and KV Kache.md",
                 "mode": "source",
                 "source": true,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Context Window and Active Token Budget"
+              "title": "Context Window and KV Kache"
             }
           }
         ]
@@ -153,7 +153,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Context Window and Active Token Budget.md"
+                "file": "Context Window and KV Kache.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -181,6 +181,7 @@
   },
   "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
+    "KV Cache Memory Consumption.md",
     "Context Window and KV Kache.md",
     "Context Window and Active Token Budget.md",
     "Pasted image 20270101191413.png",
