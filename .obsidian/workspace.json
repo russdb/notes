@@ -47,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Inference Glossary.md",
+                "file": "llm/learn/Routing.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -55,7 +55,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Inference Glossary"
+              "title": "Routing"
             }
           }
         ],
@@ -187,7 +187,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Inference Glossary.md"
+                "file": "llm/learn/Routing.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -215,9 +215,9 @@
   },
   "active": "ce88c4b10794797d",
   "lastOpenFiles": [
-    "Routing.md",
-    "llm/learn/Inference Glossary.md",
     "llm/learn/MoE - Mixture Of Experts.md",
+    "llm/learn/Inference Glossary.md",
+    "llm/learn/Routing.md",
     "llm/learn/Quants.md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
     "llm/learn/Fertility.md",
