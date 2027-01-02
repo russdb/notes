@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "tokenizers.md",
+                "file": "llm/learn/Inference Glossary.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -38,11 +38,28 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "tokenizers"
+              "title": "Inference Glossary"
+            }
+          },
+          {
+            "id": "ce88c4b10794797d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "llm/learn/Fertility.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Fertility"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -170,7 +187,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "tokenizers.md"
+                "file": "llm/learn/Fertility.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -196,12 +213,13 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "10fa28e9b2966b1c",
+  "active": "502225e86fa6b15b",
   "lastOpenFiles": [
+    "llm/learn/Fertility.md",
+    "llm/learn/Inference Glossary.md",
     "tokenizers.md",
     "llm/learn/The Inference Stack.md",
     "llm/learn/quants.md",
-    "llm/learn/Inference Glossary.md",
     "llm/Model Benchmarks.md",
     "llm/Model Comparison.md",
     "llm/Model Comparison Notes.md",
@@ -228,7 +246,6 @@
     "rclone manager - KopiaUI Backup Setup.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "llm/comfy errros.md",
-    "Motherboard Check-dark hero.md",
     "pc updates",
     "linux",
     "esp32",
