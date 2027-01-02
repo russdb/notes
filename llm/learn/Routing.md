@@ -3,6 +3,7 @@ tags:
   - ai
   - llm
   - local-ai
+  - "#routing"
 see also:
   - "[[Glossary]]"
 ---

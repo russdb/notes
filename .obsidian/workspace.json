@@ -81,7 +81,24 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Tensor Parallelism.md",
+                "file": "llm/learn/Tensor Parallelism.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Tensor Parallelism"
+            }
+          },
+          {
+            "id": "f1669be5463381f1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "llm/learn/Tensor Parallelism.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -93,7 +110,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -221,7 +238,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "Tensor Parallelism.md"
+                "file": "llm/learn/Tensor Parallelism.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -247,14 +264,14 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "7524601983be0d8e",
+  "active": "f1669be5463381f1",
   "lastOpenFiles": [
-    "llm/learn/Glossary.md",
-    "Tensor Parallelism.md",
-    "MLP - Multi-Layer Perceptron.md",
     "llm/learn/Routing.md",
-    "llm/learn/MoE - Mixture Of Experts.md",
     "llm/learn/Quants.md",
+    "llm/learn/Tensor Parallelism.md",
+    "MLP - Multi-Layer Perceptron.md",
+    "llm/learn/Glossary.md",
+    "llm/learn/MoE - Mixture Of Experts.md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
     "llm/learn/Fertility.md",
     "tokenizers.md",
