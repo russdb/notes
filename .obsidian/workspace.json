@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
+                "file": "Mixed-Precision Size Modifiers.md",
                 "mode": "source",
                 "source": true,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Decoding Suffixes (K_M_, Q4_K_M, etc.)"
+              "title": "Mixed-Precision Size Modifiers"
             }
           }
         ]
@@ -153,7 +153,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md"
+                "file": "Mixed-Precision Size Modifiers.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -181,8 +181,11 @@
   },
   "active": "f0ba7f93b4ba1ee9",
   "lastOpenFiles": [
-    "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
+    "quant.md",
+    "Mixed-Precision Size Modifiers.md",
     "llm/learn/Decoding Suffixes (K_M_, Q4_K_M, etc.).md",
+    "Pasted image 20270101172611.png",
+    "llm/learn/Multi-GPU Offloading and Tensor Parallelism.md",
     "Pasted image 20270101171448.png",
     "llm/learn",
     "llm/Model Comparison.md",
@@ -208,9 +211,7 @@
     "pc updates/Motherboard Check-dark hero.md",
     "pc updates/Motherboard Check- Prestige Creation.md",
     "pc updates/Motherboard Check- Detail Instructions.md",
-    "pc updates/Current Desktop.md",
     "pc updates",
-    "linux/Fix Cinnamon.md",
     "linux",
     "esp32",
     "Fantasy Football",
@@ -226,7 +227,6 @@
     "img/{797914C8-A74C-4896-A9A5-8226451D3253}.png",
     "img/{B62D9322-1A87-4A03-91FB-C655986FF83C}.png",
     "img/{EE7EC9A6-0084-4088-9552-AC37EF3C5B94}.png",
-    "img/{8CE764D9-7B0F-4748-B941-555C2E2B525E}.png",
     "Untitled.canvas"
   ]
 }
