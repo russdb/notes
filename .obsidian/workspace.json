@@ -47,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Fertility.md",
+                "file": "MoE.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -55,7 +55,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Fertility"
+              "title": "MoE"
             }
           }
         ],
@@ -187,7 +187,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Fertility.md"
+                "file": "MoE.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -213,10 +213,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "502225e86fa6b15b",
+  "active": "ce88c4b10794797d",
   "lastOpenFiles": [
-    "llm/learn/Fertility.md",
     "llm/learn/Inference Glossary.md",
+    "MoE.md",
+    "llm/learn/Fertility.md",
     "tokenizers.md",
     "llm/learn/The Inference Stack.md",
     "llm/learn/quants.md",
@@ -245,7 +246,6 @@
     "llm/llama swap set env for cache.md",
     "rclone manager - KopiaUI Backup Setup.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
-    "llm/comfy errros.md",
     "pc updates",
     "linux",
     "esp32",
