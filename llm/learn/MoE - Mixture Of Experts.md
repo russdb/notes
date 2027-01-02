@@ -4,7 +4,7 @@ tags:
   - llm
   - model-of-experts
 see also:
-  - "[[Inference Glossary]]"
+  - "[[Glossary]]"
 ---
 ## What it is
 neural network architecture that replaces a single large feed-forward ( #MLP ) block in each transformer layer with multiple smaller "expert" sub-networks and a #router (gating network) that picks only a subset of them for each token

@@ -30,7 +30,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Inference Glossary.md",
+                "file": "llm/learn/Glossary.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -38,7 +38,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Inference Glossary"
+              "title": "Glossary"
             }
           },
           {
@@ -47,7 +47,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "llm/learn/Routing.md",
+                "file": "llm/learn/Glossary.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -55,11 +55,28 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Routing"
+              "title": "Glossary"
+            }
+          },
+          {
+            "id": "45a9d4c43eaea7e5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "MLP - Multi-Layer Perceptron.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "MLP - Multi-Layer Perceptron"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -187,7 +204,7 @@
             "state": {
               "type": "file-properties",
               "state": {
-                "file": "llm/learn/Routing.md"
+                "file": "MLP - Multi-Layer Perceptron.md"
               },
               "icon": "lucide-info",
               "title": "File properties"
@@ -213,11 +230,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "ce88c4b10794797d",
+  "active": "45a9d4c43eaea7e5",
   "lastOpenFiles": [
-    "llm/learn/MoE - Mixture Of Experts.md",
-    "llm/learn/Inference Glossary.md",
+    "MLP - Multi-Layer Perceptron.md",
+    "llm/learn/Glossary.md",
     "llm/learn/Routing.md",
+    "llm/learn/MoE - Mixture Of Experts.md",
     "llm/learn/Quants.md",
     "llm/learn/Mixed-Precision Size Modifiers.md",
     "llm/learn/Fertility.md",
@@ -244,7 +262,6 @@
     "llm/start-dual-llama.ps1 v001.md",
     "llm/prompts/anchor protocol.md",
     "llm/AI Constitution.md",
-    "llm/llama swap set env for cache.md",
     "img/{F6B6857B-9B9A-4FE3-90FC-52FAE26FF364}.png",
     "pc updates",
     "linux",

@@ -5,7 +5,7 @@ tags:
   - tokenizer
   - inference-kvcache
 see also:
-  - "[[Inference Glossary]]"
+  - "[[Glossary]]"
   - "[[KV Cache Memory Consumption]]"
 ---
 ## What it is

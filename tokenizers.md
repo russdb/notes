@@ -6,7 +6,7 @@ tags:
   - tokenizer
 see also:
   - "[[The Inference Stack]]"
-  - "[[Inference Glossary]]"
+  - "[[Glossary]]"
 ---
 ## What it is
 

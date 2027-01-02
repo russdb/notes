@@ -4,7 +4,7 @@ tags:
   - llm
   - quants
 see also:
-  - "[[Inference Glossary]]"
+  - "[[Glossary]]"
 ---
 
 [[Mixed-Precision Size Modifiers]]

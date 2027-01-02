@@ -4,7 +4,7 @@ tags:
   - llm
   - local-ai
 see also:
-  - "[[Inference Glossary]]"
+  - "[[Glossary]]"
 ---
 ## What it is
 
@@ -39,8 +39,8 @@ In quantization and multi-GPU execution, "routing" is often shorthand for **whic
 
 ### Quick Comparison
 
-| **Layer**                     | **Granularity**      | **Primary Bottleneck It Manages**             |
-| ----------------------------- | -------------------- | --------------------------------------------- |
-| **MoE Gate**                  | Per token, per layer | Active FLOPs & expert memory reads            |
-| **Gateway / [[Router]]**      | Per request / turn   | Latency, model fit, fallbacks, engine routing |
-| **[[Quant]] / Split Routing** | Per tensor / layer   | VRAM fit, perplexity, PCIe/interconnect sync  |
+| **Layer**                             | **Granularity**      | **Primary Bottleneck It Manages**             |
+| ------------------------------------- | -------------------- | --------------------------------------------- |
+| **[[MoE - Mixture Of Experts]] Gate** | Per token, per layer | Active FLOPs & expert memory reads            |
+| **Gateway / [[Router]]**              | Per request / turn   | Latency, model fit, fallbacks, engine routing |
+| **[[Quant]] / Split Routing**         | Per tensor / layer   | VRAM fit, perplexity, PCIe/interconnect sync  |
